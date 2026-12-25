@@ -64,6 +64,19 @@ export class IsometricRenderer {
     c.fillStyle="#e1c39a";c.fillRect(p.x-6,p.y-2,5,10);c.fillRect(p.x+2,p.y-2,5,10);
     c.fillStyle="#f2d4a0";c.fillRect(p.x-8,p.y-18,16,3);
   }
+  drawWorldLabels(world){
+    const c=this.ctx;
+    for(const z of world.zones){
+      const p=this.worldToScreen(z.x+z.w/2,z.y+z.h/2,this.camera);
+      if(p.x>-100&&p.x<this.width+100&&p.y>-50&&p.y<this.height+50){
+        c.save();c.textAlign="center";c.font="700 11px system-ui";c.fillStyle="rgba(245,239,211,.78)";
+        c.shadowColor="#1b2b22";c.shadowBlur=5;c.fillText(z.name,p.x,p.y);c.restore();
+      }
+    }
+    const river=this.worldToScreen(77,36,this.camera);
+    c.save();c.translate(river.x,river.y);c.rotate(-.72);c.textAlign="center";c.font="700 10px system-ui";c.fillStyle="#d7e7df";c.shadowColor="#183b42";c.shadowBlur=5;c.fillText("RIVER ETHIOPE",0,0);c.restore();
+    c.fillStyle="rgba(245,239,211,.62)";c.font="9px system-ui";c.textAlign="right";c.fillText("PLAYABLE SCHEMATIC · NOT TO SCALE",this.width-16,this.height-48);
+  }
   render(world,player,camera){
     this.camera=camera;const c=this.ctx;
     c.fillStyle=world.reality==="zombie"?"#18231f":"#a9c1b1";c.fillRect(0,0,this.width,this.height);
@@ -73,7 +86,7 @@ export class IsometricRenderer {
       for(let x=minX;x<=maxX;x++){const y=sum-x;if(y>=minY&&y<=maxY)this.drawTile(x,y,world.tileAt(x,y));}
     }
     const items=[...world.trees,...world.buildings,{...player,type:"player"}].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
-    for(const o of items){if(o.type==="tree")this.drawTree(o);else if(o.type==="player")this.drawPlayer(player);else this.drawBuilding(o);}
+    for(const o of items){if(o.type==="tree")this.drawTree(o);else if(o.type==="player")this.drawPlayer(player);else this.drawBuilding(o);}\n    this.drawWorldLabels(world);
     c.fillStyle="rgba(15,20,25,.72)";c.fillRect(14,this.height-36,230,22);
     c.fillStyle="#f1eadb";c.font="11px system-ui";c.textAlign="left";
     c.fillText(world.reality==="zombie"?"ZOMBIE ABRAKA  /  SURVIVAL REALITY":"NORMAL ABRAKA  /  EVERYDAY LIFE",24,this.height-21);
