@@ -1,10 +1,10 @@
 # Contribution Rules
 
-Read `docs/MASTER_GUIDE.md` before making changes. Abraka Life is a 2D top-down life simulation and zombie-survival game based on real Abraka, Delta State.
+Read `docs/MASTER_GUIDE.md` before making changes. Abraka Life is a 2D isometric life simulation and zombie-survival game based on Abraka, Delta State.
 
 Preserve these non-negotiable boundaries:
 - One shared geographical map, represented through Normal Abraka and Zombie Abraka state layers.
-- Strict 2D top-down presentation, not isometric or 3D.
+- Strict 2D isometric presentation using 2D artwork and a consistent isometric world projection.
 - Normal Abraka is a complete everyday-life experience.
 - Zombie Abraka is the post-apocalypse survival experience and requires a valid passport.
 - Do not invent real geography, story details, prices or unapproved mechanics.
