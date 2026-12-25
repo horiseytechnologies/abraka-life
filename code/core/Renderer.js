@@ -1,95 +1,267 @@
 export class IsometricRenderer {
-  constructor(canvas){
-    this.canvas=canvas; this.ctx=canvas.getContext("2d",{alpha:false});
-    this.tileW=56; this.tileH=28; this.dpr=1;
-    this.palette={grass:"#657b55",grass2:"#70875e",road:"#b4a58a",water:"#397f88",line:"#d8c99f"};
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d", { alpha: false });
+    this.tileW = 64;
+    this.tileH = 32;
+    this.dpr = 1;
+    this.camera = { x: 0, y: 0 };
+    this.palette = {
+      grass: "#71845f",
+      grass2: "#788b65",
+      road: "#b9ad96",
+      water: "#397f88"
+    };
     this.resize();
-    addEventListener("resize",()=>this.resize());
+    addEventListener("resize", () => this.resize());
   }
-  resize(){
-    const r=this.canvas.getBoundingClientRect(); this.dpr=Math.min(devicePixelRatio||1,2);
-    this.canvas.width=Math.max(1,Math.floor(r.width*this.dpr));
-    this.canvas.height=Math.max(1,Math.floor(r.height*this.dpr));
-    this.ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
-    this.width=r.width; this.height=r.height;
+
+  resize() {
+    const rect = this.canvas.getBoundingClientRect();
+    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    this.canvas.width = Math.max(1, Math.floor(rect.width * this.dpr));
+    this.canvas.height = Math.max(1, Math.floor(rect.height * this.dpr));
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.width = rect.width;
+    this.height = rect.height;
   }
-  worldToScreen(x,y,camera){
-    return {x:(x-y)*this.tileW/2-camera.x*0+this.width/2-(camera.x-camera.y)*this.tileW/2,
-      y:this.height/2+((x+y)-(camera.x+camera.y))*this.tileH/2};
+
+  worldToScreen(x, y, camera = this.camera) {
+    return {
+      x: this.width / 2 + ((x - y) - (camera.x - camera.y)) * this.tileW / 2,
+      y: this.height / 2 + ((x + y) - (camera.x + camera.y)) * this.tileH / 2
+    };
   }
-  screenToWorld(sx,sy){
-    const a=(sx*2/this.tileW), b=(sy*2/this.tileH);
-    return {x:(a+b)/2,y:(b-a)/2};
+
+  screenToWorld(screenX, screenY, camera = this.camera) {
+    const a = (screenX - this.width / 2) * 2 / this.tileW + camera.x - camera.y;
+    const b = (screenY - this.height / 2) * 2 / this.tileH + camera.x + camera.y;
+    return { x: (a + b) / 2, y: (b - a) / 2 };
   }
-  polygon(points,fill,stroke=null){
-    const c=this.ctx;c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.fillStyle=fill;c.fill();
-    if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}
+
+  polygon(points, fill, stroke = null, lineWidth = 1) {
+    const ctx = this.ctx;
+    ctx.beginPath();
+    points.forEach((point, index) => {
+      if (index === 0) ctx.moveTo(point.x, point.y);
+      else ctx.lineTo(point.x, point.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
   }
-  diamond(x,y,fill){
-    const p=this.worldToScreen(x,y,this.camera);
-    this.polygon([{x:p.x,y:p.y-this.tileH/2},{x:p.x+this.tileW/2,y:p.y},{x:p.x,y:p.y+this.tileH/2},{x:p.x-this.tileW/2,y:p.y}],fill);
+
+  tileCorners(x, y) {
+    const center = this.worldToScreen(x, y);
+    return [
+      { x: center.x, y: center.y - this.tileH / 2 },
+      { x: center.x + this.tileW / 2, y: center.y },
+      { x: center.x, y: center.y + this.tileH / 2 },
+      { x: center.x - this.tileW / 2, y: center.y }
+    ];
   }
-  drawTile(x,y,kind){
-    const p=this.worldToScreen(x,y,this.camera), c=this.ctx;
-    if(p.x < -this.tileW || p.x>this.width+this.tileW || p.y < -this.tileH || p.y>this.height+this.tileH)return;
-    const col=kind==="water"?this.palette.water:kind==="road"?this.palette.road:((x*7+y*11)%5===0?this.palette.grass2:this.palette.grass);
-    this.polygon([{x:p.x,y:p.y-this.tileH/2},{x:p.x+this.tileW/2,y:p.y},{x:p.x,y:p.y+this.tileH/2},{x:p.x-this.tileW/2,y:p.y}],col);
-    if(kind==="road"){c.strokeStyle="#cbbd9f";c.lineWidth=1;c.beginPath();c.moveTo(p.x-this.tileW/2,p.y);c.lineTo(p.x,p.y+this.tileH/2);c.stroke();}
+
+  drawTile(x, y, kind) {
+    const center = this.worldToScreen(x, y);
+    if (center.x < -this.tileW || center.x > this.width + this.tileW ||
+        center.y < -this.tileH || center.y > this.height + this.tileH) return;
+
+    let fill = this.palette.grass;
+    if (kind === "water") fill = this.palette.water;
+    else if (kind === "road") fill = this.palette.road;
+    else if ((x * 7 + y * 11) % 7 === 0) fill = this.palette.grass2;
+
+    // Adjacent diamonds meet edge-to-edge. No per-tile grid lines.
+    this.polygon(this.tileCorners(x, y), fill);
   }
-  drawBuilding(o){
-    const p=this.worldToScreen(o.x,o.y,this.camera),c=this.ctx,w=o.w||1.25,d=o.d||1.15,h=o.h||28;
-    if(p.x < -100||p.x>this.width+100||p.y < -130||p.y>this.height+100)return;
-    const hw=w*this.tileW/2, hd=d*this.tileW/2, base=this.tileH/2;
-    const roof=[{x:p.x,y:p.y-h},{x:p.x+hw,y:p.y-h+hd*.45},{x:p.x,y:p.y-h+hd},{x:p.x-hw,y:p.y-h+hd*.45}];
-    const left=[{x:p.x-hw,y:p.y-h+hd*.45},{x:p.x,y:p.y-h+hd},{x:p.x,y:p.y+base+hd},{x:p.x-hw,y:p.y+base+hd*.45}];
-    const right=[{x:p.x+hw,y:p.y-h+hd*.45},{x:p.x,y:p.y-h+hd},{x:p.x,y:p.y+base+hd},{x:p.x+hw,y:p.y+base+hd*.45}];
-    const worn=o.worn;
-    this.polygon(left,worn?"#55524a":o.wall||"#c58d62");this.polygon(right,worn?"#393d3b":o.side||"#96664d");
-    this.polygon(roof,worn?"#4c514b":o.roof||"#bd7651");
-    c.fillStyle=worn?"#202c2c":"#3b5260";c.fillRect(p.x-hw*.25,p.y-h*.12,Math.max(5,hw*.5),Math.max(8,h*.45));
-    if(o.label){c.fillStyle="#f6e8ca";c.font="bold 10px system-ui";c.textAlign="center";c.fillText(o.label,p.x,p.y-h-7);}
+
+  drawBuilding(building) {
+    const width = building.w || 1;
+    const depth = building.d || 1;
+    const height = building.h || 28;
+    const x = building.x;
+    const y = building.y;
+
+    // Four footprint corners in map space, projected through the same transform
+    // as the ground. This keeps the building aligned with the isometric streets.
+    const nw = this.worldToScreen(x, y);
+    const ne = this.worldToScreen(x + width, y);
+    const se = this.worldToScreen(x + width, y + depth);
+    const sw = this.worldToScreen(x, y + depth);
+    const lift = point => ({ x: point.x, y: point.y - height });
+    const roofNW = lift(nw);
+    const roofNE = lift(ne);
+    const roofSE = lift(se);
+    const roofSW = lift(sw);
+
+    if (se.x < -120 || sw.x > this.width + 120 ||
+        nw.y > this.height + 160 || roofNW.y < -180) return;
+
+    const worn = Boolean(building.worn);
+    const frontLeft = worn ? "#655b50" : (building.wall || "#bd8d69");
+    const frontRight = worn ? "#454b47" : (building.side || "#987057");
+    const roofColor = worn ? "#55594f" : (building.roof || "#c8b783");
+
+    // The two visible walls descend from the rear roof edges to the footprint.
+    this.polygon([roofSW, roofSE, se, sw], frontRight);
+    this.polygon([roofNW, roofSW, sw, nw], frontLeft);
+    this.polygon([roofNE, roofSE, se, ne], frontRight);
+
+    // A single continuous roof plane, not a flat rectangle.
+    this.polygon([roofNW, roofNE, roofSE, roofSW], roofColor, "rgba(48,48,39,.16)", 1);
+
+    // Simple facade details are attached to the wall planes and remain placeholders
+    // until proper building sprites are supplied.
+    if (!worn) {
+      const doorTop = {
+        x: (sw.x + se.x) / 2,
+        y: (sw.y + se.y) / 2 - Math.min(19, height * .42)
+      };
+      const doorBottom = { x: doorTop.x, y: (sw.y + se.y) / 2 - 1 };
+      this.polygon([
+        { x: doorTop.x - 5, y: doorTop.y },
+        { x: doorTop.x + 5, y: doorTop.y },
+        { x: doorBottom.x + 5, y: doorBottom.y },
+        { x: doorBottom.x - 5, y: doorBottom.y }
+      ], "#46545b");
+    }
+
+    if (building.label) {
+      const labelPoint = {
+        x: (roofNW.x + roofNE.x + roofSE.x + roofSW.x) / 4,
+        y: (roofNW.y + roofNE.y + roofSE.y + roofSW.y) / 4 - 8
+      };
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.fillStyle = "#f6e8ca";
+      ctx.font = "700 10px system-ui";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "#29352c";
+      ctx.shadowBlur = 4;
+      ctx.fillText(building.label, labelPoint.x, labelPoint.y);
+      ctx.restore();
+    }
   }
-  drawTree(o){
-    const p=this.worldToScreen(o.x,o.y,this.camera),c=this.ctx;
-    if(p.x < -40||p.x>this.width+40||p.y < -90||p.y>this.height+60)return;
-    c.fillStyle="#614b35";c.fillRect(p.x-3,p.y-18,6,20);
-    c.fillStyle=o.dead?"#4a5144":"#315f43";
-    for(let i=0;i<3;i++){c.beginPath();c.ellipse(p.x+(i-1)*7,p.y-25-i*5,13-i*2,16-i*2,0,0,Math.PI*2);c.fill();}
+
+  drawTree(tree) {
+    const ground = this.worldToScreen(tree.x, tree.y);
+    const ctx = this.ctx;
+    if (ground.x < -60 || ground.x > this.width + 60 ||
+        ground.y < -110 || ground.y > this.height + 70) return;
+
+    // The trunk terminates exactly at the tree's map-space ground anchor.
+    ctx.fillStyle = "#594735";
+    ctx.beginPath();
+    ctx.moveTo(ground.x - 4, ground.y);
+    ctx.lineTo(ground.x - 3, ground.y - 28);
+    ctx.lineTo(ground.x + 3, ground.y - 28);
+    ctx.lineTo(ground.x + 4, ground.y);
+    ctx.closePath();
+    ctx.fill();
+
+    const foliage = tree.dead ? "#626451" : "#315d43";
+    ctx.fillStyle = foliage;
+    ctx.beginPath();
+    ctx.ellipse(ground.x, ground.y - 39, 15, 21, -.18, 0, Math.PI * 2);
+    ctx.ellipse(ground.x - 9, ground.y - 31, 11, 15, .35, 0, Math.PI * 2);
+    ctx.ellipse(ground.x + 9, ground.y - 32, 11, 15, -.35, 0, Math.PI * 2);
+    ctx.fill();
   }
-  drawPlayer(player){
-    const p=this.worldToScreen(player.x,player.y,this.camera),c=this.ctx;
-    c.fillStyle="rgba(0,0,0,.28)";c.beginPath();c.ellipse(p.x,p.y+5,13,6,0,0,Math.PI*2);c.fill();
-    c.fillStyle="#d7a477";c.beginPath();c.arc(p.x,p.y-23,7,0,Math.PI*2);c.fill();
-    c.fillStyle="#26364c";c.fillRect(p.x-7,p.y-18,14,18);
-    c.fillStyle="#e1c39a";c.fillRect(p.x-6,p.y-2,5,10);c.fillRect(p.x+2,p.y-2,5,10);
-    c.fillStyle="#f2d4a0";c.fillRect(p.x-8,p.y-18,16,3);
+
+  drawPlayer(player) {
+    const ground = this.worldToScreen(player.x, player.y);
+    const ctx = this.ctx;
+
+    ctx.fillStyle = "rgba(0,0,0,.25)";
+    ctx.beginPath();
+    ctx.ellipse(ground.x, ground.y + 2, 10, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Temporary readable human placeholder, scaled around the ground-contact point.
+    ctx.fillStyle = "#26364c";
+    ctx.fillRect(ground.x - 6, ground.y - 23, 12, 18);
+    ctx.fillStyle = "#d7a477";
+    ctx.beginPath();
+    ctx.arc(ground.x, ground.y - 29, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e1c39a";
+    ctx.fillRect(ground.x - 5, ground.y - 6, 4, 6);
+    ctx.fillRect(ground.x + 1, ground.y - 6, 4, 6);
+    ctx.fillStyle = "#e8d6ad";
+    ctx.fillRect(ground.x - 7, ground.y - 23, 14, 3);
   }
-  drawWorldLabels(world){
-    const c=this.ctx;
-    for(const z of world.zones){
-      const p=this.worldToScreen(z.x+z.w/2,z.y+z.h/2,this.camera);
-      if(p.x>-100&&p.x<this.width+100&&p.y>-50&&p.y<this.height+50){
-        c.save();c.textAlign="center";c.font="700 11px system-ui";c.fillStyle="rgba(245,239,211,.78)";
-        c.shadowColor="#1b2b22";c.shadowBlur=5;c.fillText(z.name,p.x,p.y);c.restore();
+
+  drawWorldLabels(world) {
+    const ctx = this.ctx;
+    for (const zone of world.zones) {
+      const point = this.worldToScreen(zone.x + zone.w / 2, zone.y + zone.h / 2);
+      if (point.x > -100 && point.x < this.width + 100 &&
+          point.y > -50 && point.y < this.height + 50) {
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.font = "700 11px system-ui";
+        ctx.fillStyle = "rgba(245,239,211,.82)";
+        ctx.shadowColor = "#1b2b22";
+        ctx.shadowBlur = 5;
+        ctx.fillText(zone.name, point.x, point.y);
+        ctx.restore();
       }
     }
-    const river=this.worldToScreen(77,36,this.camera);
-    c.save();c.translate(river.x,river.y);c.rotate(-.72);c.textAlign="center";c.font="700 10px system-ui";c.fillStyle="#d7e7df";c.shadowColor="#183b42";c.shadowBlur=5;c.fillText("RIVER ETHIOPE",0,0);c.restore();
-    c.fillStyle="rgba(245,239,211,.62)";c.font="9px system-ui";c.textAlign="right";c.fillText("PLAYABLE SCHEMATIC · NOT TO SCALE",this.width-16,this.height-48);
+    ctx.fillStyle = "rgba(245,239,211,.58)";
+    ctx.font = "9px system-ui";
+    ctx.textAlign = "right";
+    ctx.fillText("SCHEMATIC MAP · ART PLACEHOLDERS", this.width - 16, this.height - 48);
   }
-  render(world,player,camera){
-    this.camera=camera;const c=this.ctx;
-    c.fillStyle=world.reality==="zombie"?"#18231f":"#a9c1b1";c.fillRect(0,0,this.width,this.height);
-    const minX=Math.max(0,Math.floor(camera.x-30)),maxX=Math.min(world.width,Math.ceil(camera.x+30));
-    const minY=Math.max(0,Math.floor(camera.y-30)),maxY=Math.min(world.height,Math.ceil(camera.y+30));
-    for(let sum=minX+minY;sum<=maxX+maxY;sum++){
-      for(let x=minX;x<=maxX;x++){const y=sum-x;if(y>=minY&&y<=maxY)this.drawTile(x,y,world.tileAt(x,y));}
+
+  render(world, player, camera) {
+    this.camera = camera;
+    const ctx = this.ctx;
+    ctx.fillStyle = world.reality === "zombie" ? "#18231f" : "#a9c1b1";
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    // Draw visible map tiles in diagonal order so the diamond plane has no seams.
+    const radius = Math.ceil(Math.max(this.width / this.tileW, this.height / this.tileH)) + 4;
+    const minX = Math.max(0, Math.floor(camera.x - radius));
+    const maxX = Math.min(world.width, Math.ceil(camera.x + radius));
+    const minY = Math.max(0, Math.floor(camera.y - radius));
+    const maxY = Math.min(world.height, Math.ceil(camera.y + radius));
+
+    for (let sum = minX + minY; sum <= maxX + maxY; sum++) {
+      for (let x = minX; x <= maxX; x++) {
+        const y = sum - x;
+        if (y >= minY && y <= maxY) this.drawTile(x, y, world.tileAt(x, y));
+      }
     }
-    const items=[...world.trees,...world.buildings,{...player,type:"player"}].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
-    for(const o of items){if(o.type==="tree")this.drawTree(o);else if(o.type==="player")this.drawPlayer(player);else this.drawBuilding(o);}
+
+    const renderables = [
+      ...world.trees,
+      ...world.buildings,
+      { ...player, type: "player" }
+    ].sort((a, b) => (a.x + a.y) - (b.x + b.y));
+
+    for (const object of renderables) {
+      if (object.type === "tree") this.drawTree(object);
+      else if (object.type === "player") this.drawPlayer(player);
+      else this.drawBuilding(object);
+    }
+
     this.drawWorldLabels(world);
-    c.fillStyle="rgba(15,20,25,.72)";c.fillRect(14,this.height-36,230,22);
-    c.fillStyle="#f1eadb";c.font="11px system-ui";c.textAlign="left";
-    c.fillText(world.reality==="zombie"?"ZOMBIE ABRAKA  /  SURVIVAL REALITY":"NORMAL ABRAKA  /  EVERYDAY LIFE",24,this.height-21);
+    ctx.fillStyle = "rgba(15,20,25,.72)";
+    ctx.fillRect(14, this.height - 36, 230, 22);
+    ctx.fillStyle = "#f1eadb";
+    ctx.font = "11px system-ui";
+    ctx.textAlign = "left";
+    ctx.fillText(
+      world.reality === "zombie"
+        ? "ZOMBIE ABRAKA / SURVIVAL REALITY"
+        : "NORMAL ABRAKA / EVERYDAY LIFE",
+      24,
+      this.height - 21
+    );
   }
 }
