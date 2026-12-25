@@ -1,6 +1,6 @@
 # Character Design
 
-Character artwork is replaceable content. Keep player, ordinary NPC, zombie and survivor assets in designated directories. All characters are designed for a strict 2D top-down game, not isometric or 3D presentation.
+Character artwork is replaceable content. Keep player, ordinary NPC, zombie and survivor assets in designated directories. All characters are designed for the game's strict 2D isometric presentation. Character sprites, animation directions, ground anchors and proportions must remain consistent with the isometric world.
 
 ## Character categories
 
