@@ -1,4 +1,31 @@
 {
   "version": 1,
-  "worlds": []
+  "activeWorld": "abraka_playable",
+  "projection": "2d-isometric",
+  "dimensions": {
+    "width": 88,
+    "height": 72
+  },
+  "geography": {
+    "basis": "Abraka, Ethiope East, Delta State, Nigeria",
+    "status": "interpreted playable schematic",
+    "notSurveyAccurate": true,
+    "referenceNames": [
+      "Abraka",
+      "Ugoh Abraka",
+      "Ekrejeta",
+      "Oteri",
+      "Abraka Inland (Otorho)",
+      "DELSU",
+      "River Ethiope"
+    ],
+    "sourceNotes": [
+      "Published map of Abraka adapted from Ministry of Lands, Survey and Urban Development, Asaba (2008), reproduced in a DELSU-hosted publication.",
+      "DELSU official website identifies its location as P.M.B. 1, Abraka, Delta State, Nigeria."
+    ]
+  },
+  "realities": [
+    "normal",
+    "zombie"
+  ]
 }
