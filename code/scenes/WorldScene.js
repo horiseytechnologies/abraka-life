@@ -1,4 +1,7 @@
 import { Player } from "../entities/Player.js";
+
+const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
 export class WorldScene {
   constructor(){
     this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,35);
@@ -15,15 +18,24 @@ export class WorldScene {
     this.zones=zones;
     for(const z of zones){
       for(let x=z.x;x<z.x+z.w;x+=3)for(let y=z.y;y<z.y+z.h;y+=3){
-        if(rand()>.23)this.buildings.push({type:"building",x:x+rand()*.7,y:y+rand()*.7,w:.9+rand()*.55,d:.8+rand()*.45,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false});
+        if(rand()>.23){
+          const px=Number((x+rand()*.7).toFixed(3));
+          const py=Number((y+rand()*.7).toFixed(3));
+          const id=`building_${slug(z.name)}_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`;
+          this.buildings.push({id,assetId:id,type:"building",zone:slug(z.name),x:px,y:py,w:.9+rand()*.55,d:.8+rand()*.45,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false});
+        }
       }
     }
-    this.buildings.push(
-      {type:"building",x:43,y:35,w:3.7,d:2.8,h:68,label:"DELSU",roof:"#d6c18e"},
-      {type:"building",x:24,y:27,w:2.4,d:1.7,h:42,label:"MARKET",roof:"#b96f4c"},
-      {type:"building",x:65,y:33,w:2.5,d:1.7,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
-    );
-    for(let x=5;x<82;x+=2)for(let y=5;y<67;y+=2)if(rand()>.87)this.trees.push({type:"tree",x:x+rand(),y:y+rand(),dead:false});
+    const landmarks=[
+      {id:"building_landmark_delsu_main",x:43,y:35,w:3.7,d:2.8,h:68,label:"DELSU",roof:"#d6c18e"},
+      {id:"building_landmark_market",x:24,y:27,w:2.4,d:1.7,h:42,label:"MARKET",roof:"#b96f4c"},
+      {id:"building_landmark_town_centre",x:65,y:33,w:2.5,d:1.7,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
+    ];
+    for(const b of landmarks)this.buildings.push({type:"building",assetId:b.id,...b});
+    for(let x=5;x<82;x+=2)for(let y=5;y<67;y+=2)if(rand()>.87){
+      const px=Number((x+rand()).toFixed(3)),py=Number((y+rand()).toFixed(3));
+      this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,type:"tree",x:px,y:py,dead:false});
+    }
     for(const z of zones)z.label=true;
   }
   tileAt(x,y){
