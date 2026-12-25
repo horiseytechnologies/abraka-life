@@ -6,6 +6,17 @@ import { Movement } from "./movement/Movement.js";
 const root=document.querySelector("#game-root"),canvas=document.querySelector("#game-canvas"),ui=document.querySelector("#game-ui");
 const renderer=new IsometricRenderer(canvas),camera=new Camera(),world=new WorldScene(),movement=new Movement();
 movement.attach();
+
+// A reviewed Map Interpreter export placed at this path replaces the temporary schematic.
+// If no export exists yet, the current prototype remains available as a fallback.
+fetch("./data/maps/world-map.json")
+  .then(response=>{if(!response.ok)throw new Error("No imported map yet");return response.json();})
+  .then(mapData=>{
+    world.applyInterpretedMap(mapData);
+    camera.x=world.player.x;
+    camera.y=world.player.y;
+  })
+  .catch(()=>{});
 ui.innerHTML=`<header class="topbar"><div class="brand"><span class="brand-mark">A</span><div><strong>ABRAKA LIFE</strong><small>DELTA STATE · NIGERIA</small></div></div><div class="top-actions"><button id="world-toggle" class="world-toggle">Enter Zombie Abraka</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div></header><aside class="location-card"><span class="live-dot"></span><div><b id="zone-name">Abraka Town</b><small id="world-name">Normal Abraka</small></div></aside><div class="map-stamp">ABRAKA<br><span>ISOMETRIC WORLD</span></div><div class="controls-hint">WASD / ARROWS TO MOVE · DRAG TO EXPLORE</div><div class="joystick" id="joystick"><div class="stick" id="stick"></div></div><div class="world-key"><i></i> Town roads <i class="water-key"></i> Ethiope river</div>`;
 const toggle=ui.querySelector("#world-toggle");toggle.addEventListener("click",()=>{world.toggleReality();toggle.textContent=world.reality==="normal"?"Enter Zombie Abraka":"Return to Normal Abraka";ui.querySelector("#world-name").textContent=world.reality==="normal"?"Normal Abraka":"Zombie Abraka";});
 ui.querySelector("#zoom-in").addEventListener("click",()=>{camera.zoom=Math.min(1.5,camera.zoom+.1);renderer.tileW=56*camera.zoom;renderer.tileH=28*camera.zoom;});
