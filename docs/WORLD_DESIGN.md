@@ -24,7 +24,7 @@ The example is illustrative, not a declaration of a real named supermarket. Neve
 
 ## Isometric visual perspective
 
-Abraka Life uses a 2D isometric view. It is not conventional top-down and it is not 3D. The map is presented as an angled, diamond-oriented plane. Buildings, vehicles, trees, props and characters are 2D artwork positioned in that projected world. The visual perspective should make the town readable while retaining a consistent map layout between realities.
+Abraka Life uses a consistent 2D isometric view. The map is presented as an angled, diamond-oriented plane. Buildings, vehicles, trees, props and characters are 2D artwork positioned in that projected world. The visual perspective should make the town readable while retaining a consistent map layout between realities.
 
 The map's underlying coordinates and geography must remain independent of screen projection. Use a single isometric projection for both realities. Roads, buildings, walkable surfaces and landmarks must align in both states. Character ground anchors and object footprints must support convincing placement and depth sorting.
 
