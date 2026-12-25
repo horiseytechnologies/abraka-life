@@ -18,7 +18,7 @@ joy.addEventListener("pointerup",release);joy.addEventListener("pointercancel",r
 function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=Math.min(38,len),x=len?dx/len:0,y=len?dy/len:0;movement.setJoystick(x,y);stick.style.transform=`translate(${x*m}px,${y*m}px)`;}
 let last=performance.now(),drag=null;
 canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"){drag={x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;camera.x=drag.cx+(dx-dy)/renderer.tileW;camera.y=drag.cy+(dx+dy)/renderer.tileW;}});
+canvas.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;camera.x=drag.cx-(dx/renderer.tileW+dy/renderer.tileH);camera.y=drag.cy-(-dx/renderer.tileW+dy/renderer.tileH);}});
 canvas.addEventListener("pointerup",()=>drag=null);
 function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;movement.update(world.player,dt,world);if(!drag)camera.follow(world.player,world);const z=world.zones.find(v=>world.player.x>=v.x&&world.player.x<=v.x+v.w&&world.player.y>=v.y&&world.player.y<=v.y+v.h);ui.querySelector("#zone-name").textContent=z?z.name:"Abraka outskirts";renderer.render(world,world.player,camera);requestAnimationFrame(frame);}
 camera.x=world.player.x;camera.y=world.player.y;requestAnimationFrame(frame);
