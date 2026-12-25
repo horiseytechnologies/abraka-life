@@ -1,35 +1,160 @@
-# ABRAKA LIFE — MASTER DEVELOPMENT AND ARCHITECTURAL GUIDE
+# ABRAKA LIFE — MASTER DEVELOPMENT AND GAME DESIGN GUIDE
 
-Version 1.0. This is the governing technical document for this repository.
+Version 1.1. This document governs the repository. The approved game concept in this guide takes precedence over earlier prototype assumptions.
 
-## Identity and scope
-Abraka Life is independent of iPlace. Never import iPlace locations, characters, stories, mechanics, product language or architecture. Do not invent locations, story events, opening sequences or missions. The Spirit World is the initial technical prototype specified by the project guide; it does not define the entire game's identity or future world structure. Keep each reality's content and rules separate.
+## 1. Identity
 
-## Foundation
-Use lightweight HTML5, JavaScript ES modules, Canvas 2D and JSON. Keep the project static-web capable and local-first. Do not introduce a heavy game engine or unnecessary build step. The initial prototype is strictly 2D top-down, not isometric or 3D.
+Abraka Life is a 2D top-down life simulation and zombie-survival game based on Abraka, Delta State, Nigeria.
 
-## Asset replacement
-Register runtime assets centrally in `manifest.json`; animation metadata belongs in `animations.json`. Artwork must be replaceable without rewriting gameplay mechanics. Record actual sprite dimensions and frame layouts rather than guessing.
+Its central identity is: **One town. Two realities. Two different ways of living.**
 
-## Input
-Mobile virtual joystick is a first-class controller. Keyboard and optional gamepad feed the same normalized input contract. Controllers produce input state; movement interprets it. Touch UI input remains separate from directional movement.
+The two realities are:
+- **Normal Abraka:** a complete everyday-life simulation.
+- **Zombie Abraka:** the same geographical town after a fictional zombie apocalypse.
 
-## Economy and paid access
-Coins are virtual currency backed by a transaction ledger. Keep coins separate from real money. Passport ownership and world-access entitlements are persistent, server-authoritative records. Paid Zombie World access must be verified server-side before access is granted. Paystack and/or Stripe may sit behind a provider-neutral interface. Never put provider secrets in browser code, trust client payment callbacks, or grant paid access from client-side checks. Do not activate live payments or set prices until provider accounts, backend persistence, product rules and explicit approval exist.
+Abraka Life is independent of iPlace. Never import iPlace locations, characters, stories, mechanics, product language or architecture. Do not invent locations, story events, missions or systems and present them as approved.
 
-## Data and security
-JSON under `data/` is static configuration, not authoritative live player balances or entitlements. Persistent player accounts, wallet ledger, payment records, passports and access permissions belong in a database. Validate all balance changes server-side. Verify webhook signatures and process events idempotently. Store secrets only in server environment variables.
+## 2. Shared geography, paired realities
 
-## Implementation phases
-1. Foundation and validation.
-2. Core engine.
-3. Player, animation contract, controllers, movement and collision.
-4. World and map systems.
-5. Zombie and combat systems when requirements are defined.
-6. Inventory and economy.
-7. Audio and UI.
-8. Expansion.
-9. Future worlds, kept architecturally separate.
+The two realities occupy the same underlying geographical plane. They are not separate towns and must not be designed as unrelated maps.
 
-## Integrity
-Every module must have one clear responsibility. Avoid duplicate managers and competing sources of truth. Do not implement speculative systems without approved requirements. Update documentation and validation when structure changes.
+A road, junction, building, property or landmark has a stable geographical identity. Its state can differ by reality:
+- Normal Abraka may contain functioning shops, occupied homes, active businesses, ordinary residents and maintained roads.
+- Zombie Abraka may contain abandoned or damaged versions of the same buildings, debris, abandoned vehicles, overgrowth, zombies and survivors.
+
+Use shared location identifiers and paired world-state data. Do not duplicate geography in a way that allows the corresponding locations to drift apart. Keep reality-specific visuals, actors, conditions, interactions, sounds and rules separate.
+
+A player switching realities remains at the corresponding position in the same town. The switch is a world-state transition, not merely a visual filter.
+
+## 3. Geographical foundation
+
+Base the map on researched real Abraka geography. Research roads, junctions, settlements, DELSU, residential areas, commercial areas, shops and recognisable landmarks using reliable maps and local references. Google Maps and a published map of Abraka are research references, not game assets or permission to reproduce proprietary material.
+
+Do not guess street layouts or invent real landmarks. Maintain a source/research record for map decisions. The game map is a playable interpretation, not a claim of survey-grade accuracy.
+
+DELSU is important to the fictional outbreak premise. Do not add unapproved real-world locations.
+
+## 4. Fictional outbreak premise
+
+The current story concept places the outbreak origin at Delta State University. Students are working on agricultural improvement using artificial intelligence. A laboratory incident exposes people, mutations begin and infection spreads from the university into the surrounding town. Government forces eventually isolate Abraka through a lockdown.
+
+The proposed dietary susceptibility element is fictional and not scientifically established: certain dietary habits are suggested to influence susceptibility, while newcomers without those habits may be affected more quickly. Treat this as an unresolved fictional story device. Do not present it as real biology or medical fact. Its mechanism and narrative treatment require later approval.
+
+A short introductory cinematic is planned to establish the research, incident, mutations, spread and lockdown. Do not invent additional plot details.
+
+## 5. Visual and technical foundation
+
+Use lightweight HTML5, JavaScript ES modules, Canvas 2D and JSON. The world is strictly 2D top-down, not isometric and not 3D. Keep the project static-web capable and local-first. Do not introduce a heavy game engine or unnecessary build step.
+
+The art direction must support recognisable buildings, connected roads, characters, shops, homes, vehicles, environmental details and two corresponding states of the same locations. Placeholder geometry is acceptable during foundation work, provided art can later replace it without rewriting gameplay.
+
+Register runtime assets centrally in `manifest.json`; animation metadata belongs in `animations.json`. Record actual sprite dimensions and frame layouts rather than guessing.
+
+## 6. Normal Abraka: everyday-life simulation
+
+Normal Abraka is a complete playable experience, not a lobby or waiting room for Zombie Abraka.
+
+Planned activity categories:
+- Work and earn through jobs and economic activities, including taxi driving and commercial motorcycle operations.
+- Buy goods, shop, acquire houses and own property.
+- Meet other players, chat, share items, trade and play mini-games.
+- Participate in ordinary town life and social activities.
+
+The precise job catalogue, prices, progression and individual interactions remain to be designed. Do not invent them as settled requirements.
+
+## 7. Zombie Abraka: survival
+
+Zombie Abraka is the transformed state of the same town. Corresponding roads and buildings retain their geographical positions, while their condition and activity change.
+
+Planned activities include:
+- Fight NPC-controlled zombies.
+- Search buildings and collect valuable objects and supplies.
+- Establish camps and fortresses.
+- Occupy and clear buildings.
+- Acquire empty land and construct bases.
+- Protect survivors and develop defended settlements.
+- Expand and defend territory.
+
+Zombie population is replenished over time. Players cannot permanently eliminate every zombie from Abraka. Population rules, spawn logic and zombie behaviour require later design.
+
+## 8. World switching and passport
+
+Players can access Normal Abraka without a Zombie Abraka passport. Zombie Abraka requires a valid passport issued by the game producers. The current concept proposes a paid monthly renewal.
+
+The switch changes the active world state, environment, building condition, characters, NPCs, audio, interactions and available gameplay. Preserve the player's corresponding geographical position where the transition permits it.
+
+Passport rules, prices, renewal grace periods, refunds and edge cases must be specified before live implementation. No price is approved in this guide. Do not activate live payments or grant access until backend persistence, provider accounts, product rules and explicit approval exist.
+
+## 9. Property, ownership and fortresses
+
+Property ownership is shared across the two realities through a stable property/location identity. A house bought in Normal Abraka corresponds to the same building in Zombie Abraka.
+
+Ownership does not guarantee security. An unattended property may become occupied by zombies. Returning owners may need to clear it before using it safely.
+
+Fortresses can be created by converting existing properties or constructing on purchased empty land. The current construction concept uses readily available materials, initially including wood. Property size constrains the possible fortress footprint and capacity.
+
+Fortresses may accommodate survivors. The proposed model has residents paying tributes for accommodation and protection; the owner shares tribute income with people assigned to defend the fortress. Rates, roles, permissions, payment rules and exploitation safeguards remain to be designed. Do not implement an assumed formula.
+
+## 10. Economy
+
+Normal Abraka is the primary earning environment. Zombie Abraka is a resource-recovery environment.
+
+The intended loop is:
+1. Work and earn virtual money in Normal Abraka.
+2. Use money for goods, equipment, property and eligible passport access.
+3. Explore Zombie Abraka and recover valuable objects.
+4. Return to Normal Abraka.
+5. Sell recovered objects to NPC buyers or trade with other players.
+6. Use the proceeds to support further play.
+
+Coins are virtual currency, not real money. Keep wallet balance separate from transaction history and record every change in an auditable ledger. Do not invent exchange rates or assume that every recovered object has a fixed sale value.
+
+## 11. Multiplayer and NPCs
+
+The online version is intended to support players seeing and interacting with one another. Current interaction categories are chat, item sharing, cooperation and alliances, mini-games, trading and tribute payments. Keep the first implementation focused and modular.
+
+Zombies are NPCs, not player-controlled characters. Normal Abraka also contains NPCs. The concept calls for a stable baseline NPC population in Normal Abraka that can scale with player population. Exact scaling, server authority and population limits remain open design decisions.
+
+## 12. Progress and open-ended play
+
+The game has no predetermined final ending. Potential Zombie Abraka measures of progress include zombies defeated, fortresses and camps established, survivors protected, territory controlled, resources recovered, tribute income and reputation. These are progression concepts, not yet implemented score rules.
+
+## 13. Two product versions
+
+Maintain two builds from one project:
+- **Online version:** public multiplayer experience, deployed online with server-backed persistence and trusted services.
+- **Private offline version:** local build for private development, experimentation and detailed testing without public hosting constraints.
+
+Do not fork the game into unrelated codebases. Separate environment configuration and online-only services cleanly. Offline mode must not pretend to verify online payments or issue real paid entitlements.
+
+## 14. Architecture and security
+
+- Mobile virtual joystick is a first-class controller.
+- Keyboard and optional gamepad feed the same normalized input contract.
+- Controllers produce input state; movement interprets it.
+- Touch UI input remains separate from directional movement.
+- JSON under `data/` is static configuration, not authoritative live player balances, ownership, payments or passport entitlements.
+- Persistent accounts, wallets, ledger entries, property ownership, payments, passports and access permissions belong in trusted persistent storage.
+- Validate balance changes and ownership server-side.
+- Verify webhook signatures and process payment events idempotently.
+- Store secrets only in server environment variables.
+- Never trust client callbacks or client-side checks to grant paid access.
+
+## 15. Implementation phases
+
+1. Foundation, documentation and validation.
+2. Core 2D renderer, camera, asset loading and scene lifecycle.
+3. Player entity, animation contract, controllers, movement and collision.
+4. Shared geographical map model and paired Normal/Zombie world-state layers.
+5. Normal Abraka core life-simulation loop.
+6. Zombie Abraka survival, NPC zombies and combat.
+7. Shared property identity, inventory, scavenging and economy.
+8. Passport, server persistence, payment verification and multiplayer services.
+9. Audio, UI, cinematic and polish.
+10. Expansion, private offline build and future content.
+
+Phases may be refined after review. Do not start speculative mechanics simply because folders exist.
+
+## 16. Integrity
+
+Every module must have one clear responsibility. Avoid duplicate managers and competing sources of truth. Update documentation, validation and tests when structure changes. The concept above defines intended direction; it does not claim that any unimplemented system is already functional.
