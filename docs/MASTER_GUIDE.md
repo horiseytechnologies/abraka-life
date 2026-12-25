@@ -1,6 +1,6 @@
 # ABRAKA LIFE — MASTER DEVELOPMENT AND GAME DESIGN GUIDE
 
-Version 1.2. This is the governing project document. It supersedes earlier repository notes that describe the game as top-down. The approved visual perspective is **2D isometric**.
+Version 1.2. This is the governing project document. The approved visual perspective throughout the project is **2D isometric**.
 
 ## 1. Game identity
 
@@ -40,7 +40,7 @@ A short introductory cinematic is planned to establish the research, incident, m
 
 ## 5. Visual and technical foundation
 
-The game is **strictly 2D isometric**. It is not a conventional top-down game and it is not a 3D game. Use an isometric view: the world is represented on a 2D plane with an angled, diamond-grid presentation that gives buildings, roads and objects visible sides and depth cues. Characters and environmental objects are rendered as 2D sprites.
+The game uses a **strict 2D isometric perspective**. The world is represented on a 2D plane with an angled, diamond-grid presentation that gives buildings, roads and objects visible sides and depth cues. Characters and environmental objects are rendered as 2D sprites.
 
 Use lightweight HTML5, JavaScript ES modules, Canvas 2D and JSON. Keep the project static-web capable and local-first. Do not introduce a heavy game engine or unnecessary build step.
 
