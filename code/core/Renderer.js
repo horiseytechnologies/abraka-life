@@ -84,8 +84,9 @@ export class IsometricRenderer {
     const width = building.w || 1;
     const depth = building.d || 1;
     const height = building.h || 28;
-    const x = building.x;
-    const y = building.y;
+    // Building x/y remain the footprint centre, matching the world data.
+    const x = building.x - width / 2;
+    const y = building.y - depth / 2;
 
     // Four footprint corners in map space, projected through the same transform
     // as the ground. This keeps the building aligned with the isometric streets.
