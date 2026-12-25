@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "types": [
+    "earn",
+    "spend",
+    "purchase",
+    "refund",
+    "adjustment"
+  ]
+}

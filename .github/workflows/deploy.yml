@@ -1,0 +1,9 @@
+# Deployment is reserved until the runtime and Vercel configuration are approved.
+name: Deployment placeholder
+on:
+  workflow_dispatch:
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deployment is not configured yet."

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "currencies": [
+    {
+      "id": "coins",
+      "kind": "virtual",
+      "displayName": "Coins",
+      "spendable": true,
+      "purchasableWithRealMoney": false
+    }
+  ]
+}

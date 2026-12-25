@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "joystick": {
+    "enabled": true,
+    "position": "bottom-left"
+  },
+  "keyboard": {
+    "enabled": true
+  },
+  "gamepad": {
+    "enabled": false
+  }
+}

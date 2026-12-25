@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "currencyId": "coins",
+  "startingBalance": 0,
+  "earningRules": [],
+  "spendingRules": [],
+  "note": "Rules are inactive until implemented and validated server-side."
+}

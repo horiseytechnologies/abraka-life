@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "rules": [],
+  "note": "Restricted access must be validated server-side."
+}
