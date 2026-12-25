@@ -27,7 +27,7 @@ Players cannot permanently eliminate all zombies. Exact AI, combat, spawn and ba
 
 ## Shared systems
 
-- One map identity with paired Normal/Zombie state layers.
+- One geographical map identity with paired Normal/Zombie state layers.
 - Player location continuity when switching realities.
 - Property ownership shared between realities.
 - Inventory and item identities that support recovery in Zombie Abraka and sale/trade in Normal Abraka.
@@ -50,6 +50,10 @@ The online game is multiplayer. Current interaction categories are chat, item sh
 ## Fortress economy
 
 Fortresses may be made from existing properties or constructed on purchased empty land. Available land size constrains the fortress footprint. The current construction direction begins with accessible materials such as wood. Survivors may pay tribute for protection and accommodation, with the owner sharing tribute income with defenders. Do not invent rates, formulas or staffing mechanics before approval.
+
+## Presentation-independent gameplay
+
+Abraka Life uses a 2D isometric view. Gameplay must not depend on isometric screen pixels. Movement, collision, interaction distance, property boundaries and navigation use world/map coordinates. The renderer projects those coordinates into the isometric view. This keeps gameplay consistent when camera zoom, viewport size or rendering details change.
 
 ## Open-ended progression
 
