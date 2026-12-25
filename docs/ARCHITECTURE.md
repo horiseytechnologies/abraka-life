@@ -6,7 +6,7 @@
 
 ## Isometric presentation
 
-The game is 2D isometric, not conventional top-down and not 3D. Store geography, movement, collision and navigation in world/map coordinates. Convert world coordinates to isometric screen coordinates only for rendering and input picking. Convert pointer positions back into world coordinates when selecting map objects.
+The game uses a consistent 2D isometric presentation. Store geography, movement, collision and navigation in world/map coordinates. Convert world coordinates to isometric screen coordinates only for rendering and input picking. Convert pointer positions back into world coordinates when selecting map objects.
 
 Keep the projection mathematically consistent across roads, buildings, characters, collision shapes and interactive objects. Render order must account for depth so characters and objects appear in front of or behind one another correctly. Sprite anchor points and ground-contact points must be explicit metadata. Do not use the visual sprite rectangle as the only collision shape.
 
