@@ -1,6 +1,6 @@
 # Abraka Life
 
-Abraka Life is a 2D top-down life simulation and zombie-survival game based on Abraka, Delta State, Nigeria.
+Abraka Life is a 2D isometric life simulation and zombie-survival game based on Abraka, Delta State, Nigeria.
 
 ## Core identity
 
@@ -37,7 +37,7 @@ Zombie Abraka requires a valid producer-issued passport. The current concept pro
 ## Technology foundation
 
 - HTML5, JavaScript ES modules and Canvas 2D.
-- Strict 2D top-down presentation. No isometric or 3D world.
+- Strict 2D isometric presentation using 2D sprites and environments. No 3D world or 3D asset pipeline.
 - Lightweight, static-web capable foundation.
 - Replaceable art registered through `manifest.json`; animation metadata in `animations.json`.
 - Mobile joystick, keyboard and optional gamepad feed a shared input contract.
