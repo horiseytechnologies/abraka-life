@@ -2,7 +2,7 @@
 
 This document defines how animated 2D artwork is authored, described, registered and played in Abraka Life.
 
-Abraka Life uses a **2D isometric perspective**. It is not a top-down game and it is not 3D. All character and world animation assets must be designed to read correctly within the isometric world.
+Abraka Life uses a **2D isometric perspective**. All character and world animation assets must be designed to read correctly within the isometric world.
 
 ## 1. Core rules
 
