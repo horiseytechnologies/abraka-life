@@ -15,7 +15,7 @@ export class IsometricRenderer {
   }
   worldToScreen(x,y,camera){
     return {x:(x-y)*this.tileW/2-camera.x*0+this.width/2-(camera.x-camera.y)*this.tileW/2,
-      y:(x+y)*this.tileH/2-this.height/2-(camera.x+camera.y)*this.tileH/2};
+      y:this.height/2+((x+y)-(camera.x+camera.y))*this.tileH/2};
   }
   screenToWorld(sx,sy){
     const a=(sx*2/this.tileW), b=(sy*2/this.tileH);
@@ -86,7 +86,8 @@ export class IsometricRenderer {
       for(let x=minX;x<=maxX;x++){const y=sum-x;if(y>=minY&&y<=maxY)this.drawTile(x,y,world.tileAt(x,y));}
     }
     const items=[...world.trees,...world.buildings,{...player,type:"player"}].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
-    for(const o of items){if(o.type==="tree")this.drawTree(o);else if(o.type==="player")this.drawPlayer(player);else this.drawBuilding(o);}\n    this.drawWorldLabels(world);
+    for(const o of items){if(o.type==="tree")this.drawTree(o);else if(o.type==="player")this.drawPlayer(player);else this.drawBuilding(o);}
+    this.drawWorldLabels(world);
     c.fillStyle="rgba(15,20,25,.72)";c.fillRect(14,this.height-36,230,22);
     c.fillStyle="#f1eadb";c.font="11px system-ui";c.textAlign="left";
     c.fillText(world.reality==="zombie"?"ZOMBIE ABRAKA  /  SURVIVAL REALITY":"NORMAL ABRAKA  /  EVERYDAY LIFE",24,this.height-21);
