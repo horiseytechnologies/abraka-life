@@ -2,7 +2,13 @@
 
 ## Application flow
 
-`index.html` loads `code/main.js`. Core owns lifecycle, timing, rendering, camera, scene coordination and asset loading. Scenes compose shared map data, reality-specific world state, entities, gameplay systems and UI.
+`index.html` loads `code/main.js`. Core owns lifecycle, timing, the 2D isometric renderer, camera, coordinate transforms, depth sorting, scene coordination and asset loading. Scenes compose shared map data, reality-specific world state, entities, gameplay systems and UI.
+
+## Isometric presentation
+
+The game is 2D isometric, not conventional top-down and not 3D. Store geography, movement, collision and navigation in world/map coordinates. Convert world coordinates to isometric screen coordinates only for rendering and input picking. Convert pointer positions back into world coordinates when selecting map objects.
+
+Keep the projection mathematically consistent across roads, buildings, characters, collision shapes and interactive objects. Render order must account for depth so characters and objects appear in front of or behind one another correctly. Sprite anchor points and ground-contact points must be explicit metadata. Do not use the visual sprite rectangle as the only collision shape.
 
 ## Two realities, one geography
 
@@ -12,10 +18,10 @@ Do not create two independently authored maps that can drift apart. Do not reduc
 
 ## Domains
 
-- `core/`: runtime, lifecycle, rendering, camera and loading.
-- `world/`: shared geography, maps and active reality state.
+- `core/`: runtime, lifecycle, renderer, projection, camera, depth sorting and loading.
+- `world/`: shared geography, map data, navigation and active reality state.
 - `entities/`: player, NPCs, zombies and other actors.
-- `movement/`: movement, collision and spatial calculations.
+- `movement/`: world-space movement, collision and spatial calculations.
 - `controllers/`: joystick, keyboard and optional gamepad input adapters.
 - `systems/`: interactions and modular gameplay services.
 - `economy/`: virtual currency, inventory value and transaction logic.
