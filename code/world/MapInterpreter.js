@@ -51,24 +51,24 @@ export class MapInterpreter {
     for (let y=0; y<mapHeight; y++) for (let x=0; x<mapWidth; x++) {
       const kind = grid[y][x];
       if (!kind || kind === "grass" || kind === "blocked" || visited.has(key(x,y))) continue;
-      const queue=[[x,y]], component=[];
+      const queue=[[x,y]];
+      let head=0,minX=x,maxX=x,minY=y,maxY=y,sumX=0,sumY=0,count=0;
       visited.add(key(x,y));
-      while(queue.length){
-        const [cx,cy]=queue.shift(); component.push([cx,cy]);
+      while(head<queue.length){
+        const [cx,cy]=queue[head++];count++;sumX+=cx;sumY+=cy;
+        minX=Math.min(minX,cx);maxX=Math.max(maxX,cx);minY=Math.min(minY,cy);maxY=Math.max(maxY,cy);
         for(const [nx,ny] of [[cx+1,cy],[cx-1,cy],[cx,cy+1],[cx,cy-1]]){
           if(nx<0||ny<0||nx>=mapWidth||ny>=mapHeight||visited.has(key(nx,ny))||grid[ny][nx]!==kind)continue;
           visited.add(key(nx,ny));queue.push([nx,ny]);
         }
       }
-      const xs=component.map(p=>p[0]),ys=component.map(p=>p[1]);
-      const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
       const prefix={building:"building",landmark:"landmark",vegetation:"vegetation",road:"road",water:"water"}[kind]||kind;
       const id=`${prefix}_${String(minX).padStart(3,"0")}_${String(minY).padStart(3,"0")}`;
       features.push({
         id, assetId: kind==="building"||kind==="landmark"?id:undefined, kind,
         x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1,
-        center:{x:Number((xs.reduce((a,b)=>a+b,0)/xs.length).toFixed(2)),y:Number((ys.reduce((a,b)=>a+b,0)/ys.length).toFixed(2))},
-        cellCount:component.length
+        center:{x:Number((sumX/count).toFixed(2)),y:Number((sumY/count).toFixed(2))},
+        cellCount:count
       });
     }
     return {
