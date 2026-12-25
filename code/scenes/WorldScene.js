@@ -38,7 +38,37 @@ export class WorldScene {
     }
     for(const z of zones)z.label=true;
   }
+  applyInterpretedMap(mapData){
+    if(!mapData || mapData.schemaVersion!==1 || !mapData.dimensions || !Array.isArray(mapData.cells) || !Array.isArray(mapData.features)) {
+      throw new Error("Unsupported or invalid interpreted map data.");
+    }
+    this.width=mapData.dimensions.width;
+    this.height=mapData.dimensions.height;
+    this.mapCells=new Map(mapData.cells.map(cell=>[`${cell.x},${cell.y}`,cell.kind]));
+    this.buildings=[];
+    this.trees=[];
+    this.zones=[];
+    for(const feature of mapData.features){
+      if(feature.kind==="building" || feature.kind==="landmark"){
+        this.buildings.push({
+          id:feature.id,assetId:feature.assetId||feature.id,type:"building",
+          x:feature.center?.x ?? feature.x+feature.w/2,
+          y:feature.center?.y ?? feature.y+feature.h/2,
+          w:Math.max(.6,feature.w),d:Math.max(.6,feature.h),h:feature.kind==="landmark"?44:26,
+          label:feature.kind==="landmark"?feature.label:undefined,worn:false
+        });
+      } else if(feature.kind==="vegetation"){
+        this.trees.push({id:feature.id,type:"tree",x:feature.center?.x ?? feature.x,y:feature.center?.y ?? feature.y,dead:false});
+      }
+    }
+    this.importedMapMetadata=mapData.source||{};
+    return this;
+  }
   tileAt(x,y){
+    if(this.mapCells){
+      const kind=this.mapCells.get(`${Math.floor(x)},${Math.floor(y)}`);
+      return kind==="water"?"water":kind==="road"?"road":"grass";
+    }
     if((x>74&&x<81&&y>3&&y<69)||(x>71&&x<78&&y>28&&y<36))return "water";
     const mainRoad=(Math.abs(y-25)<1.1)||(Math.abs(x-31)<1.1)||(Math.abs(y-48)<.8)||(Math.abs(x-57)<.8);
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
