@@ -1,5 +1,40 @@
 # Architecture
 
-`index.html` loads `code/main.js`. Core owns lifecycle, timing, rendering, camera, scene coordination and asset loading. Scenes compose world data, entities, gameplay systems and UI. Controllers produce normalized input; movement and collision interpret it. Economy and access are separate domains. Trusted API/server services validate payments, wallet mutations and passport entitlements.
+## Application flow
 
-Boundaries: `core/` runtime; `world/` environment data; `entities/` actors; `movement/` spatial calculations; `controllers/` input adapters; `systems/` gameplay services; `economy/` virtual currency; `access/` passports and entitlements; `scenes/` state composition; `ui/` presentation; `api/` HTTP handlers; `server/` trusted business rules; `data/` static configuration; asset directories hold replaceable media.
+`index.html` loads `code/main.js`. Core owns lifecycle, timing, rendering, camera, scene coordination and asset loading. Scenes compose shared map data, reality-specific world state, entities, gameplay systems and UI.
+
+## Two realities, one geography
+
+Model Abraka's geography once using stable location identifiers and spatial data. Normal Abraka and Zombie Abraka reference the same locations but supply separate state layers for building condition, actors, population, audio, interactions and environmental details. A reality switch changes the active state layer while preserving the corresponding map position.
+
+Do not create two independently authored maps that can drift apart. Do not reduce switching to a palette or visual filter.
+
+## Domains
+
+- `core/`: runtime, lifecycle, rendering, camera and loading.
+- `world/`: shared geography, maps and active reality state.
+- `entities/`: player, NPCs, zombies and other actors.
+- `movement/`: movement, collision and spatial calculations.
+- `controllers/`: joystick, keyboard and optional gamepad input adapters.
+- `systems/`: interactions and modular gameplay services.
+- `economy/`: virtual currency, inventory value and transaction logic.
+- `access/`: passports and world entitlements.
+- `scenes/`: scene/state composition.
+- `ui/`: presentation.
+- `api/`: HTTP handlers.
+- `server/`: trusted business rules and persistence integration.
+- `data/`: static configuration, map metadata and registries.
+- Asset directories: replaceable media.
+
+## Shared and reality-specific data
+
+Shared data includes geographical coordinates, roads, junctions, building footprints and stable property/location IDs. Reality-specific data includes appearance, building condition, active NPCs, zombies, environmental changes, sounds and available interactions. Property ownership is a shared persistent record, not two independent ownership records.
+
+## Online and offline builds
+
+Use one codebase with separate configuration/adapters. The online version uses multiplayer and trusted server persistence. The private offline version supports local experimentation and must not impersonate server-verified payment or paid access.
+
+## Trusted services
+
+Payment, wallet changes, passport validity, property ownership and paid access are server-authoritative. Client modules request actions and display results; they do not grant entitlements. Payment provider adapters remain inactive until approved and configured.
