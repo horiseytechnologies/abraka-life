@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abraka Life | Map Interpreter</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#19231e;--line:#334239;--text:#f1f0e6;--muted:#a7b3a6;--accent:#d8c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}header{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}header small{display:block;color:var(--muted);letter-spacing:.14em;font-size:10px;margin-top:5px}h1{font-size:19px;letter-spacing:.08em;margin:0}.badge{color:var(--accent);border:1px solid #6b6246;border-radius:30px;padding:7px 12px;font-size:11px}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;padding:18px;max-width:1500px;margin:auto}.panel,.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.panel h2,.stage h2{font-size:13px;letter-spacing:.1em;margin:0 0 14px}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}input[type=file],input[type=number]{width:100%;background:#101813;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}input[type=range]{width:100%}.legend{display:grid;gap:8px}.legend div{display:flex;align-items:center;gap:9px;color:#d8ded4;font-size:12px}.swatch{width:16px;height:16px;border-radius:4px;border:1px solid #ffffff35}.hint{color:var(--muted);font-size:11px;line-height:1.55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button{border:1px solid var(--line);border-radius:8px;padding:10px 13px;background:#24332a;color:var(--text);font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:#1d251d;border:0}button:disabled{opacity:.4;cursor:not-allowed}.workspace{display:grid;gap:18px}.stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.canvases{display:grid;grid-template-columns:1fr 1fr;gap:12px}.canvas-wrap{min-width:0}.canvas-wrap span{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}canvas{display:block;width:100%;height:430px;object-fit:contain;background:#0d1410;border:1px solid var(--line);border-radius:9px;image-rendering:pixelated}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.stat{background:#111a15;border:1px solid var(--line);padding:9px 11px;border-radius:8px;color:var(--muted);font-size:11px}.stat b{color:var(--text);display:block;font-size:17px;margin-top:3px}.notice{padding:11px 12px;background:#332d1d;border:1px solid #685b36;color:#e9dcae;border-radius:8px;font-size:11px;line-height:1.5;margin-top:13px}.feature-list{max-height:220px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.8}.empty{color:var(--muted);font-size:12px;padding:60px 10px;text-align:center}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:10px}header{padding:16px}.canvases{grid-template-columns:1fr}canvas{height:300px}}
+</style></head>
+<body>
+<header><div><h1>ABRAKA LIFE / MAP INTERPRETER</h1><small>FLAT MAP INTAKE · FEATURE EXTRACTION · ISOMETRIC WORLD DATA</small></div><span class="badge">AUTHORING TOOL · v1</span></header>
+<main class="layout">
+<aside class="panel">
+<h2>01 / SOURCE MAP</h2>
+<div class="field"><label>Upload a flat, colour-coded map</label><input id="file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<p class="hint">Use a clean overhead map image. Colour regions using the legend below. This first version reads the colour key, groups connected regions and converts them into world-grid data. It does not guess roads or buildings from an ordinary satellite photograph.</p>
+<div class="field"><label>World cell size <b id="cellLabel">8 px</b></label><input id="cell" type="range" min="2" max="32" value="8"></div>
+<div class="field"><label>Colour tolerance <b id="tolLabel">65</b></label><input id="tolerance" type="range" min="0" max="180" value="65"></div>
+<h2 style="margin-top:22px">02 / COLOUR KEY</h2><div class="legend" id="legend"></div>
+<div class="actions"><button id="interpret" class="primary" disabled>Interpret map</button><button id="reset">Reset</button></div>
+<div class="notice">Important: this is a draft interpretation. Check the extracted features and correct the source map before using it as Abraka's geographical foundation. Never treat guessed or unverified roads as real geography.</div>
+</aside>
+<section class="workspace">
+<div class="stage"><div class="stage-head"><h2>03 / MAP PREVIEW</h2><span class="hint" id="filename">No map loaded</span></div><div class="canvases"><div class="canvas-wrap"><span>Original flat map</span><canvas id="source"></canvas></div><div class="canvas-wrap"><span>Extracted world grid</span><canvas id="output"></canvas></div></div><div class="stats"><div class="stat">WORLD WIDTH<b id="width">—</b></div><div class="stat">WORLD HEIGHT<b id="height">—</b></div><div class="stat">FEATURES FOUND<b id="features">—</b></div><div class="stat">MAPPED CELLS<b id="cells">—</b></div></div></div>
+<div class="stage"><div class="stage-head"><h2>04 / INTERPRETATION REPORT</h2><button id="download" class="primary" disabled>Export world-map.json</button></div><div id="report" class="feature-list">Upload a map and select Interpret map to see detected roads, water, buildings, vegetation and landmarks.</div></div>
+</section></main>
+<script type="module">
+import { MapInterpreter, DEFAULT_PALETTE } from "../code/world/MapInterpreter.js";
+const $=id=>document.getElementById(id);
+let sourceImage=null,result=null;
+$("legend").innerHTML=DEFAULT_PALETTE.map(p=>'<div><i class="swatch" style="background:'+p.color+'"></i>'+p.label+' <code>'+p.color+'</code></div>').join("");
+$("cell").addEventListener("input",()=>{$("cellLabel").textContent=$("cell").value+" px";});
+$("tolerance").addEventListener("input",()=>{$("tolLabel").textContent=$("tolerance").value;});
+$("file").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{sourceImage=img;$("filename").textContent=file.name;$("interpret").disabled=false;drawSource();URL.revokeObjectURL(url);};
+ img.src=url;
+});
+function drawSource(){const c=$("source"),ctx=c.getContext("2d");c.width=sourceImage.naturalWidth;c.height=sourceImage.naturalHeight;ctx.drawImage(sourceImage,0,0);}
+$("interpret").addEventListener("click",()=>{
+ if(!sourceImage)return;
+ const c=document.createElement("canvas");c.width=sourceImage.naturalWidth;c.height=sourceImage.naturalHeight;
+ const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(sourceImage,0,0);
+ result=MapInterpreter.interpret(ctx.getImageData(0,0,c.width,c.height),{cellSize:Number($("cell").value),tolerance:Number($("tolerance").value)});
+ drawResult();updateReport();
+ $("download").disabled=false;
+});
+function drawResult(){
+ const c=$("output"),ctx=c.getContext("2d"),w=result.dimensions.width,h=result.dimensions.height;
+ c.width=w;c.height=h;ctx.fillStyle="#17221b";ctx.fillRect(0,0,w,h);
+ const colors=Object.fromEntries(DEFAULT_PALETTE.map(p=>[p.kind,p.color]));
+ for(const cell of result.cells){ctx.fillStyle=colors[cell.kind]||"#fff";ctx.fillRect(cell.x,cell.y,1,1);}
+ ctx.strokeStyle="#ffffff24";ctx.lineWidth=.04;for(let x=0;x<=w;x+=5){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<=h;y+=5){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ $("width").textContent=w;$("height").textContent=h;$("features").textContent=result.features.length;$("cells").textContent=result.cells.length;
+}
+function updateReport(){
+ const counts={};for(const f of result.features)counts[f.kind]=(counts[f.kind]||0)+1;
+ $("report").innerHTML='<b>Detected groups</b><br>'+Object.entries(counts).map(([k,v])=>k.toUpperCase()+': '+v).join(' · ')+'<br><br><b>Feature identities</b><br>'+result.features.map(f=>f.id+' · '+f.kind+' · '+f.cellCount+' cells').join('<br>')+'<br><br>All extracted identities are stable for this interpreted grid, provided the source map and cell size remain unchanged.';
+}
+$("download").addEventListener("click",()=>{
+ if(!result)return;
+ const blob=new Blob([JSON.stringify(result,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="world-map.json";a.click();URL.revokeObjectURL(a.href);
+});
+$("reset").addEventListener("click",()=>{sourceImage=null;result=null;$("file").value="";$("interpret").disabled=true;$("download").disabled=true;$("filename").textContent="No map loaded";$("report").textContent="Upload a map and select Interpret map to see detected features.";["width","height","features","cells"].forEach(id=>$(id).textContent="—");["source","output"].forEach(id=>{const c=$(id);c.width=1;c.height=1;c.getContext("2d").clearRect(0,0,1,1);});});
+</script></body></html>
