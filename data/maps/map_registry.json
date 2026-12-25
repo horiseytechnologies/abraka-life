@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "maps": []
+  "maps": [
+    {
+      "id": "abraka_playable",
+      "file": "world_config.json",
+      "width": 88,
+      "height": 72,
+      "projection": "2d-isometric",
+      "realities": [
+        "normal",
+        "zombie"
+      ],
+      "status": "first playable rendered world; schematic geography pending detailed map survey"
+    }
+  ]
 }
