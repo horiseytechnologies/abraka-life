@@ -2,7 +2,7 @@
 
 ## Visual target
 
-The game uses strict 2D top-down artwork. Do not create isometric or 3D environments. Art must support readable roads, buildings, property boundaries, shops, homes, vehicles, characters and environmental details.
+The game uses strict 2D isometric artwork. Create environments, characters, vehicles and objects as 2D assets designed for the same isometric projection. Do not introduce 3D models or a 3D asset pipeline. Art must support readable roads, buildings, property boundaries, shops, homes, vehicles, characters and environmental details.
 
 ## Two-state asset planning
 
