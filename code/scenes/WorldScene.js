@@ -5,7 +5,7 @@ const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^
 export class WorldScene {
   constructor(){
     this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,35);
-    this.buildings=[];this.trees=[];this.roads=[];
+    this.buildings=[];this.trees=[];this.roads=[];this.tileOverrides=new Map();
     this.makeTown();
   }
   makeTown(){
@@ -65,6 +65,8 @@ export class WorldScene {
     return this;
   }
   tileAt(x,y){
+    const key=Math.floor(x)+","+Math.floor(y);
+    if(this.tileOverrides?.has(key))return this.tileOverrides.get(key);
     if(this.mapCells){
       const kind=this.mapCells.get(`${Math.floor(x)},${Math.floor(y)}`);
       return kind==="water"?"water":kind==="road"?"road":"grass";
@@ -73,6 +75,22 @@ export class WorldScene {
     const mainRoad=(Math.abs(y-25)<1.1)||(Math.abs(x-31)<1.1)||(Math.abs(y-48)<.8)||(Math.abs(x-57)<.8);
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
     return mainRoad||branchRoad?"road":"grass";
+  }
+  addBuilding(x,y,size){
+    const id="building_player_"+Math.random().toString(36).slice(2,10);
+    const b={id,assetId:id,type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
+    this.buildings.push(b);return b;
+  }
+  addTree(x,y){
+    if(this.trees.some(t=>Math.hypot(t.x-x,t.y-y)<.65))return null;
+    const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",x,y,dead:this.reality==="zombie"};
+    this.trees.push(t);return t;
+  }
+  exportEditorState(){return {version:1,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,tileOverrides:[...this.tileOverrides.entries()]};}
+  restoreEditorState(data){
+    if(!data||data.version!==1||!Array.isArray(data.buildings)||!Array.isArray(data.trees)||!Array.isArray(data.tileOverrides))return false;
+    this.width=Math.max(this.width,Number(data.width)||this.width);this.height=Math.max(this.height,Number(data.height)||this.height);
+    this.buildings=data.buildings;this.trees=data.trees;this.tileOverrides=new Map(data.tileOverrides);return true;
   }
   toggleReality(){this.reality=this.reality==="normal"?"zombie":"normal";this.buildings.forEach(b=>{if(b.label)return;b.worn=this.reality==="zombie";});this.trees.forEach(t=>t.dead=this.reality==="zombie");}
 }
