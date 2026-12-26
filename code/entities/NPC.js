@@ -1,6 +1,6 @@
 // Automated NPC entity. Uses the same stable action and animation IDs as the player.
 export class NPC {
-  constructor({id,assetId="npc_default",assetFolder="assets/characters/npc_default/",name="Resident",x=10,y=10,behavior="wander",speed=2.1,capabilities=[],target=null}={}) {
+  constructor({id,assetId="npc_default",assetFolder="assets/characters/npcs/"+(id||"npc_unassigned")+"/",name="Resident",x=10,y=10,behavior="wander",speed=2.1,capabilities=[],target=null}={}) {
     this.id=id;this.assetId=assetId;this.assetFolder=assetFolder;this.type="npc";this.name=name;this.x=x;this.y=y;this.speed=speed;this.behavior=behavior;
     this.facing="south";this.direction="south";this.moving=false;this.animationState="anim_idle";
     this.capabilities=capabilities.length?capabilities:["move","walk","run","talk","interact","pickup","drop","use_item","equip","eat","drink","trade","give","receive","unarmed_combat","weapon_combat","shoot","reload","set_trap","gather","harvest","craft","forge","build","repair","work","sleep","follow","flee"];
