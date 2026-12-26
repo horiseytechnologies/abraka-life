@@ -59,3 +59,14 @@ test("invalid editor state is rejected without damaging the current world", () =
   assert.equal(world.width, before.width); assert.equal(world.height, before.height);
   assert.equal(world.buildings.length, before.buildings);
 });
+
+test("new world objects point to stable artwork folders", () => {
+  const world = new WorldScene();
+  const npc = world.addNPC({ x: 12, y: 13 });
+  const tree = world.addTree(14, 15);
+  const building = world.addBuilding(20, 21, 4);
+  assert.equal(world.player.assetFolder, "assets/characters/player/");
+  assert.equal(npc.assetFolder, `assets/characters/npcs/${npc.id}/`);
+  assert.equal(tree.assetFolder, `assets/environments/vegetation/trees/${tree.id}/`);
+  assert.equal(building.assetFolder, `assets/environments/buildings/exterior/${building.id}/`);
+});
