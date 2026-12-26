@@ -26,7 +26,7 @@ ui.innerHTML=`<header class="topbar"><div class="brand"><span class="brand-mark"
 <div class="sprite-preview-wrap"><div class="sprite-preview" id="sprite-preview"><span>SPRITE SHEET PREVIEW</span></div><div class="sprite-file"><label>SPRITE SHEET PATH<input id="sprite-path" placeholder="assets/animations/zombies/walker.png"></label><label>PREVIEW URL<input id="sprite-preview-url" placeholder="Optional image URL"></label></div></div>
 <div class="sprite-fields">
 <label>FRAME WIDTH<input id="sprite-fw" type="number" min="1" value="64"></label><label>FRAME HEIGHT<input id="sprite-fh" type="number" min="1" value="64"></label><label>COLUMNS<input id="sprite-cols" type="number" min="1" value="4"></label><label>ROWS<input id="sprite-rows" type="number" min="1" value="4"></label><label>DISPLAY SCALE<input id="sprite-scale" type="number" min=".1" max="8" step=".05" value="1"></label><label>OPACITY<input id="sprite-opacity" type="number" min="0" max="1" step=".05" value="1"></label><label>ANCHOR X<input id="sprite-anchor-x" type="number" min="0" max="1" step=".05" value=".5"></label><label>ANCHOR Y<input id="sprite-anchor-y" type="number" min="0" max="1" step=".05" value=".9"></label><label>OFFSET X<input id="sprite-offset-x" type="number" step="1" value="0"></label><label>OFFSET Y<input id="sprite-offset-y" type="number" step="1" value="0"></label><label>TINT<input id="sprite-tint" placeholder="#ffffff or blank"></label></div>
-<div class="sprite-actions"><button id="sprite-save">SAVE ASSET SETTINGS</button><button id="sprite-export">EXPORT ASSET REGISTRY</button></div><p id="sprite-status" class="sprite-status">Changes are held locally until exported and integrated.</p>
+<label class="sprite-animation-editor">ANIMATION DEFINITIONS (JSON)<textarea id="sprite-animations" rows="5" spellcheck="false"></textarea></label><div class="sprite-actions"><button id="sprite-save">SAVE ASSET SETTINGS</button><button id="sprite-export">EXPORT ASSET REGISTRY</button></div><p id="sprite-status" class="sprite-status">Changes are held locally until exported and integrated.</p>
 </aside>`;
 const toggle=ui.querySelector("#world-toggle");toggle.addEventListener("click",()=>{world.toggleReality();toggle.textContent=world.reality==="normal"?"Enter Zombie Abraka":"Return to Normal Abraka";ui.querySelector("#world-name").textContent=world.reality==="normal"?"Normal Abraka":"Zombie Abraka";});
 ui.querySelector("#map-tool").addEventListener("click",()=>window.open("./tools/map-interpreter.html","_blank","noopener"));
@@ -46,7 +46,7 @@ canvas.addEventListener("click",e=>{if(!builderOpen)return;const rect=canvas.get
 /* Sprite Studio: edits data-driven asset definitions without changing gameplay IDs. */
 const spritesPanel=ui.querySelector("#sprites-panel");
 const spriteCategory=ui.querySelector("#sprite-category"),spriteSelector=ui.querySelector("#sprite-selector");
-const spriteFields={name:ui.querySelector("#sprite-name"),id:ui.querySelector("#sprite-id"),path:ui.querySelector("#sprite-path"),previewUrl:ui.querySelector("#sprite-preview-url"),fw:ui.querySelector("#sprite-fw"),fh:ui.querySelector("#sprite-fh"),cols:ui.querySelector("#sprite-cols"),rows:ui.querySelector("#sprite-rows"),scale:ui.querySelector("#sprite-scale"),opacity:ui.querySelector("#sprite-opacity"),ax:ui.querySelector("#sprite-anchor-x"),ay:ui.querySelector("#sprite-anchor-y"),ox:ui.querySelector("#sprite-offset-x"),oy:ui.querySelector("#sprite-offset-y"),tint:ui.querySelector("#sprite-tint")};
+const spriteFields={name:ui.querySelector("#sprite-name"),id:ui.querySelector("#sprite-id"),path:ui.querySelector("#sprite-path"),previewUrl:ui.querySelector("#sprite-preview-url"),fw:ui.querySelector("#sprite-fw"),fh:ui.querySelector("#sprite-fh"),cols:ui.querySelector("#sprite-cols"),rows:ui.querySelector("#sprite-rows"),scale:ui.querySelector("#sprite-scale"),opacity:ui.querySelector("#sprite-opacity"),ax:ui.querySelector("#sprite-anchor-x"),ay:ui.querySelector("#sprite-anchor-y"),ox:ui.querySelector("#sprite-offset-x"),oy:ui.querySelector("#sprite-offset-y"),tint:ui.querySelector("#sprite-tint"),animations:ui.querySelector("#sprite-animations")};
 const defaultAssetRegistry={
   "schemaVersion": 1,
   "description": "Central registry for every replaceable visual asset in Abraka Life. IDs are permanent references; file paths and visual settings may change without changing gameplay identity.",
@@ -82,7 +82,7 @@ function loadSelectedAsset(){
  Object.entries(values).forEach(([key,value])=>{if(spriteFields[key])spriteFields[key].value=value??"";});
  const preview=ui.querySelector("#sprite-preview"),url=asset.previewUrl||asset.spriteSheet||"";
  preview.innerHTML=url?'<img alt="Selected sprite sheet preview" src="'+url.replaceAll('"',"&quot;")+'">':'<span>NO SPRITE SHEET ASSIGNED<br><small>'+asset.id+'</small></span>';
- spriteFields.previewUrl.value=asset.previewUrl||"";
+ spriteFields.previewUrl.value=asset.previewUrl||"";spriteFields.animations.value=JSON.stringify(asset.animations||{},null,2);
 }
 function saveSelectedAsset(){
  const asset=assetRegistry.assets.find(a=>a.id===selectedAssetId);if(!asset)return;
