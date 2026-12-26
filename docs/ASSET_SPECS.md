@@ -40,3 +40,5 @@ The library covers locomotion, posture, interaction, social actions, combat, wea
 ## NPC editor
 
 The NPC Adder places an automated character instance into the world. Each NPC has a unique instance ID, a reusable character assetId, a name, a behaviour preset, a world position and a capability profile. NPCs use the same animation library as the player. NPC instances are included in city JSON exports and restored with the editable world. Initial behaviour presets include wander, patrol, guard, follow player, merchant and civilian routine. Capability tags describe intended shared player/NPC action support; they do not claim that every associated gameplay mechanic is already implemented.
+
+Each animation clip may override the character's default sprite sheet. This allows separate action sheets to be used while retaining the same entity and clip IDs.
