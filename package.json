@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node tools/validate.mjs"
+    "validate": "node tools/validate.mjs && node --test",
+    "test": "node --test"
   }
 }
