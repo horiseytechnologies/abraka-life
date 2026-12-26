@@ -254,6 +254,22 @@ export class IsometricRenderer {
     ctx.fillStyle="#8c654c";ctx.fillRect(ground.x-5,ground.y-19,10,14);ctx.fillStyle="#d7a477";ctx.beginPath();ctx.arc(ground.x,ground.y-24,5,0,Math.PI*2);ctx.fill();
   }
 
+  drawEditorEntity(object) {
+    const p=this.worldToScreen(object.x,object.y),ctx=this.ctx;
+    ctx.save();ctx.textAlign="center";ctx.lineWidth=1.5;
+    ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(p.x,p.y+2,9,4,0,0,Math.PI*2);ctx.fill();
+    const kind=object.entityType||"item";
+    if(kind==="coin"){ctx.fillStyle="#e7bd42";ctx.strokeStyle="#8b6820";ctx.beginPath();ctx.arc(p.x,p.y-8,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#76551b";ctx.font="bold 9px system-ui";ctx.fillText("$",p.x,p.y-5);}
+    else if(kind==="vehicle"){ctx.fillStyle="#527c91";ctx.strokeStyle="#d4d9ce";ctx.fillRect(p.x-13,p.y-13,26,12);ctx.strokeRect(p.x-13,p.y-13,26,12);ctx.fillStyle="#202b2c";ctx.fillRect(p.x-9,p.y-4,6,5);ctx.fillRect(p.x+4,p.y-4,6,5);}
+    else if(kind==="obstacle"){ctx.fillStyle="#8b765d";ctx.strokeStyle="#493d30";ctx.fillRect(p.x-8,p.y-15,16,15);ctx.strokeRect(p.x-8,p.y-15,16,15);}
+    else if(kind==="zombie"){ctx.fillStyle="#718c62";ctx.fillRect(p.x-5,p.y-19,10,14);ctx.fillStyle="#a2b18a";ctx.beginPath();ctx.arc(p.x,p.y-24,5,0,Math.PI*2);ctx.fill();}
+    else if(kind==="weapon"||kind==="food"||kind==="item"){ctx.fillStyle=kind==="food"?"#c78b4c":"#b9b8a8";ctx.fillRect(p.x-5,p.y-13,10,10);ctx.strokeStyle="#333";ctx.strokeRect(p.x-5,p.y-13,10,10);}
+    else if(kind==="tree"){ctx.fillStyle="#426f4c";ctx.beginPath();ctx.arc(p.x,p.y-18,10,0,Math.PI*2);ctx.fill();ctx.fillStyle="#70513b";ctx.fillRect(p.x-2,p.y-12,4,12);}
+    else if(kind==="building"){ctx.fillStyle="#b78e68";ctx.fillRect(p.x-12,p.y-25,24,25);ctx.fillStyle="#c8b783";ctx.beginPath();ctx.moveTo(p.x-15,p.y-25);ctx.lineTo(p.x,p.y-36);ctx.lineTo(p.x+15,p.y-25);ctx.closePath();ctx.fill();}
+    else {ctx.fillStyle="#8d735f";ctx.fillRect(p.x-5,p.y-19,10,14);ctx.fillStyle="#d5a77c";ctx.beginPath();ctx.arc(p.x,p.y-24,5,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle="#f7f0d9";ctx.font="9px system-ui";ctx.fillText(object.name||object.id,p.x,p.y+14);ctx.restore();
+  }
+
   drawWorldLabels(world) {
     const ctx = this.ctx;
     for (const zone of world.zones) {
