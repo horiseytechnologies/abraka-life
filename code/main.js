@@ -49,9 +49,9 @@ else if(activeTool==="delete-building"){if(b){world.buildings=world.buildings.fi
 else if(activeTool==="move-building"){if(!world.movingBuildingId){if(b){world.movingBuildingId=b.id;inspectBuilding(b);ui.querySelector("#builder-status").textContent="MOVE BUILDING: click its new position.";}}else{const moving=world.buildings.find(v=>v.id===world.movingBuildingId);if(moving){moving.x=x;moving.y=y;inspectBuilding(moving);}world.movingBuildingId=null;ui.querySelector("#builder-status").textContent="Building moved.";}}
 else if(activeTool.startsWith("building-")){inspectBuilding(world.addBuilding(x,y,Number(activeTool.split("-")[1])));}
 else if(["road","water","grass"].includes(activeTool)){world.tileOverrides.set(x+","+y,activeTool);}
-else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"road");}
+else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"grass");}
 else if(activeTool==="tree"){world.addTree(x,y);}
-else if(activeTool==="erase-nature"){world.trees=world.trees.filter(t=>Math.hypot(t.x-x,t.y-y)>.8);world.tileOverrides.set(x+","+y,"road");}
+else if(activeTool==="erase-nature"){world.trees=world.trees.filter(t=>Math.hypot(t.x-x,t.y-y)>.8);}
 saveWorld();});
 
 
@@ -1320,8 +1320,8 @@ const defaultAssetRegistry={
     }
   ]
 };
-function migrateAssetRegistry(localRegistry){
- const merged=new Map(defaultAssetRegistry.assets.map(asset=>[asset.id,asset]));
+function migrateAssetRegistry(localRegistry,baseRegistry=defaultAssetRegistry){
+ const merged=new Map((baseRegistry.assets||defaultAssetRegistry.assets).map(asset=>[asset.id,asset]));
  for(const localAsset of localRegistry.assets||[]){
   const base=merged.get(localAsset.id);
   if(!base){merged.set(localAsset.id,localAsset);continue;}
@@ -1345,7 +1345,7 @@ try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){
 assetLoader.setRegistry(assetRegistry);
 const objectType=ui.querySelector("#object-type"),objectSelector=ui.querySelector("#object-selector");
 let selectedObjectId="",pendingObjectType="";
-const objectKinds={npc:{label:"NPC",category:"characters",asset:"npc_default",folder:"assets/characters/"},zombie:{label:"Zombie",category:"zombies",asset:"zombie_walker",folder:"assets/zombies/"},coin:{label:"Coin",category:"coins",asset:"coin_default",folder:"assets/objects/coins/"},vehicle:{label:"Vehicle",category:"vehicles",asset:"vehicle_default",folder:"assets/vehicles/"},obstacle:{label:"Obstacle",category:"obstacles",asset:"obstacle_default",folder:"assets/objects/obstacles/"},tree:{label:"Tree",category:"environment",asset:"tree_default",folder:"assets/environment/trees/"},weapon:{label:"Weapon",category:"items",asset:"weapon_default",folder:"assets/items/weapons/"},food:{label:"Food",category:"items",asset:"food_default",folder:"assets/items/food/"},building:{label:"Building",category:"buildings",asset:"building_default",folder:"assets/buildings/"},item:{label:"Item",category:"items",asset:"item_default",folder:"assets/items/"}};
+const objectKinds={npc:{label:"NPC",category:"characters",asset:"npc_default",folder:"assets/characters/npcs/"},zombie:{label:"Zombie",category:"zombies",asset:"zombie_walker",folder:"assets/characters/zombies/"},coin:{label:"Coin",category:"coins",asset:"coin_bronze",folder:"assets/coins/"},vehicle:{label:"Vehicle",category:"vehicles",asset:"vehicle_default",folder:"assets/environments/objects/vehicles/"},obstacle:{label:"Obstacle",category:"obstacles",asset:"obstacle_default",folder:"assets/environments/objects/decorations/"},tree:{label:"Tree",category:"environment",asset:"tree_default",folder:"assets/environments/vegetation/trees/"},weapon:{label:"Weapon",category:"items",asset:"weapon_default",folder:"assets/items/collectibles/"},food:{label:"Food",category:"items",asset:"food_default",folder:"assets/items/collectibles/"},building:{label:"Building",category:"buildings",asset:"building_default",folder:"assets/environments/buildings/exterior/"},item:{label:"Item",category:"items",asset:"item_pickup_default",folder:"assets/items/collectibles/"}};
 function allProjectObjects(){return [world.player,...(world.npcs||[]),...(world.editorEntities||[]),...(world.trees||[])];}
 ui.querySelector("#sprites-tool").addEventListener("click",()=>{
  const open=spritesPanel.hidden;
@@ -1425,7 +1425,7 @@ function renameSelectedObject(){
 }
 ui.querySelector("#object-export").addEventListener("click",()=>{const payload={schemaVersion:1,project:"abraka-life",assets:assetRegistry.assets.map(a=>({id:a.id,name:a.name,category:a.category,assetFolder:a.assetFolder||("assets/"+a.category+"/"+a.id+"/")})),objects:allProjectObjects().map(o=>({...o,target:undefined})),city:world.exportEditorState()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="abraka-objects.json";a.click();URL.revokeObjectURL(a.href);ui.querySelector("#sprite-status").textContent="Object manifest exported.";});
 canvas.addEventListener("click",e=>{if(!pendingObjectType)return;if(builderOpen)return;const rect=canvas.getBoundingClientRect(),p=renderer.screenToWorld(e.clientX-rect.left,e.clientY-rect.top,camera);const o=allProjectObjects().find(v=>v.id===pendingObjectType);if(o){o.x=Math.max(0,Math.min(world.width-1,Math.round(p.x)));o.y=Math.max(0,Math.min(world.height-1,Math.round(p.y)));persistObjects();refreshObjectList(o.id);ui.querySelector("#sprite-status").textContent="Placed "+o.id+" at "+o.x+", "+o.y+"."; }pendingObjectType="";});
-Promise.all([fetch("./data/assets/asset_registry.json").then(r=>r.json()).catch(()=>null)]).then(([registry])=>{if(registry?.schemaVersion===1&&Array.isArray(registry.assets)){assetRegistry=registry;try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=migrateAssetRegistry(parsed);}}catch(e){}assetLoader.setRegistry(assetRegistry);}refreshObjectList(selectedObjectId);});
+Promise.all([fetch("./data/assets/asset_registry.json").then(r=>r.json()).catch(()=>null)]).then(([registry])=>{if(registry?.schemaVersion===1&&Array.isArray(registry.assets)){assetRegistry=registry;try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=migrateAssetRegistry(parsed,registry);}}catch(e){}assetLoader.setRegistry(assetRegistry);}refreshObjectList(selectedObjectId);});
 const followButton=ui.querySelector("#camera-follow");
 followButton.addEventListener("click",()=>{manualCamera=!manualCamera;followButton.textContent=manualCamera?"FOLLOW: OFF":"FOLLOW: ON";if(!manualCamera){camera.x=world.player.x;camera.y=world.player.y;}});
 const inspector=ui.querySelector("#building-inspector");
