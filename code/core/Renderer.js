@@ -133,7 +133,7 @@ export class IsometricRenderer {
     }
 
     if (building.id === this.selectedBuildingId) {
-      this.polygon([roofNW, roofNE, roofSE, roofSW], "rgba(245,221,142,.16)", "#fff0a6", 2.5);
+      this.polygon([nw, ne, se, sw], "rgba(255,226,112,.18)", "#ffe270", 3);
       const ctx = this.ctx;
       ctx.save();
       ctx.fillStyle = "#fff0a6";
@@ -141,7 +141,7 @@ export class IsometricRenderer {
       ctx.textAlign = "center";
       ctx.shadowColor = "#101713";
       ctx.shadowBlur = 5;
-      ctx.fillText(building.id, (roofNW.x+roofNE.x+roofSE.x+roofSW.x)/4, roofNW.y-8);
+      ctx.fillText(building.id, (nw.x+ne.x+se.x+sw.x)/4, (nw.y+ne.y+se.y+sw.y)/4+4);
       ctx.restore();
     }
 
@@ -265,6 +265,7 @@ export class IsometricRenderer {
       else this.drawBuilding(object);
     }
 
+    if(world.editorMode)this.polygon(this.tileCorners(world.editorCursor.x,world.editorCursor.y),"rgba(255,255,255,.16)","#fff2b5",2);
     this.drawWorldLabels(world);
     ctx.fillStyle = "rgba(15,20,25,.72)";
     ctx.fillRect(14, this.height - 36, 230, 22);
