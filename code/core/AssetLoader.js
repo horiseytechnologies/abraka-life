@@ -39,8 +39,20 @@ export class AssetLoader {
     return this.registry.assets.find(asset => asset.id === assetId) || null;
   }
 
-  getImage(assetId) {
-    const image = this.images.get(assetId);
-    return image?.complete && image.naturalWidth > 0 ? image : null;
+  getImage(assetId, spriteSheetOverride = "") {
+    const asset = this.get(assetId);
+    const path = spriteSheetOverride || asset?.spriteSheet;
+    if (!path) return null;
+    if (!spriteSheetOverride || spriteSheetOverride === asset?.spriteSheet) {
+      const image = this.images.get(assetId);
+      return image?.complete && image.naturalWidth > 0 ? image : null;
+    }
+    const key = assetId + "::" + path;
+    let image = this.images.get(key);
+    if (!image) {
+      const source = /^(https?:|data:|\/)/i.test(path) ? path : "./" + path.replace(/^\.\//, "");
+      image = new Image(); image.decoding = "async"; image.src = source; this.images.set(key, image);
+    }
+    return image.complete && image.naturalWidth > 0 ? image : null;
   }
 }
