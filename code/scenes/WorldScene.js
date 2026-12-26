@@ -5,7 +5,7 @@ const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^
 
 export class WorldScene {
   constructor(){
-    this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,35);
+    this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,33);
     this.buildings=[];this.trees=[];this.npcs=[];this.editorEntities=[];this.roads=[];this.tileOverrides=new Map();this.npcSequence=0;
     this.makeTown();
   }
@@ -77,6 +77,29 @@ export class WorldScene {
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
     return mainRoad||branchRoad?"road":"grass";
   }
+  isBlocked(x,y,radius=.25){
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<.5||y<.5||x>this.width-.5||y>this.height-.5)return true;
+    if(this.tileAt(x,y)==="water")return true;
+    for(const building of this.buildings){
+      const halfW=(building.w||1)/2+radius,halfD=(building.d||1)/2+radius;
+      if(Math.abs(x-building.x)<halfW&&Math.abs(y-building.y)<halfD)return true;
+    }
+    for(const tree of this.trees)if(Math.hypot(tree.x-x,tree.y-y)<.48+radius)return true;
+    for(const object of this.editorEntities||[]){
+      if(["obstacle","vehicle"].includes(object.entityType)&&Math.hypot(object.x-x,object.y-y)<.55+radius)return true;
+    }
+    return false;
+  }
+  findNearestWalkable(x,y,maxRadius=12){
+    if(!this.isBlocked(x,y))return {x,y};
+    for(let distance=.5;distance<=maxRadius;distance+=.5){
+      for(let angle=0;angle<Math.PI*2;angle+=Math.PI/12){
+        const candidate={x:Math.max(1,Math.min(this.width-1,x+Math.cos(angle)*distance)),y:Math.max(1,Math.min(this.height-1,y+Math.sin(angle)*distance))};
+        if(!this.isBlocked(candidate.x,candidate.y))return candidate;
+      }
+    }
+    return null;
+  }
   expandToInclude(minX,minY,maxX,maxY){
     const nextMinX=Math.min(0,Math.floor(minX)),nextMinY=Math.min(0,Math.floor(minY));
     const nextMaxX=Math.max(this.width-1,Math.ceil(maxX)),nextMaxY=Math.max(this.height-1,Math.ceil(maxY));
@@ -99,13 +122,23 @@ export class WorldScene {
   addBuilding(x,y,size){
     const id="building_player_"+Math.random().toString(36).slice(2,10);
     const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
-    this.buildings.push(b);return b;
+    this.buildings.push(b);
+    if(this.isBlocked(this.player.x,this.player.y)){
+      const safe=this.findNearestWalkable(this.player.x,this.player.y);
+      if(safe){this.player.x=safe.x;this.player.y=safe.y;}
+    }
+    return b;
   }
   addTree(x,y){
     if(this.trees.some(t=>Math.hypot(t.x-x,t.y-y)<.65))return null;
     const id="tree_player_"+Math.random().toString(36).slice(2,10);
     const t={id,type:"tree",assetId:"tree_default",assetFolder:"assets/environments/vegetation/trees/"+id+"/",x,y,dead:this.reality==="zombie"};
-    this.trees.push(t);return t;
+    this.trees.push(t);
+    if(this.isBlocked(this.player.x,this.player.y)){
+      const safe=this.findNearestWalkable(this.player.x,this.player.y);
+      if(safe){this.player.x=safe.x;this.player.y=safe.y;}
+    }
+    return t;
   }
   exportEditorState(){
     return {
@@ -148,6 +181,10 @@ export class WorldScene {
     if(data.player){
       Object.assign(this.player,data.player);
       this.player.type="player";
+      if(this.isBlocked(this.player.x,this.player.y)){
+        const safe=this.findNearestWalkable(this.player.x,this.player.y);
+        if(safe){this.player.x=safe.x;this.player.y=safe.y;}
+      }
     }
     if(data.reality==="normal"||data.reality==="zombie")this.reality=data.reality;
     return true;
