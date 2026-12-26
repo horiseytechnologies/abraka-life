@@ -37,7 +37,7 @@ test("movement stops before a blocked building footprint", () => {
   const player = new Player(50, 50);
   const movement = new Movement();
   movement.keys.add("d");
-  const bounds = { width: 100, height: 100, isBlocked: (x, y) => x >= 50.2 && x <= 51.2 && y >= 49 && y <= 51 };
+  const bounds = { width: 100, height: 100, isBlocked: (x, y, radius) => { assert.equal(radius, undefined); return x >= 50.2 && x <= 51.2 && y >= 49 && y <= 51; } };
   movement.update(player, 0.1, bounds);
   assert.equal(player.x, 50);
 });
