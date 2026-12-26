@@ -18,8 +18,8 @@ export class Movement {
     if(player.moving){
       const nextX=Math.max(1,Math.min(bounds.width-1,player.x+x*player.speed*dt));
       const nextY=Math.max(1,Math.min(bounds.height-1,player.y+y*player.speed*dt));
-      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(nextX,player.y,player))player.x=nextX;
-      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(player.x,nextY,player))player.y=nextY;
+      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(nextX,player.y))player.x=nextX;
+      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(player.x,nextY))player.y=nextY;
     }
   }
 }
