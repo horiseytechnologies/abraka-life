@@ -1,0 +1,2580 @@
+{
+  "schemaVersion": 1,
+  "directions": [
+    {
+      "id": "north",
+      "label": "North",
+      "index": 0
+    },
+    {
+      "id": "north_east",
+      "label": "North East",
+      "index": 1
+    },
+    {
+      "id": "east",
+      "label": "East",
+      "index": 2
+    },
+    {
+      "id": "south_east",
+      "label": "South East",
+      "index": 3
+    },
+    {
+      "id": "south",
+      "label": "South",
+      "index": 4
+    },
+    {
+      "id": "south_west",
+      "label": "South West",
+      "index": 5
+    },
+    {
+      "id": "west",
+      "label": "West",
+      "index": 6
+    },
+    {
+      "id": "north_west",
+      "label": "North West",
+      "index": 7
+    }
+  ],
+  "actions": [
+    {
+      "id": "anim_idle",
+      "key": "idle",
+      "label": "Idle / breathing",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Idle / breathing animation"
+    },
+    {
+      "id": "anim_walk",
+      "key": "walk",
+      "label": "Walking",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Walking animation"
+    },
+    {
+      "id": "anim_run",
+      "key": "run",
+      "label": "Running",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Running animation"
+    },
+    {
+      "id": "anim_sprint",
+      "key": "sprint",
+      "label": "Sprinting",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sprinting animation"
+    },
+    {
+      "id": "anim_sneak",
+      "key": "sneak",
+      "label": "Sneaking",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sneaking animation"
+    },
+    {
+      "id": "anim_crouch",
+      "key": "crouch",
+      "label": "Crouching",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Crouching animation"
+    },
+    {
+      "id": "anim_crawl",
+      "key": "crawl",
+      "label": "Crawling",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Crawling animation"
+    },
+    {
+      "id": "anim_jump",
+      "key": "jump",
+      "label": "Jumping",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Jumping animation"
+    },
+    {
+      "id": "anim_fall",
+      "key": "fall",
+      "label": "Falling",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Falling animation"
+    },
+    {
+      "id": "anim_land",
+      "key": "land",
+      "label": "Landing",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Landing animation"
+    },
+    {
+      "id": "anim_climb",
+      "key": "climb",
+      "label": "Climbing",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Climbing animation"
+    },
+    {
+      "id": "anim_swim",
+      "key": "swim",
+      "label": "Swimming",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Swimming animation"
+    },
+    {
+      "id": "anim_wade",
+      "key": "wade",
+      "label": "Wading",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Wading animation"
+    },
+    {
+      "id": "anim_dodge",
+      "key": "dodge",
+      "label": "Dodging",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Dodging animation"
+    },
+    {
+      "id": "anim_roll",
+      "key": "roll",
+      "label": "Rolling",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Rolling animation"
+    },
+    {
+      "id": "anim_turn",
+      "key": "turn",
+      "label": "Turning",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Turning animation"
+    },
+    {
+      "id": "anim_sit",
+      "key": "sit",
+      "label": "Sitting",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Sitting animation"
+    },
+    {
+      "id": "anim_stand",
+      "key": "stand",
+      "label": "Standing up",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Standing up animation"
+    },
+    {
+      "id": "anim_lie",
+      "key": "lie",
+      "label": "Lying down",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Lying down animation"
+    },
+    {
+      "id": "anim_sleep",
+      "key": "sleep",
+      "label": "Sleeping",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Sleeping animation"
+    },
+    {
+      "id": "anim_wake",
+      "key": "wake",
+      "label": "Waking up",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Waking up animation"
+    },
+    {
+      "id": "anim_stagger",
+      "key": "stagger",
+      "label": "Staggering",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Staggering animation"
+    },
+    {
+      "id": "anim_knockback",
+      "key": "knockback",
+      "label": "Knockback",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Knockback animation"
+    },
+    {
+      "id": "anim_death",
+      "key": "death",
+      "label": "Death",
+      "category": "locomotion",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Death animation"
+    },
+    {
+      "id": "anim_revive",
+      "key": "revive",
+      "label": "Reviving",
+      "category": "locomotion",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Reviving animation"
+    },
+    {
+      "id": "anim_pickup",
+      "key": "pickup",
+      "label": "Picking up item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Picking up item animation"
+    },
+    {
+      "id": "anim_inspect",
+      "key": "inspect",
+      "label": "Inspecting object",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Inspecting object animation"
+    },
+    {
+      "id": "anim_open",
+      "key": "open",
+      "label": "Opening door/container",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Opening door/container animation"
+    },
+    {
+      "id": "anim_close",
+      "key": "close",
+      "label": "Closing door/container",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Closing door/container animation"
+    },
+    {
+      "id": "anim_push",
+      "key": "push",
+      "label": "Pushing",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Pushing animation"
+    },
+    {
+      "id": "anim_pull",
+      "key": "pull",
+      "label": "Pulling",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Pulling animation"
+    },
+    {
+      "id": "anim_carry",
+      "key": "carry",
+      "label": "Carrying object",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Carrying object animation"
+    },
+    {
+      "id": "anim_drop",
+      "key": "drop",
+      "label": "Dropping object",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Dropping object animation"
+    },
+    {
+      "id": "anim_throw",
+      "key": "throw",
+      "label": "Throwing object",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Throwing object animation"
+    },
+    {
+      "id": "anim_use",
+      "key": "use",
+      "label": "Using item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Using item animation"
+    },
+    {
+      "id": "anim_equip",
+      "key": "equip",
+      "label": "Equipping item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Equipping item animation"
+    },
+    {
+      "id": "anim_unequip",
+      "key": "unequip",
+      "label": "Unequipping item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Unequipping item animation"
+    },
+    {
+      "id": "anim_eat",
+      "key": "eat",
+      "label": "Eating",
+      "category": "interaction",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Eating animation"
+    },
+    {
+      "id": "anim_drink",
+      "key": "drink",
+      "label": "Drinking",
+      "category": "interaction",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Drinking animation"
+    },
+    {
+      "id": "anim_talk",
+      "key": "talk",
+      "label": "Talking",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Talking animation"
+    },
+    {
+      "id": "anim_wave",
+      "key": "wave",
+      "label": "Waving",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Waving animation"
+    },
+    {
+      "id": "anim_point",
+      "key": "point",
+      "label": "Pointing",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Pointing animation"
+    },
+    {
+      "id": "anim_greet",
+      "key": "greet",
+      "label": "Greeting",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Greeting animation"
+    },
+    {
+      "id": "anim_handshake",
+      "key": "handshake",
+      "label": "Handshake",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Handshake animation"
+    },
+    {
+      "id": "anim_give",
+      "key": "give",
+      "label": "Giving item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Giving item animation"
+    },
+    {
+      "id": "anim_receive",
+      "key": "receive",
+      "label": "Receiving item",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Receiving item animation"
+    },
+    {
+      "id": "anim_trade",
+      "key": "trade",
+      "label": "Trading",
+      "category": "interaction",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Trading animation"
+    },
+    {
+      "id": "anim_unarmed_punch",
+      "key": "unarmed_punch",
+      "label": "Unarmed punch",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Unarmed punch animation"
+    },
+    {
+      "id": "anim_unarmed_kick",
+      "key": "unarmed_kick",
+      "label": "Unarmed kick",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Unarmed kick animation"
+    },
+    {
+      "id": "anim_block",
+      "key": "block",
+      "label": "Blocking",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Blocking animation"
+    },
+    {
+      "id": "anim_parry",
+      "key": "parry",
+      "label": "Parrying",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Parrying animation"
+    },
+    {
+      "id": "anim_sword_slash",
+      "key": "sword_slash",
+      "label": "Sword slash",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sword slash animation"
+    },
+    {
+      "id": "anim_sword_thrust",
+      "key": "sword_thrust",
+      "label": "Sword thrust",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sword thrust animation"
+    },
+    {
+      "id": "anim_sword_combo",
+      "key": "sword_combo",
+      "label": "Sword combo",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sword combo animation"
+    },
+    {
+      "id": "anim_knife_slash",
+      "key": "knife_slash",
+      "label": "Knife slash",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Knife slash animation"
+    },
+    {
+      "id": "anim_knife_stab",
+      "key": "knife_stab",
+      "label": "Knife stab",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Knife stab animation"
+    },
+    {
+      "id": "anim_axe_swing",
+      "key": "axe_swing",
+      "label": "Axe swing",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Axe swing animation"
+    },
+    {
+      "id": "anim_spear_thrust",
+      "key": "spear_thrust",
+      "label": "Spear thrust",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Spear thrust animation"
+    },
+    {
+      "id": "anim_machete_slash",
+      "key": "machete_slash",
+      "label": "Machete slash",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Machete slash animation"
+    },
+    {
+      "id": "anim_shoot_pistol",
+      "key": "shoot_pistol",
+      "label": "Shooting pistol",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Shooting pistol animation"
+    },
+    {
+      "id": "anim_shoot_rifle",
+      "key": "shoot_rifle",
+      "label": "Shooting rifle",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Shooting rifle animation"
+    },
+    {
+      "id": "anim_shoot_shotgun",
+      "key": "shoot_shotgun",
+      "label": "Shooting shotgun",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Shooting shotgun animation"
+    },
+    {
+      "id": "anim_aim",
+      "key": "aim",
+      "label": "Aiming weapon",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Aiming weapon animation"
+    },
+    {
+      "id": "anim_reload",
+      "key": "reload",
+      "label": "Reloading",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Reloading animation"
+    },
+    {
+      "id": "anim_draw_weapon",
+      "key": "draw_weapon",
+      "label": "Drawing weapon",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Drawing weapon animation"
+    },
+    {
+      "id": "anim_holster",
+      "key": "holster",
+      "label": "Holstering weapon",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Holstering weapon animation"
+    },
+    {
+      "id": "anim_throw_projectile",
+      "key": "throw_projectile",
+      "label": "Throwing projectile",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Throwing projectile animation"
+    },
+    {
+      "id": "anim_trap_place",
+      "key": "trap_place",
+      "label": "Setting trap",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Setting trap animation"
+    },
+    {
+      "id": "anim_trap_trigger",
+      "key": "trap_trigger",
+      "label": "Trap activation",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Trap activation animation"
+    },
+    {
+      "id": "anim_trap_disarm",
+      "key": "trap_disarm",
+      "label": "Disarming trap",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Disarming trap animation"
+    },
+    {
+      "id": "anim_hit_react",
+      "key": "hit_react",
+      "label": "Taking a hit",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Taking a hit animation"
+    },
+    {
+      "id": "anim_wounded",
+      "key": "wounded",
+      "label": "Wounded / injured",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Wounded / injured animation"
+    },
+    {
+      "id": "anim_heal",
+      "key": "heal",
+      "label": "Healing self or ally",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Healing self or ally animation"
+    },
+    {
+      "id": "anim_finish_move",
+      "key": "finish_move",
+      "label": "Finishing move",
+      "category": "combat",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Finishing move animation"
+    },
+    {
+      "id": "anim_gather",
+      "key": "gather",
+      "label": "Gathering resources",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Gathering resources animation"
+    },
+    {
+      "id": "anim_chop_wood",
+      "key": "chop_wood",
+      "label": "Chopping wood",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Chopping wood animation"
+    },
+    {
+      "id": "anim_mine",
+      "key": "mine",
+      "label": "Mining",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Mining animation"
+    },
+    {
+      "id": "anim_harvest",
+      "key": "harvest",
+      "label": "Harvesting crops",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Harvesting crops animation"
+    },
+    {
+      "id": "anim_fish",
+      "key": "fish",
+      "label": "Fishing",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Fishing animation"
+    },
+    {
+      "id": "anim_dig",
+      "key": "dig",
+      "label": "Digging",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Digging animation"
+    },
+    {
+      "id": "anim_plant",
+      "key": "plant",
+      "label": "Planting",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Planting animation"
+    },
+    {
+      "id": "anim_water_plant",
+      "key": "water_plant",
+      "label": "Watering plants",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Watering plants animation"
+    },
+    {
+      "id": "anim_craft",
+      "key": "craft",
+      "label": "Crafting at workbench",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Crafting at workbench animation"
+    },
+    {
+      "id": "anim_forge",
+      "key": "forge",
+      "label": "Forging metal",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Forging metal animation"
+    },
+    {
+      "id": "anim_hammer_anvil",
+      "key": "hammer_anvil",
+      "label": "Hammering at anvil",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Hammering at anvil animation"
+    },
+    {
+      "id": "anim_smelt",
+      "key": "smelt",
+      "label": "Smelting",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Smelting animation"
+    },
+    {
+      "id": "anim_cook",
+      "key": "cook",
+      "label": "Cooking",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Cooking animation"
+    },
+    {
+      "id": "anim_build",
+      "key": "build",
+      "label": "Building / construction",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Building / construction animation"
+    },
+    {
+      "id": "anim_repair",
+      "key": "repair",
+      "label": "Repairing structure",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Repairing structure animation"
+    },
+    {
+      "id": "anim_upgrade",
+      "key": "upgrade",
+      "label": "Upgrading structure",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Upgrading structure animation"
+    },
+    {
+      "id": "anim_saw",
+      "key": "saw",
+      "label": "Sawing",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sawing animation"
+    },
+    {
+      "id": "anim_sew",
+      "key": "sew",
+      "label": "Sewing",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Sewing animation"
+    },
+    {
+      "id": "anim_mix",
+      "key": "mix",
+      "label": "Mixing ingredients",
+      "category": "crafting",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Mixing ingredients animation"
+    },
+    {
+      "id": "anim_laugh",
+      "key": "laugh",
+      "label": "Laughing",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Laughing animation"
+    },
+    {
+      "id": "anim_cry",
+      "key": "cry",
+      "label": "Crying",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Crying animation"
+    },
+    {
+      "id": "anim_angry",
+      "key": "angry",
+      "label": "Angry reaction",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Angry reaction animation"
+    },
+    {
+      "id": "anim_cheer",
+      "key": "cheer",
+      "label": "Cheering",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Cheering animation"
+    },
+    {
+      "id": "anim_clap",
+      "key": "clap",
+      "label": "Clapping",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Clapping animation"
+    },
+    {
+      "id": "anim_dance",
+      "key": "dance",
+      "label": "Dancing",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Dancing animation"
+    },
+    {
+      "id": "anim_sit_chat",
+      "key": "sit_chat",
+      "label": "Seated conversation",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Seated conversation animation"
+    },
+    {
+      "id": "anim_work",
+      "key": "work",
+      "label": "Working routine",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Working routine animation"
+    },
+    {
+      "id": "anim_read",
+      "key": "read",
+      "label": "Reading",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Reading animation"
+    },
+    {
+      "id": "anim_write",
+      "key": "write",
+      "label": "Writing",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Writing animation"
+    },
+    {
+      "id": "anim_phone",
+      "key": "phone",
+      "label": "Using phone",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Using phone animation"
+    },
+    {
+      "id": "anim_pray",
+      "key": "pray",
+      "label": "Praying",
+      "category": "social",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Praying animation"
+    },
+    {
+      "id": "anim_surrender",
+      "key": "surrender",
+      "label": "Surrendering",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Surrendering animation"
+    },
+    {
+      "id": "anim_flee",
+      "key": "flee",
+      "label": "Fleeing",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Fleeing animation"
+    },
+    {
+      "id": "anim_follow",
+      "key": "follow",
+      "label": "Following leader",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Following leader animation"
+    },
+    {
+      "id": "anim_patrol",
+      "key": "patrol",
+      "label": "Patrolling",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Patrolling animation"
+    },
+    {
+      "id": "anim_guard",
+      "key": "guard",
+      "label": "Guard stance",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Guard stance animation"
+    },
+    {
+      "id": "anim_search",
+      "key": "search",
+      "label": "Searching area",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Searching area animation"
+    },
+    {
+      "id": "anim_loot",
+      "key": "loot",
+      "label": "Looting container",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Looting container animation"
+    },
+    {
+      "id": "anim_drag_body",
+      "key": "drag_body",
+      "label": "Dragging body",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Dragging body animation"
+    },
+    {
+      "id": "anim_carry_ally",
+      "key": "carry_ally",
+      "label": "Carrying injured person",
+      "category": "social",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Carrying injured person animation"
+    },
+    {
+      "id": "anim_zombie_idle",
+      "key": "zombie_idle",
+      "label": "Zombie idle / breathing",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie idle / breathing animation"
+    },
+    {
+      "id": "anim_zombie_shamble",
+      "key": "zombie_shamble",
+      "label": "Zombie shamble",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie shamble animation"
+    },
+    {
+      "id": "anim_zombie_crawl",
+      "key": "zombie_crawl",
+      "label": "Zombie crawling",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie crawling animation"
+    },
+    {
+      "id": "anim_zombie_run",
+      "key": "zombie_run",
+      "label": "Zombie run",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie run animation"
+    },
+    {
+      "id": "anim_zombie_lunge",
+      "key": "zombie_lunge",
+      "label": "Zombie lunge",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie lunge animation"
+    },
+    {
+      "id": "anim_zombie_bite",
+      "key": "zombie_bite",
+      "label": "Zombie bite",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie bite animation"
+    },
+    {
+      "id": "anim_zombie_claw",
+      "key": "zombie_claw",
+      "label": "Zombie claw attack",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie claw attack animation"
+    },
+    {
+      "id": "anim_zombie_roar",
+      "key": "zombie_roar",
+      "label": "Zombie roar",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie roar animation"
+    },
+    {
+      "id": "anim_zombie_feed",
+      "key": "zombie_feed",
+      "label": "Zombie feeding",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie feeding animation"
+    },
+    {
+      "id": "anim_zombie_react",
+      "key": "zombie_react",
+      "label": "Zombie hit reaction",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie hit reaction animation"
+    },
+    {
+      "id": "anim_zombie_stagger",
+      "key": "zombie_stagger",
+      "label": "Zombie stagger",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie stagger animation"
+    },
+    {
+      "id": "anim_zombie_fall",
+      "key": "zombie_fall",
+      "label": "Zombie fall",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie fall animation"
+    },
+    {
+      "id": "anim_zombie_rise",
+      "key": "zombie_rise",
+      "label": "Zombie rising",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie rising animation"
+    },
+    {
+      "id": "anim_zombie_death",
+      "key": "zombie_death",
+      "label": "Zombie death",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie death animation"
+    },
+    {
+      "id": "anim_zombie_break_door",
+      "key": "zombie_break_door",
+      "label": "Zombie breaking door",
+      "category": "zombie",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Zombie breaking door animation"
+    },
+    {
+      "id": "anim_animal_idle",
+      "key": "animal_idle",
+      "label": "Animal idle",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal idle animation"
+    },
+    {
+      "id": "anim_animal_walk",
+      "key": "animal_walk",
+      "label": "Animal walking",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal walking animation"
+    },
+    {
+      "id": "anim_animal_run",
+      "key": "animal_run",
+      "label": "Animal running",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal running animation"
+    },
+    {
+      "id": "anim_animal_attack",
+      "key": "animal_attack",
+      "label": "Animal attack",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal attack animation"
+    },
+    {
+      "id": "anim_animal_eat",
+      "key": "animal_eat",
+      "label": "Animal eating",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal eating animation"
+    },
+    {
+      "id": "anim_animal_flee",
+      "key": "animal_flee",
+      "label": "Animal fleeing",
+      "category": "animal",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Animal fleeing animation"
+    },
+    {
+      "id": "anim_animal_sleep",
+      "key": "animal_sleep",
+      "label": "Animal sleeping",
+      "category": "animal",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Animal sleeping animation"
+    },
+    {
+      "id": "anim_vehicle_enter",
+      "key": "vehicle_enter",
+      "label": "Entering vehicle",
+      "category": "vehicle",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Entering vehicle animation"
+    },
+    {
+      "id": "anim_vehicle_exit",
+      "key": "vehicle_exit",
+      "label": "Exiting vehicle",
+      "category": "vehicle",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Exiting vehicle animation"
+    },
+    {
+      "id": "anim_vehicle_drive",
+      "key": "vehicle_drive",
+      "label": "Driving",
+      "category": "vehicle",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Driving animation"
+    },
+    {
+      "id": "anim_vehicle_steer",
+      "key": "vehicle_steer",
+      "label": "Steering",
+      "category": "vehicle",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Steering animation"
+    },
+    {
+      "id": "anim_vehicle_repair",
+      "key": "vehicle_repair",
+      "label": "Repairing vehicle",
+      "category": "vehicle",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Repairing vehicle animation"
+    },
+    {
+      "id": "anim_emote_yes",
+      "key": "emote_yes",
+      "label": "Yes / confirm",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Yes / confirm animation"
+    },
+    {
+      "id": "anim_emote_no",
+      "key": "emote_no",
+      "label": "No / refuse",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "No / refuse animation"
+    },
+    {
+      "id": "anim_emote_shrug",
+      "key": "emote_shrug",
+      "label": "Shrugging",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Shrugging animation"
+    },
+    {
+      "id": "anim_emote_threaten",
+      "key": "emote_threaten",
+      "label": "Threatening gesture",
+      "category": "special",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Threatening gesture animation"
+    },
+    {
+      "id": "anim_emote_sick",
+      "key": "emote_sick",
+      "label": "Sickness / vomiting",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Sickness / vomiting animation"
+    },
+    {
+      "id": "anim_emote_cough",
+      "key": "emote_cough",
+      "label": "Coughing",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Coughing animation"
+    },
+    {
+      "id": "anim_emote_shiver",
+      "key": "emote_shiver",
+      "label": "Shivering",
+      "category": "special",
+      "directional": false,
+      "directions": [
+        "all"
+      ],
+      "description": "Shivering animation"
+    },
+    {
+      "id": "anim_emote_burn",
+      "key": "emote_burn",
+      "label": "Burning reaction",
+      "category": "special",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Burning reaction animation"
+    },
+    {
+      "id": "anim_emote_electrocute",
+      "key": "emote_electrocute",
+      "label": "Electrocution reaction",
+      "category": "special",
+      "directional": true,
+      "directions": [
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
+      ],
+      "description": "Electrocution reaction animation"
+    }
+  ],
+  "notes": "Each directional clip has a permanent ID clip_<action-key>_<direction>. Clip layout is configured per asset in the registry."
+}
