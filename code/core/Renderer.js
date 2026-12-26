@@ -329,6 +329,16 @@ export class IsometricRenderer {
       else this.drawBuilding(object);
     }
 
+    if(world.expansionPreview){
+      const r=world.expansionPreview;
+      const corners=[
+        this.worldToScreen(r.minX-.5,r.minY-.5,camera),
+        this.worldToScreen(r.maxX+.5,r.minY-.5,camera),
+        this.worldToScreen(r.maxX+.5,r.maxY+.5,camera),
+        this.worldToScreen(r.minX-.5,r.maxY+.5,camera)
+      ];
+      this.polygon(corners,"rgba(113,190,218,.22)","#d7f2ff",2);
+    }
     if(world.editorMode)this.polygon(this.tileCorners(world.editorCursor.x,world.editorCursor.y),"rgba(255,255,255,.16)","#fff2b5",2);
     this.drawWorldLabels(world);
     ctx.fillStyle = "rgba(15,20,25,.72)";
