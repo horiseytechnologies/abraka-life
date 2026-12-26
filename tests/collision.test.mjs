@@ -33,3 +33,10 @@ test("placing a building or tree around the player relocates them to safe ground
   world.addTree(x, y);
   assert.equal(world.isBlocked(world.player.x, world.player.y), false);
 });
+
+test("collision checks can ignore the object currently being placed", () => {
+  const world = new WorldScene();
+  const tree = world.trees[0];
+  assert.equal(world.isBlocked(tree.x, tree.y), true);
+  assert.equal(world.isBlocked(tree.x, tree.y, 0.25, tree.id), false);
+});
