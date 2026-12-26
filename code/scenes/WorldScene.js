@@ -120,15 +120,15 @@ export class WorldScene {
     const npc=new NPC({id,name,assetId,x,y,behavior,speed});this.npcs.push(npc);return npc;
   }
   updateNPCs(dt){for(const npc of this.npcs)npc.update(dt,this.player,this);}
-  canPlaceBuilding(x,y,size){
-    if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(size)||size<1||this.tileAt(x,y)!=="grass"&&this.tileAt(x,y)!=="dirt")return false;
-    const half=size/2;
-    if(this.buildings.some(b=>Math.abs(x-b.x)<half+(b.w||1)/2&&Math.abs(y-b.y)<half+(b.d||1)/2))return false;
-    if(this.trees.some(t=>Math.abs(x-t.x)<half+.4&&Math.abs(y-t.y)<half+.4))return false;
+  canPlaceBuilding(x,y,width,depth=width,ignoreId=null){
+    if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(width)||!Number.isFinite(depth)||width<1||depth<1||!["grass","dirt"].includes(this.tileAt(x,y)))return false;
+    const halfW=width/2,halfD=depth/2;
+    if(this.buildings.some(b=>b.id!==ignoreId&&Math.abs(x-b.x)<halfW+(b.w||1)/2&&Math.abs(y-b.y)<halfD+(b.d||1)/2))return false;
+    if(this.trees.some(t=>Math.abs(x-t.x)<halfW+.4&&Math.abs(y-t.y)<halfD+.4))return false;
     return true;
   }
   addBuilding(x,y,size){
-    if(!this.canPlaceBuilding(x,y,size))return null;
+    if(!this.canPlaceBuilding(x,y,size,size))return null;
     const id="building_player_"+Math.random().toString(36).slice(2,10);
     const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
     this.buildings.push(b);
