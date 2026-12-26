@@ -80,6 +80,36 @@ export class IsometricRenderer {
     this.polygon(this.tileCorners(x, y), fill);
   }
 
+  drawRegisteredSprite(assetId, ground, animationName = "idle") {
+    const asset = this.assetLoader?.get(assetId);
+    const image = this.assetLoader?.getImage(assetId);
+    if (!asset || !image) return false;
+    const fw = Math.max(1, Number(asset.frameWidth) || image.naturalWidth);
+    const fh = Math.max(1, Number(asset.frameHeight) || image.naturalHeight);
+    const columns = Math.max(1, Number(asset.columns) || Math.floor(image.naturalWidth / fw));
+    const animations = asset.animations || {};
+    const animation = animations[animationName] || animations.idle || Object.values(animations)[0] || {};
+    const frames = Math.max(1, Number(animation.frames) || 1);
+    const fps = Math.max(0, Number(animation.fps) || 0);
+    const frame = fps ? Math.floor(performance.now() / 1000 * fps) % frames : 0;
+    const row = Math.max(0, Number(animation.row) || 0);
+    const sx = (frame % columns) * fw;
+    const sy = row * fh;
+    const scale = Math.max(.05, Number(asset.scale) || 1);
+    const width = fw * scale;
+    const height = fh * scale;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, Number(asset.opacity ?? 1)));
+    if (asset.tint) ctx.filter = asset.tint;
+    ctx.drawImage(image, sx, sy, fw, fh,
+      ground.x + (Number(asset.offsetX) || 0) - width * (Number(asset.anchorX) ?? .5),
+      ground.y + (Number(asset.offsetY) || 0) - height * (Number(asset.anchorY) ?? .9),
+      width, height);
+    ctx.restore();
+    return true;
+  }
+
   drawBuilding(building) {
     const width = building.w || 1;
     const depth = building.d || 1;
@@ -178,7 +208,7 @@ export class IsometricRenderer {
     ctx.closePath();
     ctx.fill();
 
-    const foliage = tree.dead ? "#626451" : "#315d43";
+    if (this.drawRegisteredSprite(tree.assetId || "tree_default", ground, "idle")) return;\n\n    const foliage = tree.dead ? "#626451" : "#315d43";
     ctx.fillStyle = foliage;
     ctx.beginPath();
     ctx.ellipse(ground.x, ground.y - 39, 15, 21, -.18, 0, Math.PI * 2);
