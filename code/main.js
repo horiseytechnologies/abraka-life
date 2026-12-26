@@ -60,23 +60,1288 @@ function refreshNPCAssetOptions(){const select=ui.querySelector("#npc-asset");if
 
 const defaultAssetRegistry={
   "schemaVersion": 1,
-  "description": "Central registry for every replaceable visual asset in Abraka Life. IDs are permanent references; file paths and visual settings may change without changing gameplay identity.",
+  "description": "Central registry for replaceable visual assets. Asset IDs are permanent references; sprite paths and visual settings may change without changing gameplay identity.",
   "assets": [
-    {"id":"player_default","name":"Player","category":"characters","entityType":"player","spriteSheet":"","frameWidth":64,"frameHeight":64,"columns":4,"rows":4,"animations":{"idle":{"row":0,"frames":4,"fps":6},"walk":{"row":1,"frames":4,"fps":9}},"scale":1,"anchorX":0.5,"anchorY":0.9,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"npc_default","name":"Civilian NPC","category":"characters","entityType":"npc","spriteSheet":"","frameWidth":64,"frameHeight":64,"columns":4,"rows":4,"animations":{"idle":{"row":0,"frames":4,"fps":6},"walk":{"row":1,"frames":4,"fps":9}},"scale":1,"anchorX":0.5,"anchorY":0.9,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"zombie_walker","name":"Zombie Walker","category":"zombies","entityType":"zombie","spriteSheet":"","frameWidth":64,"frameHeight":64,"columns":4,"rows":4,"animations":{"idle":{"row":0,"frames":4,"fps":5},"walk":{"row":1,"frames":4,"fps":7},"attack":{"row":2,"frames":4,"fps":8}},"scale":1,"anchorX":0.5,"anchorY":0.9,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"zombie_runner","name":"Zombie Runner","category":"zombies","entityType":"zombie","spriteSheet":"","frameWidth":64,"frameHeight":64,"columns":4,"rows":4,"animations":{"idle":{"row":0,"frames":4,"fps":6},"run":{"row":1,"frames":6,"fps":12},"attack":{"row":2,"frames":4,"fps":10}},"scale":1,"anchorX":0.5,"anchorY":0.9,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"zombie_brute","name":"Zombie Brute","category":"zombies","entityType":"zombie","spriteSheet":"","frameWidth":96,"frameHeight":96,"columns":4,"rows":4,"animations":{"idle":{"row":0,"frames":4,"fps":4},"walk":{"row":1,"frames":4,"fps":5},"attack":{"row":2,"frames":4,"fps":6}},"scale":1.35,"anchorX":0.5,"anchorY":0.92,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"building_default","name":"Building Placeholder","category":"buildings","entityType":"building","spriteSheet":"","frameWidth":128,"frameHeight":128,"columns":1,"rows":1,"animations":{},"scale":1,"anchorX":0.5,"anchorY":0.95,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"tree_default","name":"Tree Placeholder","category":"environment","entityType":"tree","spriteSheet":"","frameWidth":96,"frameHeight":128,"columns":1,"rows":1,"animations":{},"scale":1,"anchorX":0.5,"anchorY":1,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"coin_bronze","name":"Bronze Coin","category":"coins","entityType":"coin","spriteSheet":"","frameWidth":32,"frameHeight":32,"columns":1,"rows":1,"animations":{"idle":{"row":0,"frames":1,"fps":1}},"scale":1,"anchorX":0.5,"anchorY":0.5,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"coin_silver","name":"Silver Coin","category":"coins","entityType":"coin","spriteSheet":"","frameWidth":32,"frameHeight":32,"columns":1,"rows":1,"animations":{"idle":{"row":0,"frames":1,"fps":1}},"scale":1,"anchorX":0.5,"anchorY":0.5,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"coin_gold","name":"Gold Coin","category":"coins","entityType":"coin","spriteSheet":"","frameWidth":32,"frameHeight":32,"columns":1,"rows":1,"animations":{"idle":{"row":0,"frames":1,"fps":1}},"scale":1,"anchorX":0.5,"anchorY":0.5,"offsetX":0,"offsetY":0,"opacity":1,"tint":""},
-    {"id":"item_pickup_default","name":"Generic Item Pickup","category":"items","entityType":"item","spriteSheet":"","frameWidth":48,"frameHeight":48,"columns":1,"rows":1,"animations":{},"scale":1,"anchorX":0.5,"anchorY":0.8,"offsetX":0,"offsetY":0,"opacity":1,"tint":""}
+    {
+      "id": "player_default",
+      "name": "Player",
+      "category": "characters",
+      "entityType": "player",
+      "spriteSheet": "",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 4,
+      "animations": {
+        "anim_idle": {
+          "directions": {
+            "north": {
+              "id": "clip_idle_north",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_idle_north_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_idle_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_idle_south_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_idle_south",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_idle_south_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_idle_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_idle_north_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_walk": {
+          "directions": {
+            "north": {
+              "id": "clip_walk_north",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_walk_north_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_walk_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_walk_south_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_walk_south",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_walk_south_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_walk_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_walk_north_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_run": {
+          "directions": {
+            "north": {
+              "id": "clip_run_north",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_run_north_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_run_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_run_south_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_run_south",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_run_south_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_run_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_run_north_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": "",
+      "animationSetId": "animation_set_humanoid"
+    },
+    {
+      "id": "npc_default",
+      "name": "Civilian NPC",
+      "category": "characters",
+      "entityType": "npc",
+      "spriteSheet": "",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 4,
+      "animations": {
+        "anim_idle": {
+          "directions": {
+            "north": {
+              "id": "clip_idle_north",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_idle_north_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_idle_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_idle_south_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_idle_south",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_idle_south_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_idle_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_idle_north_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_walk": {
+          "directions": {
+            "north": {
+              "id": "clip_walk_north",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_walk_north_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_walk_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_walk_south_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_walk_south",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_walk_south_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_walk_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_walk_north_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_run": {
+          "directions": {
+            "north": {
+              "id": "clip_run_north",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_run_north_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_run_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_run_south_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_run_south",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_run_south_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_run_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_run_north_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": "",
+      "animationSetId": "animation_set_humanoid"
+    },
+    {
+      "id": "zombie_walker",
+      "name": "Zombie Walker",
+      "category": "zombies",
+      "entityType": "zombie",
+      "spriteSheet": "",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 4,
+      "animations": {
+        "anim_idle": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_idle_north",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_idle_north_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_idle_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_idle_south_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_idle_south",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_idle_south_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_idle_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_idle_north_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_walk": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_shamble_north",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_shamble_north_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_shamble_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_shamble_south_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_shamble_south",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_shamble_south_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_shamble_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_shamble_north_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_run": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_run_north",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_run_north_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_run_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_run_south_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_run_south",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_run_south_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_run_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_run_north_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": "",
+      "animationSetId": "animation_set_zombie"
+    },
+    {
+      "id": "zombie_runner",
+      "name": "Zombie Runner",
+      "category": "zombies",
+      "entityType": "zombie",
+      "spriteSheet": "",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 4,
+      "animations": {
+        "anim_idle": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_idle_north",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_idle_north_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_idle_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_idle_south_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_idle_south",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_idle_south_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_idle_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_idle_north_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_walk": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_shamble_north",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_shamble_north_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_shamble_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_shamble_south_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_shamble_south",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_shamble_south_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_shamble_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_shamble_north_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_run": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_run_north",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_run_north_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_run_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_run_south_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_run_south",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_run_south_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_run_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_run_north_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.9,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": "",
+      "animationSetId": "animation_set_zombie"
+    },
+    {
+      "id": "zombie_brute",
+      "name": "Zombie Brute",
+      "category": "zombies",
+      "entityType": "zombie",
+      "spriteSheet": "",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 4,
+      "animations": {
+        "anim_idle": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_idle_north",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_idle_north_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_idle_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_idle_south_east",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_idle_south",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_idle_south_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_idle_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_idle_north_west",
+              "row": 0,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_walk": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_shamble_north",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_shamble_north_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_shamble_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_shamble_south_east",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_shamble_south",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_shamble_south_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_shamble_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_shamble_north_west",
+              "row": 1,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        },
+        "anim_run": {
+          "directions": {
+            "north": {
+              "id": "clip_zombie_run_north",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_east": {
+              "id": "clip_zombie_run_north_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "east": {
+              "id": "clip_zombie_run_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_east": {
+              "id": "clip_zombie_run_south_east",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south": {
+              "id": "clip_zombie_run_south",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "south_west": {
+              "id": "clip_zombie_run_south_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "west": {
+              "id": "clip_zombie_run_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            },
+            "north_west": {
+              "id": "clip_zombie_run_north_west",
+              "row": 2,
+              "startFrame": 0,
+              "frames": 4,
+              "fps": 8,
+              "loop": true
+            }
+          }
+        }
+      },
+      "scale": 1.35,
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": "",
+      "animationSetId": "animation_set_zombie"
+    },
+    {
+      "id": "building_default",
+      "name": "Building Placeholder",
+      "category": "buildings",
+      "entityType": "building",
+      "spriteSheet": "",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 1,
+      "rows": 1,
+      "animations": {},
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    },
+    {
+      "id": "tree_default",
+      "name": "Tree Placeholder",
+      "category": "environment",
+      "entityType": "tree",
+      "spriteSheet": "",
+      "frameWidth": 96,
+      "frameHeight": 128,
+      "columns": 1,
+      "rows": 1,
+      "animations": {},
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    },
+    {
+      "id": "coin_bronze",
+      "name": "Bronze Coin",
+      "category": "coins",
+      "entityType": "coin",
+      "spriteSheet": "",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    },
+    {
+      "id": "coin_silver",
+      "name": "Silver Coin",
+      "category": "coins",
+      "entityType": "coin",
+      "spriteSheet": "",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    },
+    {
+      "id": "coin_gold",
+      "name": "Gold Coin",
+      "category": "coins",
+      "entityType": "coin",
+      "spriteSheet": "",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 1,
+      "rows": 1,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    },
+    {
+      "id": "item_pickup_default",
+      "name": "Generic Item Pickup",
+      "category": "items",
+      "entityType": "item",
+      "spriteSheet": "",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 1,
+      "rows": 1,
+      "animations": {},
+      "scale": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "offsetX": 0,
+      "offsetY": 0,
+      "opacity": 1,
+      "tint": ""
+    }
   ]
 };
+function migrateAssetRegistry(localRegistry){
+ const merged=new Map(defaultAssetRegistry.assets.map(asset=>[asset.id,asset]));
+ for(const localAsset of localRegistry.assets||[]){
+  const base=merged.get(localAsset.id);
+  if(!base){merged.set(localAsset.id,localAsset);continue;}
+  const animations={...(base.animations||{})};
+  for(const [legacyKey,legacyClip] of Object.entries(localAsset.animations||{})){
+   const actionId=legacyKey.startsWith("anim_")?legacyKey:"anim_"+legacyKey;
+   if(legacyClip?.directions){animations[actionId]={...(animations[actionId]||{}),...legacyClip};continue;}
+   const directions={};
+   for(const direction of ["north","north_east","east","south_east","south","south_west","west","north_west"]){
+    directions[direction]={id:"clip_"+legacyKey+"_"+direction,row:legacyClip.row||0,startFrame:0,frames:legacyClip.frames||4,fps:legacyClip.fps||8,loop:true};
+   }
+   animations[actionId]={directions};
+  }
+  merged.set(localAsset.id,{...base,...localAsset,animations});
+ }
+ return {...defaultAssetRegistry,assets:[...merged.values()]};
+}
 let assetRegistry=defaultAssetRegistry;
-try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=parsed;}}catch(e){console.warn(e);}
+try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=migrateAssetRegistry(parsed);}}catch(e){console.warn(e);}
 let selectedAssetId=null;
 const categoryAssets=()=>assetRegistry.assets.filter(a=>spriteCategory.value==="all"||a.category===spriteCategory.value);
 function refreshAssetSelector(preferredId){
