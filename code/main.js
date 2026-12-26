@@ -1367,8 +1367,9 @@ function renameSelectedObject(){
  if(!o||!next){ui.querySelector("#sprite-status").textContent="Enter a valid ID.";return;}
  if(!/^[a-zA-Z0-9_-]+$/.test(next)){ui.querySelector("#sprite-status").textContent="Use letters, numbers, underscores or hyphens.";return;}
  if(allProjectObjects().some(v=>v!==o&&v.id===next)){ui.querySelector("#sprite-status").textContent="That ID is already in use.";return;}
- const old=o.id;o.id=next;
- if(o.type==="player"||o===world.player){world.player.id=next;}
+ const old=o.id,oldFolder=o.assetFolder;o.id=next;
+ if(oldFolder&&oldFolder.endsWith(old+"/"))o.assetFolder=oldFolder.slice(0,-(old.length+1))+next+"/";
+ if(o.type==="player"||o===world.player){world.player.id=next;if(!oldFolder)o.assetFolder="assets/characters/"+next+"/";}
  if(world.selectedBuildingId===old)world.selectedBuildingId=next;
  selectedObjectId=next;persistObjects();refreshObjectList(next);
  ui.querySelector("#sprite-status").textContent="ID changed from "+old+" to "+next+".";
