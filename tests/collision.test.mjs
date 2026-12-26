@@ -40,3 +40,13 @@ test("collision checks can ignore the object currently being placed", () => {
   assert.equal(world.isBlocked(tree.x, tree.y), true);
   assert.equal(world.isBlocked(tree.x, tree.y, 0.25, tree.id), false);
 });
+
+test("building placement checks can ignore the building being moved", () => {
+  const world = new WorldScene();
+  let spot = null;
+  for (let y = 8; y < world.height && !spot; y++) for (let x = 8; x < world.width; x++) if (world.canPlaceBuilding(x, y, 2)) { spot = { x, y }; break; }
+  const building = world.addBuilding(spot.x, spot.y, 2);
+  assert.ok(building);
+  assert.equal(world.canPlaceBuilding(building.x, building.y, building.w, building.d), false);
+  assert.equal(world.canPlaceBuilding(building.x, building.y, building.w, building.d, building.id), true);
+});
