@@ -1,11 +1,12 @@
 import { Player } from "../entities/Player.js";
+import { NPC } from "../entities/NPC.js";
 
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 
 export class WorldScene {
   constructor(){
     this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,35);
-    this.buildings=[];this.trees=[];this.roads=[];this.tileOverrides=new Map();
+    this.buildings=[];this.trees=[];this.npcs=[];this.roads=[];this.tileOverrides=new Map();this.npcSequence=0;
     this.makeTown();
   }
   makeTown(){
@@ -76,6 +77,11 @@ export class WorldScene {
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
     return mainRoad||branchRoad?"road":"grass";
   }
+  addNPC({name="Resident",assetId="npc_default",x=this.player.x+2,y=this.player.y+2,behavior="wander",speed=2.1}={}){
+    const id="npc_"+String(++this.npcSequence).padStart(4,"0");
+    const npc=new NPC({id,name,assetId,x,y,behavior,speed});this.npcs.push(npc);return npc;
+  }
+  updateNPCs(dt){for(const npc of this.npcs)npc.update(dt,this.player,this);}
   addBuilding(x,y,size){
     const id="building_player_"+Math.random().toString(36).slice(2,10);
     const b={id,assetId:"building_default",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
@@ -86,11 +92,11 @@ export class WorldScene {
     const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",assetId:"tree_default",x,y,dead:this.reality==="zombie"};
     this.trees.push(t);return t;
   }
-  exportEditorState(){return {version:1,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,tileOverrides:[...this.tileOverrides.entries()]};}
+  exportEditorState(){return {version:1,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,npcs:this.npcs.map(n=>({...n,target:n.target?{...n.target}:null})),tileOverrides:[...this.tileOverrides.entries()]};}
   restoreEditorState(data){
     if(!data||data.version!==1||!Array.isArray(data.buildings)||!Array.isArray(data.trees)||!Array.isArray(data.tileOverrides))return false;
     this.width=Math.max(this.width,Number(data.width)||this.width);this.height=Math.max(this.height,Number(data.height)||this.height);
-    this.buildings=data.buildings;this.trees=data.trees;this.tileOverrides=new Map(data.tileOverrides);return true;
+    this.buildings=data.buildings;this.trees=data.trees;this.npcs=(data.npcs||[]).map(n=>new NPC(n));this.npcSequence=this.npcs.length;this.tileOverrides=new Map(data.tileOverrides);return true;
   }
   toggleReality(){this.reality=this.reality==="normal"?"zombie":"normal";this.buildings.forEach(b=>{if(b.label)return;b.worn=this.reality==="zombie";});this.trees.forEach(t=>t.dead=this.reality==="zombie");}
 }
