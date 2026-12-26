@@ -30,3 +30,19 @@
 .animation-clip-editor .sprite-fields>label:first-child{grid-column:1/-1}
 
 .npc-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.npc-actions button{min-height:32px;border:1px solid #827b5a;border-radius:6px;background:#d2c69b;color:#1b241d;font-size:8px;font-weight:850}.npc-actions button:first-child{grid-column:1/-1}
+
+/* Simplified GDevelop-style Objects panel */
+.object-manager{width:min(340px,calc(100vw - 36px));}
+.object-manager .sprites-help{font-size:11px;line-height:1.5}
+.object-add-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;margin:14px 0}
+.object-add-row button,.object-actions button,.object-export button{min-height:34px;padding:0 11px;border:1px solid #827b5a;border-radius:7px;background:#d2c69b;color:#1b241d;font-size:9px;font-weight:850;white-space:nowrap}
+.object-list-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px;color:#e2d6aa;font-size:9px;letter-spacing:.1em}
+.object-list-head span{padding:3px 7px;border-radius:20px;background:#304235;color:#e9e3c9}
+.object-manager>label{display:flex;flex-direction:column;gap:5px;margin-top:9px;color:#aebcae;font-size:8px;font-weight:800;letter-spacing:.08em}
+.object-details{display:grid;gap:7px;margin-top:12px;padding:12px;border:1px solid #455548;border-radius:8px;background:#18271f}
+.object-details b{font-size:12px;color:#f4f0e5}.object-details code{font-size:10px;color:#e4d5a1;overflow-wrap:anywhere}.object-details span{font-size:9px;color:#aebcae;overflow-wrap:anywhere}
+.object-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+.object-actions button:first-child{background:#d2c69b}
+.object-export{margin-top:10px}.object-export button{width:100%}
+.object-manager .sprite-status{margin-top:12px}
+@media(max-width:600px){.object-manager{left:10px;right:10px;width:auto}}
