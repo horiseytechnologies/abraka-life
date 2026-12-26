@@ -15,6 +15,11 @@ export class Movement {
     const len=Math.hypot(x,y);if(len>1){x/=len;y/=len;}
     player.moving=len>.08;
     if(player.moving){const ax=Math.abs(x),ay=Math.abs(y);player.direction=ax<.25?(y<0?"north":"south"):ay<.25?(x<0?"west":"east"):y<0?(x<0?"north_west":"north_east"):(x<0?"south_west":"south_east");player.animationState="anim_walk";player.facing=player.direction;}else{player.animationState="anim_idle";}
-    if(player.moving){player.x=Math.max(1,Math.min(bounds.width-1,player.x+x*player.speed*dt));player.y=Math.max(1,Math.min(bounds.height-1,player.y+y*player.speed*dt));}
+    if(player.moving){
+      const nextX=Math.max(1,Math.min(bounds.width-1,player.x+x*player.speed*dt));
+      const nextY=Math.max(1,Math.min(bounds.height-1,player.y+y*player.speed*dt));
+      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(nextX,player.y,player))player.x=nextX;
+      if(typeof bounds.isBlocked!=="function"||!bounds.isBlocked(player.x,nextY,player))player.y=nextY;
+    }
   }
 }
