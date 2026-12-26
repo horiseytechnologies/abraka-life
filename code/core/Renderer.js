@@ -80,7 +80,7 @@ export class IsometricRenderer {
     this.polygon(this.tileCorners(x, y), fill);
   }
 
-  drawRegisteredSprite(assetId, ground, animationName = "idle") {
+  drawRegisteredSprite(assetId, ground, animationName = "anim_idle", direction = "south") {
     const asset = this.assetLoader?.get(assetId);
     const image = this.assetLoader?.getImage(assetId);
     if (!asset || !image) return false;
@@ -88,12 +88,16 @@ export class IsometricRenderer {
     const fh = Math.max(1, Number(asset.frameHeight) || image.naturalHeight);
     const columns = Math.max(1, Number(asset.columns) || Math.floor(image.naturalWidth / fw));
     const animations = asset.animations || {};
-    const animation = animations[animationName] || animations.idle || Object.values(animations)[0] || {};
-    const frames = Math.max(1, Number(animation.frames) || 1);
-    const fps = Math.max(0, Number(animation.fps) || 0);
-    const frame = fps ? Math.floor(performance.now() / 1000 * fps) % frames : 0;
-    const row = Math.max(0, Number(animation.row) || 0);
-    const sx = (frame % columns) * fw;
+    const action = animations[animationName] || animations.anim_idle || animations.idle || {};
+    const directional = action.directions || {};
+    const clip = directional[direction] || directional.south || action;
+    const frames = Math.max(1, Number(clip.frames) || 1);
+    const fps = Math.max(0, Number(clip.fps) || 0);
+    const startFrame = Math.max(0, Number(clip.startFrame) || 0);
+    const rawFrame = fps ? Math.floor(performance.now() / 1000 * fps) : 0;
+    const frame = clip.loop === false ? Math.min(frames - 1, rawFrame) : rawFrame % frames;
+    const row = Math.max(0, Number(clip.row) || 0);
+    const sx = ((startFrame + frame) % columns) * fw;
     const sy = row * fh;
     const scale = Math.max(.05, Number(asset.scale) || 1);
     const width = fw * scale;
@@ -208,7 +212,9 @@ export class IsometricRenderer {
     ctx.closePath();
     ctx.fill();
 
-    if (this.drawRegisteredSprite(tree.assetId || "tree_default", ground, "idle")) return;\n\n    const foliage = tree.dead ? "#626451" : "#315d43";
+    if (this.drawRegisteredSprite(tree.assetId || "tree_default", ground, "idle")) return;
+
+    const foliage = tree.dead ? "#626451" : "#315d43";
     ctx.fillStyle = foliage;
     ctx.beginPath();
     ctx.ellipse(ground.x, ground.y - 39, 15, 21, -.18, 0, Math.PI * 2);
@@ -226,7 +232,8 @@ export class IsometricRenderer {
     ctx.ellipse(ground.x, ground.y + 2, 10, 4, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Temporary readable human placeholder, scaled around the ground-contact point.
+    // Registered artwork takes priority; keep procedural fallback until art is supplied.
+    if (this.drawRegisteredSprite(player.assetId || "player_default", ground, player.animationState || "anim_idle", player.direction || "south")) return;
     ctx.fillStyle = "#26364c";
     ctx.fillRect(ground.x - 6, ground.y - 23, 12, 18);
     ctx.fillStyle = "#d7a477";
@@ -238,6 +245,13 @@ export class IsometricRenderer {
     ctx.fillRect(ground.x + 1, ground.y - 6, 4, 6);
     ctx.fillStyle = "#e8d6ad";
     ctx.fillRect(ground.x - 7, ground.y - 23, 14, 3);
+  }
+
+  drawNPC(npc) {
+    const ground=this.worldToScreen(npc.x,npc.y),ctx=this.ctx;
+    if(this.drawRegisteredSprite(npc.assetId||"npc_default",ground,npc.animationState||"anim_idle",npc.direction||"south"))return;
+    ctx.fillStyle="rgba(0,0,0,.22)";ctx.beginPath();ctx.ellipse(ground.x,ground.y+2,8,3,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#8c654c";ctx.fillRect(ground.x-5,ground.y-19,10,14);ctx.fillStyle="#d7a477";ctx.beginPath();ctx.arc(ground.x,ground.y-24,5,0,Math.PI*2);ctx.fill();
   }
 
   drawWorldLabels(world) {
@@ -286,11 +300,13 @@ export class IsometricRenderer {
     const renderables = [
       ...world.trees,
       ...world.buildings,
+      ...(world.npcs||[]),
       { ...player, type: "player" }
     ].sort((a, b) => (a.x + a.y) - (b.x + b.y));
 
     for (const object of renderables) {
       if (object.type === "tree") this.drawTree(object);
+      else if (object.type === "npc") this.drawNPC(object);
       else if (object.type === "player") this.drawPlayer(player);
       else this.drawBuilding(object);
     }
