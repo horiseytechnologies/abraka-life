@@ -141,9 +141,16 @@ export class IsometricRenderer {
     const frontLeft = worn ? "#655b50" : (building.wall || "#bd8d69");
     const frontRight = worn ? "#454b47" : (building.side || "#987057");
     const roofColor = worn ? "#55594f" : (building.roof || "#c8b783");
+    const spriteDrawn = this.drawRegisteredSprite(
+      building.assetId || "building_default",
+      this.worldToScreen(building.x, building.y),
+      "anim_idle",
+      "south"
+    );
 
-    // The two visible walls descend from the rear roof edges to the footprint.
-    this.polygon([roofSW, roofSE, se, sw], frontRight);
+    if (!spriteDrawn) {
+      // Procedural placeholder remains until a registered building sprite is supplied.
+      this.polygon([roofSW, roofSE, se, sw], frontRight);
     this.polygon([roofNW, roofSW, sw, nw], frontLeft);
     this.polygon([roofNE, roofSE, se, ne], frontRight);
 
@@ -164,8 +171,10 @@ export class IsometricRenderer {
         { x: doorBottom.x + 5, y: doorBottom.y },
         { x: doorBottom.x - 5, y: doorBottom.y }
       ], "#46545b");
+      }
     }
 
+    // Selection stays on the ground footprint, whether the building uses art or a placeholder.
     if (building.id === this.selectedBuildingId) {
       this.polygon([nw, ne, se, sw], "rgba(255,226,112,.18)", "#ffe270", 3);
       const ctx = this.ctx;
@@ -258,6 +267,7 @@ export class IsometricRenderer {
     const p=this.worldToScreen(object.x,object.y),ctx=this.ctx;
     ctx.save();ctx.textAlign="center";ctx.lineWidth=1.5;
     ctx.fillStyle="rgba(0,0,0,.25)";ctx.beginPath();ctx.ellipse(p.x,p.y+2,9,4,0,0,Math.PI*2);ctx.fill();
+    if(this.drawRegisteredSprite(object.assetId||"item_pickup_default",p,object.animationState||"anim_idle",object.direction||"south")){ctx.restore();return;}
     const kind=object.entityType||"item";
     if(kind==="coin"){ctx.fillStyle="#e7bd42";ctx.strokeStyle="#8b6820";ctx.beginPath();ctx.arc(p.x,p.y-8,7,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#76551b";ctx.font="bold 9px system-ui";ctx.fillText("$",p.x,p.y-5);}
     else if(kind==="vehicle"){ctx.fillStyle="#527c91";ctx.strokeStyle="#d4d9ce";ctx.fillRect(p.x-13,p.y-13,26,12);ctx.strokeRect(p.x-13,p.y-13,26,12);ctx.fillStyle="#202b2c";ctx.fillRect(p.x-9,p.y-4,6,5);ctx.fillRect(p.x+4,p.y-4,6,5);}
