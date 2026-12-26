@@ -28,3 +28,5 @@
 .animation-clip-editor,.npc-adder{margin-top:12px;padding:11px;border:1px solid #455548;border-radius:8px;background:#18271f}.animation-clip-editor>b,.npc-adder>b{display:block;margin-bottom:9px;color:#e2d6aa;font-size:9px;letter-spacing:.1em}.animation-clip-editor .sprite-fields{margin-top:8px}.animation-loop{display:flex!important;flex-direction:row!important;align-items:center;margin:9px 0}.animation-loop input{width:14px;height:14px}.animation-clip-editor>button,.npc-adder>button{width:100%;min-height:34px;margin-top:8px;border:1px solid #827b5a;border-radius:6px;background:#d2c69b;color:#1b241d;font-size:9px;font-weight:850}.animation-clip-editor>p,.npc-adder>p{font-size:8px;color:#b9c5b7}.npc-adder>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.npc-adder>label{margin-top:8px}
 
 .animation-clip-editor .sprite-fields>label:first-child{grid-column:1/-1}
+
+.npc-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.npc-actions button{min-height:32px;border:1px solid #827b5a;border-radius:6px;background:#d2c69b;color:#1b241d;font-size:8px;font-weight:850}.npc-actions button:first-child{grid-column:1/-1}
