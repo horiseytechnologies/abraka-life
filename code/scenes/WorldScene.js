@@ -77,16 +77,17 @@ export class WorldScene {
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
     return mainRoad||branchRoad?"road":"grass";
   }
-  isBlocked(x,y,radius=.25){
+  isBlocked(x,y,radius=.25,ignoreId=null){
     if(!Number.isFinite(x)||!Number.isFinite(y)||x<.5||y<.5||x>this.width-.5||y>this.height-.5)return true;
     if(this.tileAt(x,y)==="water")return true;
     for(const building of this.buildings){
+      if(building.id===ignoreId)continue;
       const halfW=(building.w||1)/2+radius,halfD=(building.d||1)/2+radius;
       if(Math.abs(x-building.x)<halfW&&Math.abs(y-building.y)<halfD)return true;
     }
-    for(const tree of this.trees)if(Math.hypot(tree.x-x,tree.y-y)<.48+radius)return true;
+    for(const tree of this.trees)if(tree.id!==ignoreId&&Math.hypot(tree.x-x,tree.y-y)<.48+radius)return true;
     for(const object of this.editorEntities||[]){
-      if(["obstacle","vehicle"].includes(object.entityType)&&Math.hypot(object.x-x,object.y-y)<.55+radius)return true;
+      if(object.id!==ignoreId&&["obstacle","vehicle"].includes(object.entityType)&&Math.hypot(object.x-x,object.y-y)<.55+radius)return true;
     }
     return false;
   }
