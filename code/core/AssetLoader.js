@@ -30,8 +30,9 @@ export class AssetLoader {
       image.src = source;
       this.images.set(asset.id, image);
     }
-    for (const id of this.images.keys()) {
-      if (!active.has(id)) this.images.delete(id);
+    for (const key of this.images.keys()) {
+      const assetId = key.split("::")[0];
+      if (!active.has(assetId)) this.images.delete(key);
     }
   }
 
