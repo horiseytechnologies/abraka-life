@@ -1403,13 +1403,16 @@ joy.addEventListener("pointerup",release);joy.addEventListener("pointercancel",r
 function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),m=Math.min(38,len),x=len?dx/len:0,y=len?dy/len:0;movement.setJoystick(x,y);stick.style.transform=`translate(${x*m}px,${y*m}px)`;}
 let last=performance.now(),drag=null;
 canvas.addEventListener("pointerdown",e=>{
- if(e.pointerType==="mouse"||e.pointerType==="pen"){
-  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,moved:false};
+ // Map panning is deliberately left-button only. Right-click belongs to the browser/context menu.
+ if((e.pointerType==="mouse"||e.pointerType==="pen")&&e.button===0){
+  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,cx:camera.x,cy:camera.y,moved:false};
   canvas.setPointerCapture(e.pointerId);
  }
 });
 canvas.addEventListener("pointermove",e=>{
  if(!drag||e.pointerId!==drag.id)return;
+ // A missed pointerup must never leave the camera in a permanent drag state.
+ if(e.pointerType==="mouse"&&e.buttons===0){endDrag(e);return;}
  const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
  if(Math.hypot(dx,dy)>4){drag.moved=true;manualCamera=true;followButton.textContent="FOLLOW: OFF";}
  if(drag.moved){
@@ -1420,7 +1423,7 @@ canvas.addEventListener("pointermove",e=>{
  }
 });
 const endDrag=e=>{
- if(!drag||e.pointerId!==drag.id)return;
+ if(!drag|| (e.pointerId!==undefined&&e.pointerId!==drag.id))return;
  if(!drag.moved){
   const rect=canvas.getBoundingClientRect(),sx=e.clientX-rect.left,sy=e.clientY-rect.top;
   if(!builderOpen&& !spritesPanel.hidden){const hitTest=(o,kind)=>{const q=renderer.worldToScreen(o.x,o.y,camera),dx=sx-q.x,dy=sy-q.y;return Math.hypot(dx,dy)<(kind==="tree"?28:kind==="player"?26:24);};const pool=allProjectObjects().filter(o=>o!==undefined).map(o=>({o,kind:o===world.player?"player":o.type==="npc"?"npc":o.type==="tree"?"tree":"entity"})).filter(v=>hitTest(v.o,v.kind)).sort((a,b)=>Math.hypot(sx-renderer.worldToScreen(a.o.x,a.o.y,camera).x,sy-renderer.worldToScreen(a.o.x,a.o.y,camera).y)-Math.hypot(sx-renderer.worldToScreen(b.o.x,b.o.y,camera).x,sy-renderer.worldToScreen(b.o.x,b.o.y,camera).y));if(pool.length){selectedObjectId=pool[0].o.id;refreshObjectList(selectedObjectId);ui.querySelector("#sprite-status").textContent="Selected "+selectedObjectId+"."; }return;}if(!builderOpen)return;const candidates=world.buildings.map(b=>{
@@ -1433,6 +1436,9 @@ const endDrag=e=>{
  }
  drag=null;
 };
-canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",()=>drag=null);
+window.addEventListener("pointerup",endDrag);
+window.addEventListener("pointercancel",endDrag);
+window.addEventListener("blur",()=>{drag=null;});
+canvas.addEventListener("lostpointercapture",()=>{drag=null;});
 function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;movement.update(world.player,dt,world);world.updateNPCs(dt);if(!manualCamera)camera.follow(world.player,world);const z=world.zones.find(v=>world.player.x>=v.x&&world.player.x<=v.x+v.w&&world.player.y>=v.y&&world.player.y<=v.y+v.h);ui.querySelector("#zone-name").textContent=z?z.name:"Abraka outskirts";renderer.render(world,world.player,camera);requestAnimationFrame(frame);}
 camera.x=world.player.x;camera.y=world.player.y;requestAnimationFrame(frame);
