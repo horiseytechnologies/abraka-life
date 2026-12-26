@@ -78,7 +78,7 @@ export class WorldScene {
     return mainRoad||branchRoad?"road":"grass";
   }
   addNPC({name="Resident",assetId="npc_default",x=this.player.x+2,y=this.player.y+2,behavior="wander",speed=2.1}={}){
-    const id="npc_"+String(++this.npcSequence).padStart(4,"0");
+    let id;do{id="npc_"+String(++this.npcSequence).padStart(4,"0");}while(this.npcs.some(n=>n.id===id));
     const npc=new NPC({id,name,assetId,x,y,behavior,speed});this.npcs.push(npc);return npc;
   }
   updateNPCs(dt){for(const npc of this.npcs)npc.update(dt,this.player,this);}
@@ -96,7 +96,7 @@ export class WorldScene {
   restoreEditorState(data){
     if(!data||data.version!==1||!Array.isArray(data.buildings)||!Array.isArray(data.trees)||!Array.isArray(data.tileOverrides))return false;
     this.width=Math.max(this.width,Number(data.width)||this.width);this.height=Math.max(this.height,Number(data.height)||this.height);
-    this.buildings=data.buildings;this.trees=data.trees;this.npcs=(data.npcs||[]).map(n=>new NPC(n));this.npcSequence=this.npcs.length;this.tileOverrides=new Map(data.tileOverrides);return true;
+    this.buildings=data.buildings;this.trees=data.trees;this.npcs=(data.npcs||[]).map(n=>new NPC(n));this.npcSequence=this.npcs.reduce((max,n)=>Math.max(max,Number(String(n.id).match(/(\d+)$/)?.[1]||0)),0);this.tileOverrides=new Map(data.tileOverrides);return true;
   }
   toggleReality(){this.reality=this.reality==="normal"?"zombie":"normal";this.buildings.forEach(b=>{if(b.label)return;b.worn=this.reality==="zombie";});this.trees.forEach(t=>t.dead=this.reality==="zombie");}
 }
