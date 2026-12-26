@@ -132,6 +132,19 @@ export class IsometricRenderer {
       ], "#46545b");
     }
 
+    if (building.id === this.selectedBuildingId) {
+      this.polygon([roofNW, roofNE, roofSE, roofSW], "rgba(245,221,142,.16)", "#fff0a6", 2.5);
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.fillStyle = "#fff0a6";
+      ctx.font = "700 10px system-ui";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "#101713";
+      ctx.shadowBlur = 5;
+      ctx.fillText(building.id, (roofNW.x+roofNE.x+roofSE.x+roofSW.x)/4, roofNW.y-8);
+      ctx.restore();
+    }
+
     if (building.label) {
       const labelPoint = {
         x: (roofNW.x + roofNE.x + roofSE.x + roofSW.x) / 4,
@@ -221,6 +234,7 @@ export class IsometricRenderer {
 
   render(world, player, camera) {
     this.camera = camera;
+    this.selectedBuildingId = world.selectedBuildingId || null;
     const ctx = this.ctx;
     ctx.fillStyle = world.reality === "zombie" ? "#18231f" : "#a9c1b1";
     ctx.fillRect(0, 0, this.width, this.height);
