@@ -2,6 +2,26 @@
   "version": 1,
   "currencyId": "coins",
   "startingBalance": 0,
+  "denominations": [
+    {
+      "id": "coin_bronze",
+      "name": "Bronze Coin",
+      "assetId": "coin_bronze",
+      "value": 1
+    },
+    {
+      "id": "coin_silver",
+      "name": "Silver Coin",
+      "assetId": "coin_silver",
+      "value": 10
+    },
+    {
+      "id": "coin_gold",
+      "name": "Gold Coin",
+      "assetId": "coin_gold",
+      "value": 100
+    }
+  ],
   "earningRules": [],
   "spendingRules": [],
   "note": "Rules are inactive until implemented and validated server-side."
