@@ -6,7 +6,7 @@ const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^
 export class WorldScene {
   constructor(){
     this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,35);
-    this.buildings=[];this.trees=[];this.npcs=[];this.roads=[];this.tileOverrides=new Map();this.npcSequence=0;
+    this.buildings=[];this.trees=[];this.npcs=[];this.editorEntities=[];this.roads=[];this.tileOverrides=new Map();this.npcSequence=0;
     this.makeTown();
   }
   makeTown(){
@@ -92,11 +92,11 @@ export class WorldScene {
     const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",assetId:"tree_default",x,y,dead:this.reality==="zombie"};
     this.trees.push(t);return t;
   }
-  exportEditorState(){return {version:1,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,npcs:this.npcs.map(n=>({...n,target:n.target?{...n.target}:null})),tileOverrides:[...this.tileOverrides.entries()]};}
+  exportEditorState(){return {version:2,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,npcs:this.npcs.map(n=>({...n,target:n.target?{...n.target}:null})),editorEntities:this.editorEntities||[],tileOverrides:[...this.tileOverrides.entries()]};}
   restoreEditorState(data){
-    if(!data||data.version!==1||!Array.isArray(data.buildings)||!Array.isArray(data.trees)||!Array.isArray(data.tileOverrides))return false;
+    if(!data||![1,2].includes(data.version)||!Array.isArray(data.buildings)||!Array.isArray(data.trees)||!Array.isArray(data.tileOverrides))return false;
     this.width=Math.max(this.width,Number(data.width)||this.width);this.height=Math.max(this.height,Number(data.height)||this.height);
-    this.buildings=data.buildings;this.trees=data.trees;this.npcs=(data.npcs||[]).map(n=>new NPC(n));this.npcSequence=this.npcs.reduce((max,n)=>Math.max(max,Number(String(n.id).match(/(\d+)$/)?.[1]||0)),0);this.tileOverrides=new Map(data.tileOverrides);return true;
+    this.buildings=data.buildings;this.trees=data.trees;this.editorEntities=Array.isArray(data.editorEntities)?data.editorEntities:[];this.npcs=(data.npcs||[]).map(n=>new NPC(n));this.npcSequence=this.npcs.reduce((max,n)=>Math.max(max,Number(String(n.id).match(/(\d+)$/)?.[1]||0)),0);this.tileOverrides=new Map(data.tileOverrides);return true;
   }
   toggleReality(){this.reality=this.reality==="normal"?"zombie":"normal";this.buildings.forEach(b=>{if(b.label)return;b.worn=this.reality==="zombie";});this.trees.forEach(t=>t.dead=this.reality==="zombie");}
 }
