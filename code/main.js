@@ -41,7 +41,7 @@ const builder=ui.querySelector("#city-builder-panel");
 let activeTool="select",builderOpen=false,editorCursor={x:0,y:0};world.editorMode=false;world.editorCursor=editorCursor;
 const saveWorld=()=>{try{localStorage.setItem("abraka-life-city-v1",JSON.stringify(world.exportEditorState()));}catch(e){console.warn(e);}};
 try{const saved=localStorage.getItem("abraka-life-city-v1");if(saved)world.restoreEditorState(JSON.parse(saved));}catch(e){console.warn(e);}
-const setTool=tool=>{activeTool=tool;builder.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===tool));ui.querySelector("#builder-status").textContent="Tool: "+tool.toUpperCase().replaceAll("-"," ");};
+const setTool=tool=>{activeTool=tool;world.buildingMovePreview=null;if(tool!=="move-building")world.movingBuildingId=null;builder.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===tool));ui.querySelector("#builder-status").textContent="Tool: "+tool.toUpperCase().replaceAll("-"," ");};
 ui.querySelector("#city-builder").addEventListener("click",()=>{builderOpen=!builderOpen;builder.hidden=!builderOpen;world.editorMode=builderOpen;if(builderOpen){spritesPanel.hidden=true;manualCamera=true;followButton.textContent="FOLLOW: OFF";setTool(activeTool);}});
 ui.querySelector("#builder-close").addEventListener("click",()=>{builderOpen=false;builder.hidden=true;world.editorMode=false;});
 builder.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.tool)));
@@ -50,7 +50,7 @@ canvas.addEventListener("click",e=>{if(!builderOpen)return;const rect=canvas.get
 if(activeTool==="expand"){ui.querySelector("#builder-status").textContent="Drag a rectangle from the existing land into the area you want to add.";return;}
 else if(activeTool==="select"){if(b)inspectBuilding(b);else closeInspector();}
 else if(activeTool==="delete-building"){if(b){world.buildings=world.buildings.filter(v=>v!==b);closeInspector();}}
-else if(activeTool==="move-building"){if(!world.movingBuildingId){if(b){world.movingBuildingId=b.id;inspectBuilding(b);ui.querySelector("#builder-status").textContent="MOVE BUILDING: click its new position.";}}else{const moving=world.buildings.find(v=>v.id===world.movingBuildingId);if(moving&&world.canPlaceBuilding(x,y,moving.w||1,moving.d||1,moving.id)){moving.x=x;moving.y=y;if(world.isBlocked(world.player.x,world.player.y)){const safe=world.findNearestWalkable(world.player.x,world.player.y);if(safe){world.player.x=safe.x;world.player.y=safe.y;}}inspectBuilding(moving);ui.querySelector("#builder-status").textContent="Building moved.";}else ui.querySelector("#builder-status").textContent="That position is occupied. Choose clear ground.";world.movingBuildingId=null;}}
+else if(activeTool==="move-building"){if(!world.movingBuildingId){if(b){world.movingBuildingId=b.id;world.buildingMovePreview={x:b.x,y:b.y,valid:true};inspectBuilding(b);ui.querySelector("#builder-status").textContent="MOVE BUILDING: move the pointer to preview its snapped footprint, then click to place.";}}else{const moving=world.buildings.find(v=>v.id===world.movingBuildingId),target=world.buildingMovePreview||{x,y};if(moving&&world.canPlaceBuilding(target.x,target.y,moving.w||1,moving.d||1,moving.id)){moving.x=target.x;moving.y=target.y;if(world.isBlocked(world.player.x,world.player.y)){const safe=world.findNearestWalkable(world.player.x,world.player.y);if(safe){world.player.x=safe.x;world.player.y=safe.y;}}inspectBuilding(moving);ui.querySelector("#builder-status").textContent="Building moved and snapped to the isometric grid.";}else ui.querySelector("#builder-status").textContent="That snapped position is occupied. Move the preview to clear ground.";world.movingBuildingId=null;world.buildingMovePreview=null;}}
 else if(activeTool.startsWith("building-")){const building=world.addBuilding(x,y,Number(activeTool.split("-")[1]));if(building)inspectBuilding(building);else ui.querySelector("#builder-status").textContent="No room here. Choose clear grass away from buildings and trees.";}
 else if(["road","water","grass"].includes(activeTool)){world.tileOverrides.set(x+","+y,activeTool);}
 else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"grass");}
@@ -1481,6 +1481,11 @@ canvas.addEventListener("pointerdown",e=>{
  }
 });
 canvas.addEventListener("pointermove",e=>{
+ if(builderOpen&&activeTool==="move-building"&&world.movingBuildingId){
+  const rect=canvas.getBoundingClientRect(),raw=renderer.screenToWorld(e.clientX-rect.left,e.clientY-rect.top,camera);
+  const moving=world.buildings.find(v=>v.id===world.movingBuildingId);
+  if(moving){const x=Math.max(0,Math.min(world.width-1,Math.round(raw.x))),y=Math.max(0,Math.min(world.height-1,Math.round(raw.y)));editorCursor.x=x;editorCursor.y=y;world.buildingMovePreview={x,y,valid:world.canPlaceBuilding(x,y,moving.w||1,moving.d||1,moving.id)};}
+ }
  if(expansionDrag&&e.pointerId===expansionDrag.id){
   expansionDrag.current=expansionPoint(e);const a=expansionDrag.start,b=expansionDrag.current;
   world.expansionPreview={minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minY:Math.min(a.y,b.y),maxY:Math.max(a.y,b.y)};return;
