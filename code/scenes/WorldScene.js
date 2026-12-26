@@ -31,7 +31,7 @@ export class WorldScene {
       {id:"building_landmark_market",x:24,y:27,w:2.4,d:1.7,h:42,label:"MARKET",roof:"#b96f4c"},
       {id:"building_landmark_town_centre",x:65,y:33,w:2.5,d:1.7,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
     ];
-    for(const b of landmarks)this.buildings.push({type:"building",assetId:b.id,...b});
+    for(const b of landmarks)this.buildings.push({type:"building",assetId:"building_default",...b});
     for(let x=5;x<82;x+=2)for(let y=5;y<67;y+=2)if(rand()>.87){
       const px=Number((x+rand()).toFixed(3)),py=Number((y+rand()).toFixed(3));
       this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,assetId:"tree_default",type:"tree",x:px,y:py,dead:false});
