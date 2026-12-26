@@ -1359,7 +1359,7 @@ function showSelectedObject(){
  const o=selectedObject();ui.querySelector("#object-name").textContent=o?(o.name||o.label||o.type):"No object selected";
  ui.querySelector("#object-id").textContent="ID: "+(o?.id||"—");
  ui.querySelector("#object-id-edit").value=o?.id||"";
- ui.querySelector("#object-folder").textContent="ASSET FOLDER: "+(o?.assetFolder||"—");
+ const folder=o?.assetFolder||(o===world.player?"assets/characters/"+o.id+"/":o?.type==="tree"?"assets/environment/trees/"+o.id+"/":"—");ui.querySelector("#object-folder").textContent="ASSET FOLDER: "+folder;
 }
 function persistObjects(){saveWorld();try{localStorage.setItem("abraka-life-asset-registry-v1",JSON.stringify(assetRegistry));}catch(e){}}
 function renameSelectedObject(){
