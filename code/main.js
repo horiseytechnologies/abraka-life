@@ -1353,7 +1353,7 @@ ui.querySelector("#sprites-tool").addEventListener("click",()=>{
  if(open){builderOpen=false;builder.hidden=true;world.editorMode=false;manualCamera=true;followButton.textContent="FOLLOW: OFF";refreshObjectList(selectedObjectId);}
 });
 ui.querySelector("#sprites-close").addEventListener("click",()=>{spritesPanel.hidden=true;pendingObjectType="";});
-objectSelector.addEventListener("change",()=>{selectedObjectId=objectSelector.value;showSelectedObject();});
+objectSelector.addEventListener("change",()=>{selectedObjectId=objectSelector.value;pendingObjectType="";showSelectedObject();});
 ui.querySelector("#object-rename").addEventListener("click",renameSelectedObject);
 ui.querySelector("#object-add").addEventListener("click",()=>{
  const kind=objectType.value,meta=objectKinds[kind];if(!meta)return;
@@ -1362,8 +1362,10 @@ ui.querySelector("#object-add").addEventListener("click",()=>{
   object=world.addNPC({name:"Resident",assetId:meta.asset,x:world.player.x+2,y:world.player.y+2,behavior:"wander"});
   object.type="npc";object.assetFolder=meta.folder+object.id+"/";
  }else if(kind==="tree"){
-  object=world.addTree(world.player.x+2,world.player.y+2);
-  if(!object){ui.querySelector("#sprite-status").textContent="A tree already occupies that position. Use PLACE IN WORLD after selecting another tree.";return;}
+  let tx=world.player.x+2,ty=world.player.y+2;
+  for(let attempt=0;attempt<40&&world.trees.some(t=>Math.hypot(t.x-tx,t.y-ty)<.65);attempt++){tx+=1;if(attempt%8===7){tx=world.player.x+2;ty+=1;}}
+  object=world.addTree(tx,ty);
+  if(!object){ui.querySelector("#sprite-status").textContent="Could not find an empty tile for the tree.";return;}
   object.name="Tree";object.assetFolder=meta.folder+object.id+"/";
  }else{
   const sequence=(world.editorEntities||[]).filter(o=>o.entityType===kind).length+1;
@@ -1459,7 +1461,7 @@ const finishExpansion=()=>{
   ui.querySelector("#builder-status").textContent="That selection is already inside the map. Drag beyond an outer edge to add land.";return;
  }
  const result=world.expandToInclude(minX,minY,maxX,maxY);
- editorCursor.x+=result.shiftX;editorCursor.y+=result.shiftY;
+ editorCursor.x+=result.shiftX;editorCursor.y+=result.shiftY;camera.x+=result.shiftX;camera.y+=result.shiftY;
  saveWorld();
  ui.querySelector("#builder-status").textContent="Added "+(maxX-minX+1)+" × "+(maxY-minY+1)+" selected area. World: "+world.width+" × "+world.height+".";
 };
