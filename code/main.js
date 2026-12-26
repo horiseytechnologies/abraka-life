@@ -1,10 +1,10 @@
 import { IsometricRenderer } from "./core/Renderer.js";
 import { Camera } from "./core/Camera.js";
 import { WorldScene } from "./scenes/WorldScene.js";
-import { Movement } from "./movement/Movement.js";
+import { Movement } from "./movement/Movement.js";\nimport { AssetLoader } from "./core/AssetLoader.js";
 
 const root=document.querySelector("#game-root"),canvas=document.querySelector("#game-canvas"),ui=document.querySelector("#game-ui");
-const renderer=new IsometricRenderer(canvas),camera=new Camera(),world=new WorldScene(),movement=new Movement();
+const renderer=new IsometricRenderer(canvas),camera=new Camera(),world=new WorldScene(),movement=new Movement(),assetLoader=new AssetLoader();\nrenderer.assetLoader=assetLoader;
 movement.attach();
 
 // A reviewed Map Interpreter export placed at this path replaces the temporary schematic.
@@ -90,7 +90,7 @@ function saveSelectedAsset(){
  for(const [key,field] of Object.entries({frameWidth:"fw",frameHeight:"fh",columns:"cols",rows:"rows",scale:"scale",opacity:"opacity",anchorX:"ax",anchorY:"ay",offsetX:"ox",offsetY:"oy"})){const n=Number(spriteFields[field].value);if(Number.isFinite(n))asset[key]=n;}
  asset.tint=spriteFields.tint.value.trim();
  try{asset.animations=JSON.parse(spriteFields.animations.value||"{}");}catch(error){ui.querySelector("#sprite-status").textContent="Animation JSON is invalid. Correct it before saving.";return;}
- localStorage.setItem("abraka-life-asset-registry-v1",JSON.stringify(assetRegistry));
+ localStorage.setItem("abraka-life-asset-registry-v1",JSON.stringify(assetRegistry));assetLoader.setRegistry(assetRegistry);
  loadSelectedAsset();ui.querySelector("#sprite-status").textContent="Saved locally: "+asset.id;
 }
 ui.querySelector("#sprites-tool").addEventListener("click",()=>{spritesPanel.hidden=!spritesPanel.hidden;if(!spritesPanel.hidden){builderOpen=false;builder.hidden=true;world.editorMode=false;refreshAssetSelector(selectedAssetId);}});
@@ -99,7 +99,7 @@ spriteCategory.addEventListener("change",()=>refreshAssetSelector(selectedAssetI
 spriteSelector.addEventListener("change",loadSelectedAsset);
 ui.querySelector("#sprite-save").addEventListener("click",saveSelectedAsset);
 ui.querySelector("#sprite-export").addEventListener("click",()=>{saveSelectedAsset();const bundle={schemaVersion:1,exportType:"abraka-life-asset-registry",exportedAt:new Date().toISOString(),assets:assetRegistry.assets};const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="abraka-assets.json";a.click();URL.revokeObjectURL(a.href);ui.querySelector("#sprite-status").textContent="Asset registry exported for development integration.";});
-fetch("./data/assets/asset_registry.json").then(response=>{if(!response.ok)throw new Error("Asset registry unavailable");return response.json();}).then(registry=>{if(registry.schemaVersion!==1||!Array.isArray(registry.assets))throw new Error("Invalid asset registry");assetRegistry=registry;try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=parsed;}}catch(e){console.warn(e);}refreshAssetSelector(selectedAssetId);}).catch(()=>refreshAssetSelector(selectedAssetId));
+fetch("./data/assets/asset_registry.json").then(response=>{if(!response.ok)throw new Error("Asset registry unavailable");return response.json();}).then(registry=>{if(registry.schemaVersion!==1||!Array.isArray(registry.assets))throw new Error("Invalid asset registry");assetRegistry=registry;try{const local=localStorage.getItem("abraka-life-asset-registry-v1");if(local){const parsed=JSON.parse(local);if(parsed.schemaVersion===1&&Array.isArray(parsed.assets))assetRegistry=parsed;}}catch(e){console.warn(e);}assetLoader.setRegistry(assetRegistry);refreshAssetSelector(selectedAssetId);}).catch(()=>refreshAssetSelector(selectedAssetId));
 
 const followButton=ui.querySelector("#camera-follow");
 followButton.addEventListener("click",()=>{manualCamera=!manualCamera;followButton.textContent=manualCamera?"FOLLOW: OFF":"FOLLOW: ON";if(!manualCamera){camera.x=world.player.x;camera.y=world.player.y;}});
