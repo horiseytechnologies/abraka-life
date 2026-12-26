@@ -82,7 +82,7 @@ export class IsometricRenderer {
 
   drawRegisteredSprite(assetId, ground, animationName = "anim_idle", direction = "south") {
     const asset = this.assetLoader?.get(assetId);
-    const image = this.assetLoader?.getImage(assetId);
+    const image = this.assetLoader?.getImage(assetId, (asset?.animations?.[animationName]?.directions?.[direction] || {}).spriteSheet);
     if (!asset || !image) return false;
     const fw = Math.max(1, Number(asset.frameWidth) || image.naturalWidth);
     const fh = Math.max(1, Number(asset.frameHeight) || image.naturalHeight);
