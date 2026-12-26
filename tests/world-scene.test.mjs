@@ -17,7 +17,8 @@ test("left and top expansion shifts every world-space layer and map keys", () =>
   world.mapCells = new Map([["2,3", "road"]]);
   world.tileOverrides.set("4,5", "water");
   const npc = world.addNPC({ x: 12, y: 13 });
-  const tree = world.addTree(14, 15);
+  const treePosition = world.findNearestWalkable(14, 15);
+  const tree = world.addTree(treePosition.x, treePosition.y);
   const entity = { id: "coin_test", type: "editor_entity", x: 16, y: 17 };
   world.editorEntities.push(entity);
   const objects = [world.player, world.buildings[0], npc, tree, entity];
@@ -64,7 +65,10 @@ test("new world objects point to stable artwork folders", () => {
   const world = new WorldScene();
   const npc = world.addNPC({ x: 12, y: 13 });
   const tree = world.addTree(14, 15);
-  const building = world.addBuilding(20, 21, 4);
+  let spot = null;
+  for (let y = 8; y < world.height && !spot; y++) for (let x = 8; x < world.width; x++) if (world.canPlaceBuilding(x, y, 4)) { spot = { x, y }; break; }
+  assert.ok(spot);
+  const building = world.addBuilding(spot.x, spot.y, 4);
   assert.equal(world.player.assetFolder, "assets/characters/player/");
   assert.equal(npc.assetFolder, `assets/characters/npcs/${npc.id}/`);
   assert.equal(tree.assetFolder, `assets/environments/vegetation/trees/${tree.id}/`);
