@@ -51,7 +51,7 @@ else if(activeTool.startsWith("building-")){inspectBuilding(world.addBuilding(x,
 else if(["road","water","grass"].includes(activeTool)){world.tileOverrides.set(x+","+y,activeTool);}
 else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"grass");}
 else if(activeTool==="tree"){world.addTree(x,y);}
-else if(activeTool==="erase-nature"){world.trees=world.trees.filter(t=>Math.hypot(t.x-x,t.y-y)>.8);}
+else if(activeTool==="erase-nature"){world.trees=world.trees.filter(t=>Math.hypot(t.x-x,t.y-y)>.8);if(world.tileAt(x,y)==="grass")world.tileOverrides.set(x+","+y,"dirt");}
 saveWorld();});
 
 
