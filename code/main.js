@@ -51,10 +51,10 @@ if(activeTool==="expand"){ui.querySelector("#builder-status").textContent="Drag 
 else if(activeTool==="select"){if(b)inspectBuilding(b);else closeInspector();}
 else if(activeTool==="delete-building"){if(b){world.buildings=world.buildings.filter(v=>v!==b);closeInspector();}}
 else if(activeTool==="move-building"){if(!world.movingBuildingId){if(b){world.movingBuildingId=b.id;inspectBuilding(b);ui.querySelector("#builder-status").textContent="MOVE BUILDING: click its new position.";}}else{const moving=world.buildings.find(v=>v.id===world.movingBuildingId);if(moving){moving.x=x;moving.y=y;inspectBuilding(moving);}world.movingBuildingId=null;ui.querySelector("#builder-status").textContent="Building moved.";}}
-else if(activeTool.startsWith("building-")){inspectBuilding(world.addBuilding(x,y,Number(activeTool.split("-")[1])));}
+else if(activeTool.startsWith("building-")){const building=world.addBuilding(x,y,Number(activeTool.split("-")[1]));if(building)inspectBuilding(building);else ui.querySelector("#builder-status").textContent="No room here. Choose clear grass away from buildings and trees.";}
 else if(["road","water","grass"].includes(activeTool)){world.tileOverrides.set(x+","+y,activeTool);}
 else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"grass");}
-else if(activeTool==="tree"){world.addTree(x,y);}
+else if(activeTool==="tree"){const tree=world.addTree(x,y);if(!tree)ui.querySelector("#builder-status").textContent="Cannot place a tree on water, a building or another tree.";}
 else if(activeTool==="erase-nature"){world.trees=world.trees.filter(t=>Math.hypot(t.x-x,t.y-y)>.8);if(world.tileAt(x,y)==="grass")world.tileOverrides.set(x+","+y,"dirt");}
 saveWorld();});
 
@@ -1367,7 +1367,7 @@ ui.querySelector("#object-add").addEventListener("click",()=>{
   object.type="npc";object.assetFolder=meta.folder+object.id+"/";
  }else if(kind==="tree"){
   let tx=world.player.x+2,ty=world.player.y+2;
-  for(let attempt=0;attempt<40&&world.trees.some(t=>Math.hypot(t.x-tx,t.y-ty)<.65);attempt++){tx+=1;if(attempt%8===7){tx=world.player.x+2;ty+=1;}}
+  for(let attempt=0;attempt<80&&world.isBlocked(tx,ty);attempt++){tx+=1;if(attempt%8===7){tx=world.player.x+2;ty+=1;}}
   object=world.addTree(tx,ty);
   if(!object){ui.querySelector("#sprite-status").textContent="Could not find an empty tile for the tree.";return;}
   object.name="Tree";object.assetFolder=meta.folder+object.id+"/";
