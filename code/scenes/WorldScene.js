@@ -22,7 +22,7 @@ export class WorldScene {
           const px=Number((x+rand()*.7).toFixed(3));
           const py=Number((y+rand()*.7).toFixed(3));
           const id=`building_${slug(z.name)}_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`;
-          this.buildings.push({id,assetId:id,type:"building",zone:slug(z.name),x:px,y:py,w:.9+rand()*.55,d:.8+rand()*.45,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false});
+          this.buildings.push({id,assetId:"building_default",type:"building",zone:slug(z.name),x:px,y:py,w:.9+rand()*.55,d:.8+rand()*.45,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false});
         }
       }
     }
@@ -34,7 +34,7 @@ export class WorldScene {
     for(const b of landmarks)this.buildings.push({type:"building",assetId:b.id,...b});
     for(let x=5;x<82;x+=2)for(let y=5;y<67;y+=2)if(rand()>.87){
       const px=Number((x+rand()).toFixed(3)),py=Number((y+rand()).toFixed(3));
-      this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,type:"tree",x:px,y:py,dead:false});
+      this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,assetId:"tree_default",type:"tree",x:px,y:py,dead:false});
     }
     for(const z of zones)z.label=true;
   }
@@ -51,14 +51,14 @@ export class WorldScene {
     for(const feature of mapData.features){
       if(feature.kind==="building" || feature.kind==="landmark"){
         this.buildings.push({
-          id:feature.id,assetId:feature.assetId||feature.id,type:"building",
+          id:feature.id,assetId:feature.assetId||"building_default",type:"building",
           x:feature.center?.x ?? feature.x+feature.w/2,
           y:feature.center?.y ?? feature.y+feature.h/2,
           w:Math.max(.6,feature.w),d:Math.max(.6,feature.h),h:feature.kind==="landmark"?44:26,
           label:feature.kind==="landmark"?feature.label:undefined,worn:false
         });
       } else if(feature.kind==="vegetation"){
-        this.trees.push({id:feature.id,type:"tree",x:feature.center?.x ?? feature.x,y:feature.center?.y ?? feature.y,dead:false});
+        this.trees.push({id:feature.id,assetId:"tree_default",type:"tree",x:feature.center?.x ?? feature.x,y:feature.center?.y ?? feature.y,dead:false});
       }
     }
     this.importedMapMetadata=mapData.source||{};
@@ -78,12 +78,12 @@ export class WorldScene {
   }
   addBuilding(x,y,size){
     const id="building_player_"+Math.random().toString(36).slice(2,10);
-    const b={id,assetId:id,type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
+    const b={id,assetId:"building_default",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
     this.buildings.push(b);return b;
   }
   addTree(x,y){
     if(this.trees.some(t=>Math.hypot(t.x-x,t.y-y)<.65))return null;
-    const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",x,y,dead:this.reality==="zombie"};
+    const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",assetId:"tree_default",x,y,dead:this.reality==="zombie"};
     this.trees.push(t);return t;
   }
   exportEditorState(){return {version:1,width:this.width,height:this.height,buildings:this.buildings,trees:this.trees,tileOverrides:[...this.tileOverrides.entries()]};}
