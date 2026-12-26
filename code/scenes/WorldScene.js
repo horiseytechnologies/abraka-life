@@ -70,7 +70,7 @@ export class WorldScene {
     if(this.tileOverrides?.has(key))return this.tileOverrides.get(key);
     if(this.mapCells){
       const kind=this.mapCells.get(`${Math.floor(x)},${Math.floor(y)}`);
-      return kind==="water"?"water":kind==="road"?"road":"grass";
+      return kind==="water"?"water":kind==="road"?"road":kind==="dirt"?"dirt":"grass";
     }
     if((x>74&&x<81&&y>3&&y<69)||(x>71&&x<78&&y>28&&y<36))return "water";
     const mainRoad=(Math.abs(y-25)<1.1)||(Math.abs(x-31)<1.1)||(Math.abs(y-48)<.8)||(Math.abs(x-57)<.8);
@@ -128,8 +128,8 @@ export class WorldScene {
     if(data.npcs!==undefined&&(!Array.isArray(data.npcs)||!validObjects(data.npcs)))return false;
     if(data.editorEntities!==undefined&&(!Array.isArray(data.editorEntities)||!validObjects(data.editorEntities)))return false;
     if(data.player!==undefined&&!validPosition(data.player))return false;
-    if(!data.tileOverrides.every(entry=>Array.isArray(entry)&&entry.length===2&&typeof entry[0]==="string"&&["grass","road","water"].includes(entry[1])))return false;
-    if(data.mapCells!==undefined&&data.mapCells!==null&&(!Array.isArray(data.mapCells)||!data.mapCells.every(entry=>Array.isArray(entry)&&entry.length===2&&typeof entry[0]==="string"&&["grass","road","water"].includes(entry[1]))))return false;
+    if(!data.tileOverrides.every(entry=>Array.isArray(entry)&&entry.length===2&&typeof entry[0]==="string"&&["grass","road","water","dirt"].includes(entry[1])))return false;
+    if(data.mapCells!==undefined&&data.mapCells!==null&&(!Array.isArray(data.mapCells)||!data.mapCells.every(entry=>Array.isArray(entry)&&entry.length===2&&typeof entry[0]==="string"&&["grass","road","water","dirt"].includes(entry[1]))))return false;
     const width=Number(data.width),height=Number(data.height);
     if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return false;
 
