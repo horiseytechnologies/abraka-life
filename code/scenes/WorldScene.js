@@ -98,12 +98,13 @@ export class WorldScene {
   updateNPCs(dt){for(const npc of this.npcs)npc.update(dt,this.player,this);}
   addBuilding(x,y,size){
     const id="building_player_"+Math.random().toString(36).slice(2,10);
-    const b={id,assetId:"building_default",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
+    const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
     this.buildings.push(b);return b;
   }
   addTree(x,y){
     if(this.trees.some(t=>Math.hypot(t.x-x,t.y-y)<.65))return null;
-    const t={id:"tree_player_"+Math.random().toString(36).slice(2,10),type:"tree",assetId:"tree_default",x,y,dead:this.reality==="zombie"};
+    const id="tree_player_"+Math.random().toString(36).slice(2,10);
+    const t={id,type:"tree",assetId:"tree_default",assetFolder:"assets/environments/vegetation/trees/"+id+"/",x,y,dead:this.reality==="zombie"};
     this.trees.push(t);return t;
   }
   exportEditorState(){
