@@ -10,7 +10,8 @@ export class IsometricRenderer {
       grass: "#71845f",
       grass2: "#788b65",
       road: "#b9ad96",
-      water: "#397f88"
+      water: "#397f88",
+      dirt: "#8b8067"
     };
     this.resize();
     addEventListener("resize", () => this.resize());
@@ -74,6 +75,7 @@ export class IsometricRenderer {
     let fill = this.palette.grass;
     if (kind === "water") fill = this.palette.water;
     else if (kind === "road") fill = this.palette.road;
+    else if (kind === "dirt") fill = this.palette.dirt;
     else if ((x * 7 + y * 11) % 7 === 0) fill = this.palette.grass2;
 
     // Adjacent diamonds meet edge-to-edge. No per-tile grid lines.
