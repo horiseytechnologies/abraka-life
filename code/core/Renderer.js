@@ -317,6 +317,7 @@ export class IsometricRenderer {
       ...world.trees,
       ...world.buildings,
       ...(world.npcs||[]),
+      ...(world.editorEntities||[]),
       { ...player, type: "player" }
     ].sort((a, b) => (a.x + a.y) - (b.x + b.y));
 
@@ -324,6 +325,7 @@ export class IsometricRenderer {
       if (object.type === "tree") this.drawTree(object);
       else if (object.type === "npc") this.drawNPC(object);
       else if (object.type === "player") this.drawPlayer(player);
+      else if (object.type === "editor_entity") this.drawEditorEntity(object);
       else this.drawBuilding(object);
     }
 
