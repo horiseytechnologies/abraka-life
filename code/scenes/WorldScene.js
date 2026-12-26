@@ -77,6 +77,20 @@ export class WorldScene {
     const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
     return mainRoad||branchRoad?"road":"grass";
   }
+  expandToInclude(minX,minY,maxX,maxY){
+    const nextMinX=Math.min(0,Math.floor(minX)),nextMinY=Math.min(0,Math.floor(minY));
+    const nextMaxX=Math.max(this.width-1,Math.ceil(maxX)),nextMaxY=Math.max(this.height-1,Math.ceil(maxY));
+    const shiftX=-nextMinX,shiftY=-nextMinY;
+    if(shiftX===0&&shiftY===0&&nextMaxX===this.width-1&&nextMaxY===this.height-1)return {shiftX:0,shiftY:0};
+    const shiftObject=o=>{if(Number.isFinite(o.x))o.x+=shiftX;if(Number.isFinite(o.y))o.y+=shiftY;};
+    shiftObject(this.player);
+    for(const list of [this.buildings,this.trees,this.npcs,this.editorEntities])for(const o of list||[])shiftObject(o);
+    for(const zone of this.zones||[])shiftObject(zone);
+    if(this.mapCells){const shifted=new Map();for(const [key,value] of this.mapCells){const [x,y]=key.split(",").map(Number);shifted.set((x+shiftX)+","+(y+shiftY),value);}this.mapCells=shifted;}
+    const overrides=new Map();for(const [key,value] of this.tileOverrides){const [x,y]=key.split(",").map(Number);overrides.set((x+shiftX)+","+(y+shiftY),value);}this.tileOverrides=overrides;
+    this.width=nextMaxX-nextMinX+1;this.height=nextMaxY-nextMinY+1;
+    return {shiftX,shiftY};
+  }
   addNPC({name="Resident",assetId="npc_default",x=this.player.x+2,y=this.player.y+2,behavior="wander",speed=2.1}={}){
     let id;do{id="npc_"+String(++this.npcSequence).padStart(4,"0");}while(this.npcs.some(n=>n.id===id));
     const npc=new NPC({id,name,assetId,x,y,behavior,speed});this.npcs.push(npc);return npc;
