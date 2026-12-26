@@ -13,3 +13,19 @@ Where possible, Normal Abraka and Zombie Abraka should use paired assets for the
 Approve final dimensions and naming before integrating production art. Use PNG or WebP where appropriate. Preserve transparency when needed. Register runtime assets in `manifest.json`. Record actual sheet dimensions, frame sizes, pivots and animation layouts; do not guess.
 
 Artwork must be replaceable without rewriting gameplay mechanics. Placeholder geometry is acceptable during foundation work.
+
+
+## Central asset registry and Sprite Studio
+
+The authoritative visual asset registry is `data/assets/asset_registry.json`. Every reusable visual definition has a permanent `id` and an `entityType`. World instances reference definitions through `assetId`; changing a definition must not change the instance ID or its world position.
+
+The in-game **SPRITES** tool edits the registry by category and stable asset selector. It supports:
+- Sprite sheet path and preview URL.
+- Frame width and height, row and column counts.
+- Animation definitions (row, frame count and playback speed).
+- Display scale, opacity, ground anchor, offsets and tint.
+- Export to `abraka-assets.json` for developer review and integration.
+
+Initial registered definitions include the player, civilian NPC, building and tree placeholders, three zombie archetypes, bronze/silver/gold coins and generic item pickups. Zombie gameplay definitions live in `data/zombies/zombies.json`; coin denominations live in `data/economy/coins.json`. Their `assetId` values must resolve to entries in the central registry.
+
+IDs are identity, not filenames. Sprite paths and visual properties may be replaced while IDs remain unchanged. Never use a sprite filename as an entity's permanent identity. Missing artwork must fall back to the current placeholder renderer rather than breaking the world.
