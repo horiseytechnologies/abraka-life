@@ -341,6 +341,17 @@ export class IsometricRenderer {
       else this.drawBuilding(object);
     }
 
+    if(world.buildingMovePreview){
+      const preview=world.buildingMovePreview;
+      const moving=world.buildings.find(building=>building.id===world.movingBuildingId);
+      if(moving){
+        const width=moving.w||1,depth=moving.d||1;
+        const x=preview.x-width/2,y=preview.y-depth/2;
+        const footprint=[this.worldToScreen(x,y),this.worldToScreen(x+width,y),this.worldToScreen(x+width,y+depth),this.worldToScreen(x,y+depth)];
+        this.polygon(footprint,preview.valid?"rgba(119,235,165,.30)":"rgba(255,105,105,.30)",preview.valid?"#8cffb4":"#ff7777",3);
+      }
+    }
+
     if(world.expansionPreview){
       const r=world.expansionPreview;
       const corners=[
