@@ -12,8 +12,10 @@ for (const path of required) {
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) await walk(path);
-    else if (entry.name.endsWith(".json")) {
+    if (entry.isDirectory()) {
+      if (["node_modules", ".git", ".vercel"].includes(entry.name)) continue;
+      await walk(path);
+    } else if (entry.name.endsWith(".json")) {
       try { JSON.parse(await readFile(path, "utf8")); }
       catch (error) { errors.push("Invalid JSON: " + path + " (" + error.message + ")"); }
     } else if (entry.name.endsWith(".js") || entry.name.endsWith(".mjs")) {
