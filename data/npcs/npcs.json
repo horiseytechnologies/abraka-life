@@ -1,4 +1,30 @@
 {
   "version": 1,
-  "npcs": []
+  "npcs": [],
+  "presets": [
+    {
+      "id": "wander",
+      "name": "Wander"
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol"
+    },
+    {
+      "id": "guard",
+      "name": "Guard"
+    },
+    {
+      "id": "follow_player",
+      "name": "Follow player"
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant"
+    },
+    {
+      "id": "civilian_routine",
+      "name": "Civilian routine"
+    }
+  ]
 }
