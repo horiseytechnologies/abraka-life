@@ -338,7 +338,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Sitting animation"
     },
@@ -349,7 +356,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Standing up animation"
     },
@@ -360,7 +374,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Lying down animation"
     },
@@ -371,7 +392,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Sleeping animation"
     },
@@ -382,7 +410,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Waking up animation"
     },
@@ -447,7 +482,14 @@
       "category": "locomotion",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Reviving animation"
     },
@@ -674,7 +716,14 @@
       "category": "interaction",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Eating animation"
     },
@@ -685,7 +734,14 @@
       "category": "interaction",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Drinking animation"
     },
@@ -1668,7 +1724,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Laughing animation"
     },
@@ -1679,7 +1742,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Crying animation"
     },
@@ -1690,7 +1760,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Angry reaction animation"
     },
@@ -1719,7 +1796,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Clapping animation"
     },
@@ -1748,7 +1832,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Seated conversation animation"
     },
@@ -1777,7 +1868,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Reading animation"
     },
@@ -1788,7 +1886,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Writing animation"
     },
@@ -1799,7 +1904,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Using phone animation"
     },
@@ -1810,7 +1922,14 @@
       "category": "social",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Praying animation"
     },
@@ -2361,7 +2480,14 @@
       "category": "animal",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Animal sleeping animation"
     },
@@ -2462,7 +2588,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Yes / confirm animation"
     },
@@ -2473,7 +2606,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "No / refuse animation"
     },
@@ -2484,7 +2624,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Shrugging animation"
     },
@@ -2513,7 +2660,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Sickness / vomiting animation"
     },
@@ -2524,7 +2678,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Coughing animation"
     },
@@ -2535,7 +2696,14 @@
       "category": "special",
       "directional": false,
       "directions": [
-        "all"
+        "north",
+        "north_east",
+        "east",
+        "south_east",
+        "south",
+        "south_west",
+        "west",
+        "north_west"
       ],
       "description": "Shivering animation"
     },
