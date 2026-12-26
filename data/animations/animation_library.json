@@ -59,7 +59,17 @@
         "west",
         "north_west"
       ],
-      "description": "Idle / breathing animation"
+      "description": "Idle / breathing animation",
+      "clipIds": {
+        "north": "clip_idle_north",
+        "north_east": "clip_idle_north_east",
+        "east": "clip_idle_east",
+        "south_east": "clip_idle_south_east",
+        "south": "clip_idle_south",
+        "south_west": "clip_idle_south_west",
+        "west": "clip_idle_west",
+        "north_west": "clip_idle_north_west"
+      }
     },
     {
       "id": "anim_walk",
@@ -77,7 +87,17 @@
         "west",
         "north_west"
       ],
-      "description": "Walking animation"
+      "description": "Walking animation",
+      "clipIds": {
+        "north": "clip_walk_north",
+        "north_east": "clip_walk_north_east",
+        "east": "clip_walk_east",
+        "south_east": "clip_walk_south_east",
+        "south": "clip_walk_south",
+        "south_west": "clip_walk_south_west",
+        "west": "clip_walk_west",
+        "north_west": "clip_walk_north_west"
+      }
     },
     {
       "id": "anim_run",
@@ -95,7 +115,17 @@
         "west",
         "north_west"
       ],
-      "description": "Running animation"
+      "description": "Running animation",
+      "clipIds": {
+        "north": "clip_run_north",
+        "north_east": "clip_run_north_east",
+        "east": "clip_run_east",
+        "south_east": "clip_run_south_east",
+        "south": "clip_run_south",
+        "south_west": "clip_run_south_west",
+        "west": "clip_run_west",
+        "north_west": "clip_run_north_west"
+      }
     },
     {
       "id": "anim_sprint",
@@ -113,7 +143,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sprinting animation"
+      "description": "Sprinting animation",
+      "clipIds": {
+        "north": "clip_sprint_north",
+        "north_east": "clip_sprint_north_east",
+        "east": "clip_sprint_east",
+        "south_east": "clip_sprint_south_east",
+        "south": "clip_sprint_south",
+        "south_west": "clip_sprint_south_west",
+        "west": "clip_sprint_west",
+        "north_west": "clip_sprint_north_west"
+      }
     },
     {
       "id": "anim_sneak",
@@ -131,7 +171,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sneaking animation"
+      "description": "Sneaking animation",
+      "clipIds": {
+        "north": "clip_sneak_north",
+        "north_east": "clip_sneak_north_east",
+        "east": "clip_sneak_east",
+        "south_east": "clip_sneak_south_east",
+        "south": "clip_sneak_south",
+        "south_west": "clip_sneak_south_west",
+        "west": "clip_sneak_west",
+        "north_west": "clip_sneak_north_west"
+      }
     },
     {
       "id": "anim_crouch",
@@ -149,7 +199,17 @@
         "west",
         "north_west"
       ],
-      "description": "Crouching animation"
+      "description": "Crouching animation",
+      "clipIds": {
+        "north": "clip_crouch_north",
+        "north_east": "clip_crouch_north_east",
+        "east": "clip_crouch_east",
+        "south_east": "clip_crouch_south_east",
+        "south": "clip_crouch_south",
+        "south_west": "clip_crouch_south_west",
+        "west": "clip_crouch_west",
+        "north_west": "clip_crouch_north_west"
+      }
     },
     {
       "id": "anim_crawl",
@@ -167,7 +227,17 @@
         "west",
         "north_west"
       ],
-      "description": "Crawling animation"
+      "description": "Crawling animation",
+      "clipIds": {
+        "north": "clip_crawl_north",
+        "north_east": "clip_crawl_north_east",
+        "east": "clip_crawl_east",
+        "south_east": "clip_crawl_south_east",
+        "south": "clip_crawl_south",
+        "south_west": "clip_crawl_south_west",
+        "west": "clip_crawl_west",
+        "north_west": "clip_crawl_north_west"
+      }
     },
     {
       "id": "anim_jump",
@@ -185,7 +255,17 @@
         "west",
         "north_west"
       ],
-      "description": "Jumping animation"
+      "description": "Jumping animation",
+      "clipIds": {
+        "north": "clip_jump_north",
+        "north_east": "clip_jump_north_east",
+        "east": "clip_jump_east",
+        "south_east": "clip_jump_south_east",
+        "south": "clip_jump_south",
+        "south_west": "clip_jump_south_west",
+        "west": "clip_jump_west",
+        "north_west": "clip_jump_north_west"
+      }
     },
     {
       "id": "anim_fall",
@@ -203,7 +283,17 @@
         "west",
         "north_west"
       ],
-      "description": "Falling animation"
+      "description": "Falling animation",
+      "clipIds": {
+        "north": "clip_fall_north",
+        "north_east": "clip_fall_north_east",
+        "east": "clip_fall_east",
+        "south_east": "clip_fall_south_east",
+        "south": "clip_fall_south",
+        "south_west": "clip_fall_south_west",
+        "west": "clip_fall_west",
+        "north_west": "clip_fall_north_west"
+      }
     },
     {
       "id": "anim_land",
@@ -221,7 +311,17 @@
         "west",
         "north_west"
       ],
-      "description": "Landing animation"
+      "description": "Landing animation",
+      "clipIds": {
+        "north": "clip_land_north",
+        "north_east": "clip_land_north_east",
+        "east": "clip_land_east",
+        "south_east": "clip_land_south_east",
+        "south": "clip_land_south",
+        "south_west": "clip_land_south_west",
+        "west": "clip_land_west",
+        "north_west": "clip_land_north_west"
+      }
     },
     {
       "id": "anim_climb",
@@ -239,7 +339,17 @@
         "west",
         "north_west"
       ],
-      "description": "Climbing animation"
+      "description": "Climbing animation",
+      "clipIds": {
+        "north": "clip_climb_north",
+        "north_east": "clip_climb_north_east",
+        "east": "clip_climb_east",
+        "south_east": "clip_climb_south_east",
+        "south": "clip_climb_south",
+        "south_west": "clip_climb_south_west",
+        "west": "clip_climb_west",
+        "north_west": "clip_climb_north_west"
+      }
     },
     {
       "id": "anim_swim",
@@ -257,7 +367,17 @@
         "west",
         "north_west"
       ],
-      "description": "Swimming animation"
+      "description": "Swimming animation",
+      "clipIds": {
+        "north": "clip_swim_north",
+        "north_east": "clip_swim_north_east",
+        "east": "clip_swim_east",
+        "south_east": "clip_swim_south_east",
+        "south": "clip_swim_south",
+        "south_west": "clip_swim_south_west",
+        "west": "clip_swim_west",
+        "north_west": "clip_swim_north_west"
+      }
     },
     {
       "id": "anim_wade",
@@ -275,7 +395,17 @@
         "west",
         "north_west"
       ],
-      "description": "Wading animation"
+      "description": "Wading animation",
+      "clipIds": {
+        "north": "clip_wade_north",
+        "north_east": "clip_wade_north_east",
+        "east": "clip_wade_east",
+        "south_east": "clip_wade_south_east",
+        "south": "clip_wade_south",
+        "south_west": "clip_wade_south_west",
+        "west": "clip_wade_west",
+        "north_west": "clip_wade_north_west"
+      }
     },
     {
       "id": "anim_dodge",
@@ -293,7 +423,17 @@
         "west",
         "north_west"
       ],
-      "description": "Dodging animation"
+      "description": "Dodging animation",
+      "clipIds": {
+        "north": "clip_dodge_north",
+        "north_east": "clip_dodge_north_east",
+        "east": "clip_dodge_east",
+        "south_east": "clip_dodge_south_east",
+        "south": "clip_dodge_south",
+        "south_west": "clip_dodge_south_west",
+        "west": "clip_dodge_west",
+        "north_west": "clip_dodge_north_west"
+      }
     },
     {
       "id": "anim_roll",
@@ -311,7 +451,17 @@
         "west",
         "north_west"
       ],
-      "description": "Rolling animation"
+      "description": "Rolling animation",
+      "clipIds": {
+        "north": "clip_roll_north",
+        "north_east": "clip_roll_north_east",
+        "east": "clip_roll_east",
+        "south_east": "clip_roll_south_east",
+        "south": "clip_roll_south",
+        "south_west": "clip_roll_south_west",
+        "west": "clip_roll_west",
+        "north_west": "clip_roll_north_west"
+      }
     },
     {
       "id": "anim_turn",
@@ -329,7 +479,17 @@
         "west",
         "north_west"
       ],
-      "description": "Turning animation"
+      "description": "Turning animation",
+      "clipIds": {
+        "north": "clip_turn_north",
+        "north_east": "clip_turn_north_east",
+        "east": "clip_turn_east",
+        "south_east": "clip_turn_south_east",
+        "south": "clip_turn_south",
+        "south_west": "clip_turn_south_west",
+        "west": "clip_turn_west",
+        "north_west": "clip_turn_north_west"
+      }
     },
     {
       "id": "anim_sit",
@@ -347,7 +507,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sitting animation"
+      "description": "Sitting animation",
+      "clipIds": {
+        "north": "clip_sit_north",
+        "north_east": "clip_sit_north_east",
+        "east": "clip_sit_east",
+        "south_east": "clip_sit_south_east",
+        "south": "clip_sit_south",
+        "south_west": "clip_sit_south_west",
+        "west": "clip_sit_west",
+        "north_west": "clip_sit_north_west"
+      }
     },
     {
       "id": "anim_stand",
@@ -365,7 +535,17 @@
         "west",
         "north_west"
       ],
-      "description": "Standing up animation"
+      "description": "Standing up animation",
+      "clipIds": {
+        "north": "clip_stand_north",
+        "north_east": "clip_stand_north_east",
+        "east": "clip_stand_east",
+        "south_east": "clip_stand_south_east",
+        "south": "clip_stand_south",
+        "south_west": "clip_stand_south_west",
+        "west": "clip_stand_west",
+        "north_west": "clip_stand_north_west"
+      }
     },
     {
       "id": "anim_lie",
@@ -383,7 +563,17 @@
         "west",
         "north_west"
       ],
-      "description": "Lying down animation"
+      "description": "Lying down animation",
+      "clipIds": {
+        "north": "clip_lie_north",
+        "north_east": "clip_lie_north_east",
+        "east": "clip_lie_east",
+        "south_east": "clip_lie_south_east",
+        "south": "clip_lie_south",
+        "south_west": "clip_lie_south_west",
+        "west": "clip_lie_west",
+        "north_west": "clip_lie_north_west"
+      }
     },
     {
       "id": "anim_sleep",
@@ -401,7 +591,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sleeping animation"
+      "description": "Sleeping animation",
+      "clipIds": {
+        "north": "clip_sleep_north",
+        "north_east": "clip_sleep_north_east",
+        "east": "clip_sleep_east",
+        "south_east": "clip_sleep_south_east",
+        "south": "clip_sleep_south",
+        "south_west": "clip_sleep_south_west",
+        "west": "clip_sleep_west",
+        "north_west": "clip_sleep_north_west"
+      }
     },
     {
       "id": "anim_wake",
@@ -419,7 +619,17 @@
         "west",
         "north_west"
       ],
-      "description": "Waking up animation"
+      "description": "Waking up animation",
+      "clipIds": {
+        "north": "clip_wake_north",
+        "north_east": "clip_wake_north_east",
+        "east": "clip_wake_east",
+        "south_east": "clip_wake_south_east",
+        "south": "clip_wake_south",
+        "south_west": "clip_wake_south_west",
+        "west": "clip_wake_west",
+        "north_west": "clip_wake_north_west"
+      }
     },
     {
       "id": "anim_stagger",
@@ -437,7 +647,17 @@
         "west",
         "north_west"
       ],
-      "description": "Staggering animation"
+      "description": "Staggering animation",
+      "clipIds": {
+        "north": "clip_stagger_north",
+        "north_east": "clip_stagger_north_east",
+        "east": "clip_stagger_east",
+        "south_east": "clip_stagger_south_east",
+        "south": "clip_stagger_south",
+        "south_west": "clip_stagger_south_west",
+        "west": "clip_stagger_west",
+        "north_west": "clip_stagger_north_west"
+      }
     },
     {
       "id": "anim_knockback",
@@ -455,7 +675,17 @@
         "west",
         "north_west"
       ],
-      "description": "Knockback animation"
+      "description": "Knockback animation",
+      "clipIds": {
+        "north": "clip_knockback_north",
+        "north_east": "clip_knockback_north_east",
+        "east": "clip_knockback_east",
+        "south_east": "clip_knockback_south_east",
+        "south": "clip_knockback_south",
+        "south_west": "clip_knockback_south_west",
+        "west": "clip_knockback_west",
+        "north_west": "clip_knockback_north_west"
+      }
     },
     {
       "id": "anim_death",
@@ -473,7 +703,17 @@
         "west",
         "north_west"
       ],
-      "description": "Death animation"
+      "description": "Death animation",
+      "clipIds": {
+        "north": "clip_death_north",
+        "north_east": "clip_death_north_east",
+        "east": "clip_death_east",
+        "south_east": "clip_death_south_east",
+        "south": "clip_death_south",
+        "south_west": "clip_death_south_west",
+        "west": "clip_death_west",
+        "north_west": "clip_death_north_west"
+      }
     },
     {
       "id": "anim_revive",
@@ -491,7 +731,17 @@
         "west",
         "north_west"
       ],
-      "description": "Reviving animation"
+      "description": "Reviving animation",
+      "clipIds": {
+        "north": "clip_revive_north",
+        "north_east": "clip_revive_north_east",
+        "east": "clip_revive_east",
+        "south_east": "clip_revive_south_east",
+        "south": "clip_revive_south",
+        "south_west": "clip_revive_south_west",
+        "west": "clip_revive_west",
+        "north_west": "clip_revive_north_west"
+      }
     },
     {
       "id": "anim_pickup",
@@ -509,7 +759,17 @@
         "west",
         "north_west"
       ],
-      "description": "Picking up item animation"
+      "description": "Picking up item animation",
+      "clipIds": {
+        "north": "clip_pickup_north",
+        "north_east": "clip_pickup_north_east",
+        "east": "clip_pickup_east",
+        "south_east": "clip_pickup_south_east",
+        "south": "clip_pickup_south",
+        "south_west": "clip_pickup_south_west",
+        "west": "clip_pickup_west",
+        "north_west": "clip_pickup_north_west"
+      }
     },
     {
       "id": "anim_inspect",
@@ -527,7 +787,17 @@
         "west",
         "north_west"
       ],
-      "description": "Inspecting object animation"
+      "description": "Inspecting object animation",
+      "clipIds": {
+        "north": "clip_inspect_north",
+        "north_east": "clip_inspect_north_east",
+        "east": "clip_inspect_east",
+        "south_east": "clip_inspect_south_east",
+        "south": "clip_inspect_south",
+        "south_west": "clip_inspect_south_west",
+        "west": "clip_inspect_west",
+        "north_west": "clip_inspect_north_west"
+      }
     },
     {
       "id": "anim_open",
@@ -545,7 +815,17 @@
         "west",
         "north_west"
       ],
-      "description": "Opening door/container animation"
+      "description": "Opening door/container animation",
+      "clipIds": {
+        "north": "clip_open_north",
+        "north_east": "clip_open_north_east",
+        "east": "clip_open_east",
+        "south_east": "clip_open_south_east",
+        "south": "clip_open_south",
+        "south_west": "clip_open_south_west",
+        "west": "clip_open_west",
+        "north_west": "clip_open_north_west"
+      }
     },
     {
       "id": "anim_close",
@@ -563,7 +843,17 @@
         "west",
         "north_west"
       ],
-      "description": "Closing door/container animation"
+      "description": "Closing door/container animation",
+      "clipIds": {
+        "north": "clip_close_north",
+        "north_east": "clip_close_north_east",
+        "east": "clip_close_east",
+        "south_east": "clip_close_south_east",
+        "south": "clip_close_south",
+        "south_west": "clip_close_south_west",
+        "west": "clip_close_west",
+        "north_west": "clip_close_north_west"
+      }
     },
     {
       "id": "anim_push",
@@ -581,7 +871,17 @@
         "west",
         "north_west"
       ],
-      "description": "Pushing animation"
+      "description": "Pushing animation",
+      "clipIds": {
+        "north": "clip_push_north",
+        "north_east": "clip_push_north_east",
+        "east": "clip_push_east",
+        "south_east": "clip_push_south_east",
+        "south": "clip_push_south",
+        "south_west": "clip_push_south_west",
+        "west": "clip_push_west",
+        "north_west": "clip_push_north_west"
+      }
     },
     {
       "id": "anim_pull",
@@ -599,7 +899,17 @@
         "west",
         "north_west"
       ],
-      "description": "Pulling animation"
+      "description": "Pulling animation",
+      "clipIds": {
+        "north": "clip_pull_north",
+        "north_east": "clip_pull_north_east",
+        "east": "clip_pull_east",
+        "south_east": "clip_pull_south_east",
+        "south": "clip_pull_south",
+        "south_west": "clip_pull_south_west",
+        "west": "clip_pull_west",
+        "north_west": "clip_pull_north_west"
+      }
     },
     {
       "id": "anim_carry",
@@ -617,7 +927,17 @@
         "west",
         "north_west"
       ],
-      "description": "Carrying object animation"
+      "description": "Carrying object animation",
+      "clipIds": {
+        "north": "clip_carry_north",
+        "north_east": "clip_carry_north_east",
+        "east": "clip_carry_east",
+        "south_east": "clip_carry_south_east",
+        "south": "clip_carry_south",
+        "south_west": "clip_carry_south_west",
+        "west": "clip_carry_west",
+        "north_west": "clip_carry_north_west"
+      }
     },
     {
       "id": "anim_drop",
@@ -635,7 +955,17 @@
         "west",
         "north_west"
       ],
-      "description": "Dropping object animation"
+      "description": "Dropping object animation",
+      "clipIds": {
+        "north": "clip_drop_north",
+        "north_east": "clip_drop_north_east",
+        "east": "clip_drop_east",
+        "south_east": "clip_drop_south_east",
+        "south": "clip_drop_south",
+        "south_west": "clip_drop_south_west",
+        "west": "clip_drop_west",
+        "north_west": "clip_drop_north_west"
+      }
     },
     {
       "id": "anim_throw",
@@ -653,7 +983,17 @@
         "west",
         "north_west"
       ],
-      "description": "Throwing object animation"
+      "description": "Throwing object animation",
+      "clipIds": {
+        "north": "clip_throw_north",
+        "north_east": "clip_throw_north_east",
+        "east": "clip_throw_east",
+        "south_east": "clip_throw_south_east",
+        "south": "clip_throw_south",
+        "south_west": "clip_throw_south_west",
+        "west": "clip_throw_west",
+        "north_west": "clip_throw_north_west"
+      }
     },
     {
       "id": "anim_use",
@@ -671,7 +1011,17 @@
         "west",
         "north_west"
       ],
-      "description": "Using item animation"
+      "description": "Using item animation",
+      "clipIds": {
+        "north": "clip_use_north",
+        "north_east": "clip_use_north_east",
+        "east": "clip_use_east",
+        "south_east": "clip_use_south_east",
+        "south": "clip_use_south",
+        "south_west": "clip_use_south_west",
+        "west": "clip_use_west",
+        "north_west": "clip_use_north_west"
+      }
     },
     {
       "id": "anim_equip",
@@ -689,7 +1039,17 @@
         "west",
         "north_west"
       ],
-      "description": "Equipping item animation"
+      "description": "Equipping item animation",
+      "clipIds": {
+        "north": "clip_equip_north",
+        "north_east": "clip_equip_north_east",
+        "east": "clip_equip_east",
+        "south_east": "clip_equip_south_east",
+        "south": "clip_equip_south",
+        "south_west": "clip_equip_south_west",
+        "west": "clip_equip_west",
+        "north_west": "clip_equip_north_west"
+      }
     },
     {
       "id": "anim_unequip",
@@ -707,7 +1067,17 @@
         "west",
         "north_west"
       ],
-      "description": "Unequipping item animation"
+      "description": "Unequipping item animation",
+      "clipIds": {
+        "north": "clip_unequip_north",
+        "north_east": "clip_unequip_north_east",
+        "east": "clip_unequip_east",
+        "south_east": "clip_unequip_south_east",
+        "south": "clip_unequip_south",
+        "south_west": "clip_unequip_south_west",
+        "west": "clip_unequip_west",
+        "north_west": "clip_unequip_north_west"
+      }
     },
     {
       "id": "anim_eat",
@@ -725,7 +1095,17 @@
         "west",
         "north_west"
       ],
-      "description": "Eating animation"
+      "description": "Eating animation",
+      "clipIds": {
+        "north": "clip_eat_north",
+        "north_east": "clip_eat_north_east",
+        "east": "clip_eat_east",
+        "south_east": "clip_eat_south_east",
+        "south": "clip_eat_south",
+        "south_west": "clip_eat_south_west",
+        "west": "clip_eat_west",
+        "north_west": "clip_eat_north_west"
+      }
     },
     {
       "id": "anim_drink",
@@ -743,7 +1123,17 @@
         "west",
         "north_west"
       ],
-      "description": "Drinking animation"
+      "description": "Drinking animation",
+      "clipIds": {
+        "north": "clip_drink_north",
+        "north_east": "clip_drink_north_east",
+        "east": "clip_drink_east",
+        "south_east": "clip_drink_south_east",
+        "south": "clip_drink_south",
+        "south_west": "clip_drink_south_west",
+        "west": "clip_drink_west",
+        "north_west": "clip_drink_north_west"
+      }
     },
     {
       "id": "anim_talk",
@@ -761,7 +1151,17 @@
         "west",
         "north_west"
       ],
-      "description": "Talking animation"
+      "description": "Talking animation",
+      "clipIds": {
+        "north": "clip_talk_north",
+        "north_east": "clip_talk_north_east",
+        "east": "clip_talk_east",
+        "south_east": "clip_talk_south_east",
+        "south": "clip_talk_south",
+        "south_west": "clip_talk_south_west",
+        "west": "clip_talk_west",
+        "north_west": "clip_talk_north_west"
+      }
     },
     {
       "id": "anim_wave",
@@ -779,7 +1179,17 @@
         "west",
         "north_west"
       ],
-      "description": "Waving animation"
+      "description": "Waving animation",
+      "clipIds": {
+        "north": "clip_wave_north",
+        "north_east": "clip_wave_north_east",
+        "east": "clip_wave_east",
+        "south_east": "clip_wave_south_east",
+        "south": "clip_wave_south",
+        "south_west": "clip_wave_south_west",
+        "west": "clip_wave_west",
+        "north_west": "clip_wave_north_west"
+      }
     },
     {
       "id": "anim_point",
@@ -797,7 +1207,17 @@
         "west",
         "north_west"
       ],
-      "description": "Pointing animation"
+      "description": "Pointing animation",
+      "clipIds": {
+        "north": "clip_point_north",
+        "north_east": "clip_point_north_east",
+        "east": "clip_point_east",
+        "south_east": "clip_point_south_east",
+        "south": "clip_point_south",
+        "south_west": "clip_point_south_west",
+        "west": "clip_point_west",
+        "north_west": "clip_point_north_west"
+      }
     },
     {
       "id": "anim_greet",
@@ -815,7 +1235,17 @@
         "west",
         "north_west"
       ],
-      "description": "Greeting animation"
+      "description": "Greeting animation",
+      "clipIds": {
+        "north": "clip_greet_north",
+        "north_east": "clip_greet_north_east",
+        "east": "clip_greet_east",
+        "south_east": "clip_greet_south_east",
+        "south": "clip_greet_south",
+        "south_west": "clip_greet_south_west",
+        "west": "clip_greet_west",
+        "north_west": "clip_greet_north_west"
+      }
     },
     {
       "id": "anim_handshake",
@@ -833,7 +1263,17 @@
         "west",
         "north_west"
       ],
-      "description": "Handshake animation"
+      "description": "Handshake animation",
+      "clipIds": {
+        "north": "clip_handshake_north",
+        "north_east": "clip_handshake_north_east",
+        "east": "clip_handshake_east",
+        "south_east": "clip_handshake_south_east",
+        "south": "clip_handshake_south",
+        "south_west": "clip_handshake_south_west",
+        "west": "clip_handshake_west",
+        "north_west": "clip_handshake_north_west"
+      }
     },
     {
       "id": "anim_give",
@@ -851,7 +1291,17 @@
         "west",
         "north_west"
       ],
-      "description": "Giving item animation"
+      "description": "Giving item animation",
+      "clipIds": {
+        "north": "clip_give_north",
+        "north_east": "clip_give_north_east",
+        "east": "clip_give_east",
+        "south_east": "clip_give_south_east",
+        "south": "clip_give_south",
+        "south_west": "clip_give_south_west",
+        "west": "clip_give_west",
+        "north_west": "clip_give_north_west"
+      }
     },
     {
       "id": "anim_receive",
@@ -869,7 +1319,17 @@
         "west",
         "north_west"
       ],
-      "description": "Receiving item animation"
+      "description": "Receiving item animation",
+      "clipIds": {
+        "north": "clip_receive_north",
+        "north_east": "clip_receive_north_east",
+        "east": "clip_receive_east",
+        "south_east": "clip_receive_south_east",
+        "south": "clip_receive_south",
+        "south_west": "clip_receive_south_west",
+        "west": "clip_receive_west",
+        "north_west": "clip_receive_north_west"
+      }
     },
     {
       "id": "anim_trade",
@@ -887,7 +1347,17 @@
         "west",
         "north_west"
       ],
-      "description": "Trading animation"
+      "description": "Trading animation",
+      "clipIds": {
+        "north": "clip_trade_north",
+        "north_east": "clip_trade_north_east",
+        "east": "clip_trade_east",
+        "south_east": "clip_trade_south_east",
+        "south": "clip_trade_south",
+        "south_west": "clip_trade_south_west",
+        "west": "clip_trade_west",
+        "north_west": "clip_trade_north_west"
+      }
     },
     {
       "id": "anim_unarmed_punch",
@@ -905,7 +1375,17 @@
         "west",
         "north_west"
       ],
-      "description": "Unarmed punch animation"
+      "description": "Unarmed punch animation",
+      "clipIds": {
+        "north": "clip_unarmed_punch_north",
+        "north_east": "clip_unarmed_punch_north_east",
+        "east": "clip_unarmed_punch_east",
+        "south_east": "clip_unarmed_punch_south_east",
+        "south": "clip_unarmed_punch_south",
+        "south_west": "clip_unarmed_punch_south_west",
+        "west": "clip_unarmed_punch_west",
+        "north_west": "clip_unarmed_punch_north_west"
+      }
     },
     {
       "id": "anim_unarmed_kick",
@@ -923,7 +1403,17 @@
         "west",
         "north_west"
       ],
-      "description": "Unarmed kick animation"
+      "description": "Unarmed kick animation",
+      "clipIds": {
+        "north": "clip_unarmed_kick_north",
+        "north_east": "clip_unarmed_kick_north_east",
+        "east": "clip_unarmed_kick_east",
+        "south_east": "clip_unarmed_kick_south_east",
+        "south": "clip_unarmed_kick_south",
+        "south_west": "clip_unarmed_kick_south_west",
+        "west": "clip_unarmed_kick_west",
+        "north_west": "clip_unarmed_kick_north_west"
+      }
     },
     {
       "id": "anim_block",
@@ -941,7 +1431,17 @@
         "west",
         "north_west"
       ],
-      "description": "Blocking animation"
+      "description": "Blocking animation",
+      "clipIds": {
+        "north": "clip_block_north",
+        "north_east": "clip_block_north_east",
+        "east": "clip_block_east",
+        "south_east": "clip_block_south_east",
+        "south": "clip_block_south",
+        "south_west": "clip_block_south_west",
+        "west": "clip_block_west",
+        "north_west": "clip_block_north_west"
+      }
     },
     {
       "id": "anim_parry",
@@ -959,7 +1459,17 @@
         "west",
         "north_west"
       ],
-      "description": "Parrying animation"
+      "description": "Parrying animation",
+      "clipIds": {
+        "north": "clip_parry_north",
+        "north_east": "clip_parry_north_east",
+        "east": "clip_parry_east",
+        "south_east": "clip_parry_south_east",
+        "south": "clip_parry_south",
+        "south_west": "clip_parry_south_west",
+        "west": "clip_parry_west",
+        "north_west": "clip_parry_north_west"
+      }
     },
     {
       "id": "anim_sword_slash",
@@ -977,7 +1487,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sword slash animation"
+      "description": "Sword slash animation",
+      "clipIds": {
+        "north": "clip_sword_slash_north",
+        "north_east": "clip_sword_slash_north_east",
+        "east": "clip_sword_slash_east",
+        "south_east": "clip_sword_slash_south_east",
+        "south": "clip_sword_slash_south",
+        "south_west": "clip_sword_slash_south_west",
+        "west": "clip_sword_slash_west",
+        "north_west": "clip_sword_slash_north_west"
+      }
     },
     {
       "id": "anim_sword_thrust",
@@ -995,7 +1515,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sword thrust animation"
+      "description": "Sword thrust animation",
+      "clipIds": {
+        "north": "clip_sword_thrust_north",
+        "north_east": "clip_sword_thrust_north_east",
+        "east": "clip_sword_thrust_east",
+        "south_east": "clip_sword_thrust_south_east",
+        "south": "clip_sword_thrust_south",
+        "south_west": "clip_sword_thrust_south_west",
+        "west": "clip_sword_thrust_west",
+        "north_west": "clip_sword_thrust_north_west"
+      }
     },
     {
       "id": "anim_sword_combo",
@@ -1013,7 +1543,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sword combo animation"
+      "description": "Sword combo animation",
+      "clipIds": {
+        "north": "clip_sword_combo_north",
+        "north_east": "clip_sword_combo_north_east",
+        "east": "clip_sword_combo_east",
+        "south_east": "clip_sword_combo_south_east",
+        "south": "clip_sword_combo_south",
+        "south_west": "clip_sword_combo_south_west",
+        "west": "clip_sword_combo_west",
+        "north_west": "clip_sword_combo_north_west"
+      }
     },
     {
       "id": "anim_knife_slash",
@@ -1031,7 +1571,17 @@
         "west",
         "north_west"
       ],
-      "description": "Knife slash animation"
+      "description": "Knife slash animation",
+      "clipIds": {
+        "north": "clip_knife_slash_north",
+        "north_east": "clip_knife_slash_north_east",
+        "east": "clip_knife_slash_east",
+        "south_east": "clip_knife_slash_south_east",
+        "south": "clip_knife_slash_south",
+        "south_west": "clip_knife_slash_south_west",
+        "west": "clip_knife_slash_west",
+        "north_west": "clip_knife_slash_north_west"
+      }
     },
     {
       "id": "anim_knife_stab",
@@ -1049,7 +1599,17 @@
         "west",
         "north_west"
       ],
-      "description": "Knife stab animation"
+      "description": "Knife stab animation",
+      "clipIds": {
+        "north": "clip_knife_stab_north",
+        "north_east": "clip_knife_stab_north_east",
+        "east": "clip_knife_stab_east",
+        "south_east": "clip_knife_stab_south_east",
+        "south": "clip_knife_stab_south",
+        "south_west": "clip_knife_stab_south_west",
+        "west": "clip_knife_stab_west",
+        "north_west": "clip_knife_stab_north_west"
+      }
     },
     {
       "id": "anim_axe_swing",
@@ -1067,7 +1627,17 @@
         "west",
         "north_west"
       ],
-      "description": "Axe swing animation"
+      "description": "Axe swing animation",
+      "clipIds": {
+        "north": "clip_axe_swing_north",
+        "north_east": "clip_axe_swing_north_east",
+        "east": "clip_axe_swing_east",
+        "south_east": "clip_axe_swing_south_east",
+        "south": "clip_axe_swing_south",
+        "south_west": "clip_axe_swing_south_west",
+        "west": "clip_axe_swing_west",
+        "north_west": "clip_axe_swing_north_west"
+      }
     },
     {
       "id": "anim_spear_thrust",
@@ -1085,7 +1655,17 @@
         "west",
         "north_west"
       ],
-      "description": "Spear thrust animation"
+      "description": "Spear thrust animation",
+      "clipIds": {
+        "north": "clip_spear_thrust_north",
+        "north_east": "clip_spear_thrust_north_east",
+        "east": "clip_spear_thrust_east",
+        "south_east": "clip_spear_thrust_south_east",
+        "south": "clip_spear_thrust_south",
+        "south_west": "clip_spear_thrust_south_west",
+        "west": "clip_spear_thrust_west",
+        "north_west": "clip_spear_thrust_north_west"
+      }
     },
     {
       "id": "anim_machete_slash",
@@ -1103,7 +1683,17 @@
         "west",
         "north_west"
       ],
-      "description": "Machete slash animation"
+      "description": "Machete slash animation",
+      "clipIds": {
+        "north": "clip_machete_slash_north",
+        "north_east": "clip_machete_slash_north_east",
+        "east": "clip_machete_slash_east",
+        "south_east": "clip_machete_slash_south_east",
+        "south": "clip_machete_slash_south",
+        "south_west": "clip_machete_slash_south_west",
+        "west": "clip_machete_slash_west",
+        "north_west": "clip_machete_slash_north_west"
+      }
     },
     {
       "id": "anim_shoot_pistol",
@@ -1121,7 +1711,17 @@
         "west",
         "north_west"
       ],
-      "description": "Shooting pistol animation"
+      "description": "Shooting pistol animation",
+      "clipIds": {
+        "north": "clip_shoot_pistol_north",
+        "north_east": "clip_shoot_pistol_north_east",
+        "east": "clip_shoot_pistol_east",
+        "south_east": "clip_shoot_pistol_south_east",
+        "south": "clip_shoot_pistol_south",
+        "south_west": "clip_shoot_pistol_south_west",
+        "west": "clip_shoot_pistol_west",
+        "north_west": "clip_shoot_pistol_north_west"
+      }
     },
     {
       "id": "anim_shoot_rifle",
@@ -1139,7 +1739,17 @@
         "west",
         "north_west"
       ],
-      "description": "Shooting rifle animation"
+      "description": "Shooting rifle animation",
+      "clipIds": {
+        "north": "clip_shoot_rifle_north",
+        "north_east": "clip_shoot_rifle_north_east",
+        "east": "clip_shoot_rifle_east",
+        "south_east": "clip_shoot_rifle_south_east",
+        "south": "clip_shoot_rifle_south",
+        "south_west": "clip_shoot_rifle_south_west",
+        "west": "clip_shoot_rifle_west",
+        "north_west": "clip_shoot_rifle_north_west"
+      }
     },
     {
       "id": "anim_shoot_shotgun",
@@ -1157,7 +1767,17 @@
         "west",
         "north_west"
       ],
-      "description": "Shooting shotgun animation"
+      "description": "Shooting shotgun animation",
+      "clipIds": {
+        "north": "clip_shoot_shotgun_north",
+        "north_east": "clip_shoot_shotgun_north_east",
+        "east": "clip_shoot_shotgun_east",
+        "south_east": "clip_shoot_shotgun_south_east",
+        "south": "clip_shoot_shotgun_south",
+        "south_west": "clip_shoot_shotgun_south_west",
+        "west": "clip_shoot_shotgun_west",
+        "north_west": "clip_shoot_shotgun_north_west"
+      }
     },
     {
       "id": "anim_aim",
@@ -1175,7 +1795,17 @@
         "west",
         "north_west"
       ],
-      "description": "Aiming weapon animation"
+      "description": "Aiming weapon animation",
+      "clipIds": {
+        "north": "clip_aim_north",
+        "north_east": "clip_aim_north_east",
+        "east": "clip_aim_east",
+        "south_east": "clip_aim_south_east",
+        "south": "clip_aim_south",
+        "south_west": "clip_aim_south_west",
+        "west": "clip_aim_west",
+        "north_west": "clip_aim_north_west"
+      }
     },
     {
       "id": "anim_reload",
@@ -1193,7 +1823,17 @@
         "west",
         "north_west"
       ],
-      "description": "Reloading animation"
+      "description": "Reloading animation",
+      "clipIds": {
+        "north": "clip_reload_north",
+        "north_east": "clip_reload_north_east",
+        "east": "clip_reload_east",
+        "south_east": "clip_reload_south_east",
+        "south": "clip_reload_south",
+        "south_west": "clip_reload_south_west",
+        "west": "clip_reload_west",
+        "north_west": "clip_reload_north_west"
+      }
     },
     {
       "id": "anim_draw_weapon",
@@ -1211,7 +1851,17 @@
         "west",
         "north_west"
       ],
-      "description": "Drawing weapon animation"
+      "description": "Drawing weapon animation",
+      "clipIds": {
+        "north": "clip_draw_weapon_north",
+        "north_east": "clip_draw_weapon_north_east",
+        "east": "clip_draw_weapon_east",
+        "south_east": "clip_draw_weapon_south_east",
+        "south": "clip_draw_weapon_south",
+        "south_west": "clip_draw_weapon_south_west",
+        "west": "clip_draw_weapon_west",
+        "north_west": "clip_draw_weapon_north_west"
+      }
     },
     {
       "id": "anim_holster",
@@ -1229,7 +1879,17 @@
         "west",
         "north_west"
       ],
-      "description": "Holstering weapon animation"
+      "description": "Holstering weapon animation",
+      "clipIds": {
+        "north": "clip_holster_north",
+        "north_east": "clip_holster_north_east",
+        "east": "clip_holster_east",
+        "south_east": "clip_holster_south_east",
+        "south": "clip_holster_south",
+        "south_west": "clip_holster_south_west",
+        "west": "clip_holster_west",
+        "north_west": "clip_holster_north_west"
+      }
     },
     {
       "id": "anim_throw_projectile",
@@ -1247,7 +1907,17 @@
         "west",
         "north_west"
       ],
-      "description": "Throwing projectile animation"
+      "description": "Throwing projectile animation",
+      "clipIds": {
+        "north": "clip_throw_projectile_north",
+        "north_east": "clip_throw_projectile_north_east",
+        "east": "clip_throw_projectile_east",
+        "south_east": "clip_throw_projectile_south_east",
+        "south": "clip_throw_projectile_south",
+        "south_west": "clip_throw_projectile_south_west",
+        "west": "clip_throw_projectile_west",
+        "north_west": "clip_throw_projectile_north_west"
+      }
     },
     {
       "id": "anim_trap_place",
@@ -1265,7 +1935,17 @@
         "west",
         "north_west"
       ],
-      "description": "Setting trap animation"
+      "description": "Setting trap animation",
+      "clipIds": {
+        "north": "clip_trap_place_north",
+        "north_east": "clip_trap_place_north_east",
+        "east": "clip_trap_place_east",
+        "south_east": "clip_trap_place_south_east",
+        "south": "clip_trap_place_south",
+        "south_west": "clip_trap_place_south_west",
+        "west": "clip_trap_place_west",
+        "north_west": "clip_trap_place_north_west"
+      }
     },
     {
       "id": "anim_trap_trigger",
@@ -1283,7 +1963,17 @@
         "west",
         "north_west"
       ],
-      "description": "Trap activation animation"
+      "description": "Trap activation animation",
+      "clipIds": {
+        "north": "clip_trap_trigger_north",
+        "north_east": "clip_trap_trigger_north_east",
+        "east": "clip_trap_trigger_east",
+        "south_east": "clip_trap_trigger_south_east",
+        "south": "clip_trap_trigger_south",
+        "south_west": "clip_trap_trigger_south_west",
+        "west": "clip_trap_trigger_west",
+        "north_west": "clip_trap_trigger_north_west"
+      }
     },
     {
       "id": "anim_trap_disarm",
@@ -1301,7 +1991,17 @@
         "west",
         "north_west"
       ],
-      "description": "Disarming trap animation"
+      "description": "Disarming trap animation",
+      "clipIds": {
+        "north": "clip_trap_disarm_north",
+        "north_east": "clip_trap_disarm_north_east",
+        "east": "clip_trap_disarm_east",
+        "south_east": "clip_trap_disarm_south_east",
+        "south": "clip_trap_disarm_south",
+        "south_west": "clip_trap_disarm_south_west",
+        "west": "clip_trap_disarm_west",
+        "north_west": "clip_trap_disarm_north_west"
+      }
     },
     {
       "id": "anim_hit_react",
@@ -1319,7 +2019,17 @@
         "west",
         "north_west"
       ],
-      "description": "Taking a hit animation"
+      "description": "Taking a hit animation",
+      "clipIds": {
+        "north": "clip_hit_react_north",
+        "north_east": "clip_hit_react_north_east",
+        "east": "clip_hit_react_east",
+        "south_east": "clip_hit_react_south_east",
+        "south": "clip_hit_react_south",
+        "south_west": "clip_hit_react_south_west",
+        "west": "clip_hit_react_west",
+        "north_west": "clip_hit_react_north_west"
+      }
     },
     {
       "id": "anim_wounded",
@@ -1337,7 +2047,17 @@
         "west",
         "north_west"
       ],
-      "description": "Wounded / injured animation"
+      "description": "Wounded / injured animation",
+      "clipIds": {
+        "north": "clip_wounded_north",
+        "north_east": "clip_wounded_north_east",
+        "east": "clip_wounded_east",
+        "south_east": "clip_wounded_south_east",
+        "south": "clip_wounded_south",
+        "south_west": "clip_wounded_south_west",
+        "west": "clip_wounded_west",
+        "north_west": "clip_wounded_north_west"
+      }
     },
     {
       "id": "anim_heal",
@@ -1355,7 +2075,17 @@
         "west",
         "north_west"
       ],
-      "description": "Healing self or ally animation"
+      "description": "Healing self or ally animation",
+      "clipIds": {
+        "north": "clip_heal_north",
+        "north_east": "clip_heal_north_east",
+        "east": "clip_heal_east",
+        "south_east": "clip_heal_south_east",
+        "south": "clip_heal_south",
+        "south_west": "clip_heal_south_west",
+        "west": "clip_heal_west",
+        "north_west": "clip_heal_north_west"
+      }
     },
     {
       "id": "anim_finish_move",
@@ -1373,7 +2103,17 @@
         "west",
         "north_west"
       ],
-      "description": "Finishing move animation"
+      "description": "Finishing move animation",
+      "clipIds": {
+        "north": "clip_finish_move_north",
+        "north_east": "clip_finish_move_north_east",
+        "east": "clip_finish_move_east",
+        "south_east": "clip_finish_move_south_east",
+        "south": "clip_finish_move_south",
+        "south_west": "clip_finish_move_south_west",
+        "west": "clip_finish_move_west",
+        "north_west": "clip_finish_move_north_west"
+      }
     },
     {
       "id": "anim_gather",
@@ -1391,7 +2131,17 @@
         "west",
         "north_west"
       ],
-      "description": "Gathering resources animation"
+      "description": "Gathering resources animation",
+      "clipIds": {
+        "north": "clip_gather_north",
+        "north_east": "clip_gather_north_east",
+        "east": "clip_gather_east",
+        "south_east": "clip_gather_south_east",
+        "south": "clip_gather_south",
+        "south_west": "clip_gather_south_west",
+        "west": "clip_gather_west",
+        "north_west": "clip_gather_north_west"
+      }
     },
     {
       "id": "anim_chop_wood",
@@ -1409,7 +2159,17 @@
         "west",
         "north_west"
       ],
-      "description": "Chopping wood animation"
+      "description": "Chopping wood animation",
+      "clipIds": {
+        "north": "clip_chop_wood_north",
+        "north_east": "clip_chop_wood_north_east",
+        "east": "clip_chop_wood_east",
+        "south_east": "clip_chop_wood_south_east",
+        "south": "clip_chop_wood_south",
+        "south_west": "clip_chop_wood_south_west",
+        "west": "clip_chop_wood_west",
+        "north_west": "clip_chop_wood_north_west"
+      }
     },
     {
       "id": "anim_mine",
@@ -1427,7 +2187,17 @@
         "west",
         "north_west"
       ],
-      "description": "Mining animation"
+      "description": "Mining animation",
+      "clipIds": {
+        "north": "clip_mine_north",
+        "north_east": "clip_mine_north_east",
+        "east": "clip_mine_east",
+        "south_east": "clip_mine_south_east",
+        "south": "clip_mine_south",
+        "south_west": "clip_mine_south_west",
+        "west": "clip_mine_west",
+        "north_west": "clip_mine_north_west"
+      }
     },
     {
       "id": "anim_harvest",
@@ -1445,7 +2215,17 @@
         "west",
         "north_west"
       ],
-      "description": "Harvesting crops animation"
+      "description": "Harvesting crops animation",
+      "clipIds": {
+        "north": "clip_harvest_north",
+        "north_east": "clip_harvest_north_east",
+        "east": "clip_harvest_east",
+        "south_east": "clip_harvest_south_east",
+        "south": "clip_harvest_south",
+        "south_west": "clip_harvest_south_west",
+        "west": "clip_harvest_west",
+        "north_west": "clip_harvest_north_west"
+      }
     },
     {
       "id": "anim_fish",
@@ -1463,7 +2243,17 @@
         "west",
         "north_west"
       ],
-      "description": "Fishing animation"
+      "description": "Fishing animation",
+      "clipIds": {
+        "north": "clip_fish_north",
+        "north_east": "clip_fish_north_east",
+        "east": "clip_fish_east",
+        "south_east": "clip_fish_south_east",
+        "south": "clip_fish_south",
+        "south_west": "clip_fish_south_west",
+        "west": "clip_fish_west",
+        "north_west": "clip_fish_north_west"
+      }
     },
     {
       "id": "anim_dig",
@@ -1481,7 +2271,17 @@
         "west",
         "north_west"
       ],
-      "description": "Digging animation"
+      "description": "Digging animation",
+      "clipIds": {
+        "north": "clip_dig_north",
+        "north_east": "clip_dig_north_east",
+        "east": "clip_dig_east",
+        "south_east": "clip_dig_south_east",
+        "south": "clip_dig_south",
+        "south_west": "clip_dig_south_west",
+        "west": "clip_dig_west",
+        "north_west": "clip_dig_north_west"
+      }
     },
     {
       "id": "anim_plant",
@@ -1499,7 +2299,17 @@
         "west",
         "north_west"
       ],
-      "description": "Planting animation"
+      "description": "Planting animation",
+      "clipIds": {
+        "north": "clip_plant_north",
+        "north_east": "clip_plant_north_east",
+        "east": "clip_plant_east",
+        "south_east": "clip_plant_south_east",
+        "south": "clip_plant_south",
+        "south_west": "clip_plant_south_west",
+        "west": "clip_plant_west",
+        "north_west": "clip_plant_north_west"
+      }
     },
     {
       "id": "anim_water_plant",
@@ -1517,7 +2327,17 @@
         "west",
         "north_west"
       ],
-      "description": "Watering plants animation"
+      "description": "Watering plants animation",
+      "clipIds": {
+        "north": "clip_water_plant_north",
+        "north_east": "clip_water_plant_north_east",
+        "east": "clip_water_plant_east",
+        "south_east": "clip_water_plant_south_east",
+        "south": "clip_water_plant_south",
+        "south_west": "clip_water_plant_south_west",
+        "west": "clip_water_plant_west",
+        "north_west": "clip_water_plant_north_west"
+      }
     },
     {
       "id": "anim_craft",
@@ -1535,7 +2355,17 @@
         "west",
         "north_west"
       ],
-      "description": "Crafting at workbench animation"
+      "description": "Crafting at workbench animation",
+      "clipIds": {
+        "north": "clip_craft_north",
+        "north_east": "clip_craft_north_east",
+        "east": "clip_craft_east",
+        "south_east": "clip_craft_south_east",
+        "south": "clip_craft_south",
+        "south_west": "clip_craft_south_west",
+        "west": "clip_craft_west",
+        "north_west": "clip_craft_north_west"
+      }
     },
     {
       "id": "anim_forge",
@@ -1553,7 +2383,17 @@
         "west",
         "north_west"
       ],
-      "description": "Forging metal animation"
+      "description": "Forging metal animation",
+      "clipIds": {
+        "north": "clip_forge_north",
+        "north_east": "clip_forge_north_east",
+        "east": "clip_forge_east",
+        "south_east": "clip_forge_south_east",
+        "south": "clip_forge_south",
+        "south_west": "clip_forge_south_west",
+        "west": "clip_forge_west",
+        "north_west": "clip_forge_north_west"
+      }
     },
     {
       "id": "anim_hammer_anvil",
@@ -1571,7 +2411,17 @@
         "west",
         "north_west"
       ],
-      "description": "Hammering at anvil animation"
+      "description": "Hammering at anvil animation",
+      "clipIds": {
+        "north": "clip_hammer_anvil_north",
+        "north_east": "clip_hammer_anvil_north_east",
+        "east": "clip_hammer_anvil_east",
+        "south_east": "clip_hammer_anvil_south_east",
+        "south": "clip_hammer_anvil_south",
+        "south_west": "clip_hammer_anvil_south_west",
+        "west": "clip_hammer_anvil_west",
+        "north_west": "clip_hammer_anvil_north_west"
+      }
     },
     {
       "id": "anim_smelt",
@@ -1589,7 +2439,17 @@
         "west",
         "north_west"
       ],
-      "description": "Smelting animation"
+      "description": "Smelting animation",
+      "clipIds": {
+        "north": "clip_smelt_north",
+        "north_east": "clip_smelt_north_east",
+        "east": "clip_smelt_east",
+        "south_east": "clip_smelt_south_east",
+        "south": "clip_smelt_south",
+        "south_west": "clip_smelt_south_west",
+        "west": "clip_smelt_west",
+        "north_west": "clip_smelt_north_west"
+      }
     },
     {
       "id": "anim_cook",
@@ -1607,7 +2467,17 @@
         "west",
         "north_west"
       ],
-      "description": "Cooking animation"
+      "description": "Cooking animation",
+      "clipIds": {
+        "north": "clip_cook_north",
+        "north_east": "clip_cook_north_east",
+        "east": "clip_cook_east",
+        "south_east": "clip_cook_south_east",
+        "south": "clip_cook_south",
+        "south_west": "clip_cook_south_west",
+        "west": "clip_cook_west",
+        "north_west": "clip_cook_north_west"
+      }
     },
     {
       "id": "anim_build",
@@ -1625,7 +2495,17 @@
         "west",
         "north_west"
       ],
-      "description": "Building / construction animation"
+      "description": "Building / construction animation",
+      "clipIds": {
+        "north": "clip_build_north",
+        "north_east": "clip_build_north_east",
+        "east": "clip_build_east",
+        "south_east": "clip_build_south_east",
+        "south": "clip_build_south",
+        "south_west": "clip_build_south_west",
+        "west": "clip_build_west",
+        "north_west": "clip_build_north_west"
+      }
     },
     {
       "id": "anim_repair",
@@ -1643,7 +2523,17 @@
         "west",
         "north_west"
       ],
-      "description": "Repairing structure animation"
+      "description": "Repairing structure animation",
+      "clipIds": {
+        "north": "clip_repair_north",
+        "north_east": "clip_repair_north_east",
+        "east": "clip_repair_east",
+        "south_east": "clip_repair_south_east",
+        "south": "clip_repair_south",
+        "south_west": "clip_repair_south_west",
+        "west": "clip_repair_west",
+        "north_west": "clip_repair_north_west"
+      }
     },
     {
       "id": "anim_upgrade",
@@ -1661,7 +2551,17 @@
         "west",
         "north_west"
       ],
-      "description": "Upgrading structure animation"
+      "description": "Upgrading structure animation",
+      "clipIds": {
+        "north": "clip_upgrade_north",
+        "north_east": "clip_upgrade_north_east",
+        "east": "clip_upgrade_east",
+        "south_east": "clip_upgrade_south_east",
+        "south": "clip_upgrade_south",
+        "south_west": "clip_upgrade_south_west",
+        "west": "clip_upgrade_west",
+        "north_west": "clip_upgrade_north_west"
+      }
     },
     {
       "id": "anim_saw",
@@ -1679,7 +2579,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sawing animation"
+      "description": "Sawing animation",
+      "clipIds": {
+        "north": "clip_saw_north",
+        "north_east": "clip_saw_north_east",
+        "east": "clip_saw_east",
+        "south_east": "clip_saw_south_east",
+        "south": "clip_saw_south",
+        "south_west": "clip_saw_south_west",
+        "west": "clip_saw_west",
+        "north_west": "clip_saw_north_west"
+      }
     },
     {
       "id": "anim_sew",
@@ -1697,7 +2607,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sewing animation"
+      "description": "Sewing animation",
+      "clipIds": {
+        "north": "clip_sew_north",
+        "north_east": "clip_sew_north_east",
+        "east": "clip_sew_east",
+        "south_east": "clip_sew_south_east",
+        "south": "clip_sew_south",
+        "south_west": "clip_sew_south_west",
+        "west": "clip_sew_west",
+        "north_west": "clip_sew_north_west"
+      }
     },
     {
       "id": "anim_mix",
@@ -1715,7 +2635,17 @@
         "west",
         "north_west"
       ],
-      "description": "Mixing ingredients animation"
+      "description": "Mixing ingredients animation",
+      "clipIds": {
+        "north": "clip_mix_north",
+        "north_east": "clip_mix_north_east",
+        "east": "clip_mix_east",
+        "south_east": "clip_mix_south_east",
+        "south": "clip_mix_south",
+        "south_west": "clip_mix_south_west",
+        "west": "clip_mix_west",
+        "north_west": "clip_mix_north_west"
+      }
     },
     {
       "id": "anim_laugh",
@@ -1733,7 +2663,17 @@
         "west",
         "north_west"
       ],
-      "description": "Laughing animation"
+      "description": "Laughing animation",
+      "clipIds": {
+        "north": "clip_laugh_north",
+        "north_east": "clip_laugh_north_east",
+        "east": "clip_laugh_east",
+        "south_east": "clip_laugh_south_east",
+        "south": "clip_laugh_south",
+        "south_west": "clip_laugh_south_west",
+        "west": "clip_laugh_west",
+        "north_west": "clip_laugh_north_west"
+      }
     },
     {
       "id": "anim_cry",
@@ -1751,7 +2691,17 @@
         "west",
         "north_west"
       ],
-      "description": "Crying animation"
+      "description": "Crying animation",
+      "clipIds": {
+        "north": "clip_cry_north",
+        "north_east": "clip_cry_north_east",
+        "east": "clip_cry_east",
+        "south_east": "clip_cry_south_east",
+        "south": "clip_cry_south",
+        "south_west": "clip_cry_south_west",
+        "west": "clip_cry_west",
+        "north_west": "clip_cry_north_west"
+      }
     },
     {
       "id": "anim_angry",
@@ -1769,7 +2719,17 @@
         "west",
         "north_west"
       ],
-      "description": "Angry reaction animation"
+      "description": "Angry reaction animation",
+      "clipIds": {
+        "north": "clip_angry_north",
+        "north_east": "clip_angry_north_east",
+        "east": "clip_angry_east",
+        "south_east": "clip_angry_south_east",
+        "south": "clip_angry_south",
+        "south_west": "clip_angry_south_west",
+        "west": "clip_angry_west",
+        "north_west": "clip_angry_north_west"
+      }
     },
     {
       "id": "anim_cheer",
@@ -1787,7 +2747,17 @@
         "west",
         "north_west"
       ],
-      "description": "Cheering animation"
+      "description": "Cheering animation",
+      "clipIds": {
+        "north": "clip_cheer_north",
+        "north_east": "clip_cheer_north_east",
+        "east": "clip_cheer_east",
+        "south_east": "clip_cheer_south_east",
+        "south": "clip_cheer_south",
+        "south_west": "clip_cheer_south_west",
+        "west": "clip_cheer_west",
+        "north_west": "clip_cheer_north_west"
+      }
     },
     {
       "id": "anim_clap",
@@ -1805,7 +2775,17 @@
         "west",
         "north_west"
       ],
-      "description": "Clapping animation"
+      "description": "Clapping animation",
+      "clipIds": {
+        "north": "clip_clap_north",
+        "north_east": "clip_clap_north_east",
+        "east": "clip_clap_east",
+        "south_east": "clip_clap_south_east",
+        "south": "clip_clap_south",
+        "south_west": "clip_clap_south_west",
+        "west": "clip_clap_west",
+        "north_west": "clip_clap_north_west"
+      }
     },
     {
       "id": "anim_dance",
@@ -1823,7 +2803,17 @@
         "west",
         "north_west"
       ],
-      "description": "Dancing animation"
+      "description": "Dancing animation",
+      "clipIds": {
+        "north": "clip_dance_north",
+        "north_east": "clip_dance_north_east",
+        "east": "clip_dance_east",
+        "south_east": "clip_dance_south_east",
+        "south": "clip_dance_south",
+        "south_west": "clip_dance_south_west",
+        "west": "clip_dance_west",
+        "north_west": "clip_dance_north_west"
+      }
     },
     {
       "id": "anim_sit_chat",
@@ -1841,7 +2831,17 @@
         "west",
         "north_west"
       ],
-      "description": "Seated conversation animation"
+      "description": "Seated conversation animation",
+      "clipIds": {
+        "north": "clip_sit_chat_north",
+        "north_east": "clip_sit_chat_north_east",
+        "east": "clip_sit_chat_east",
+        "south_east": "clip_sit_chat_south_east",
+        "south": "clip_sit_chat_south",
+        "south_west": "clip_sit_chat_south_west",
+        "west": "clip_sit_chat_west",
+        "north_west": "clip_sit_chat_north_west"
+      }
     },
     {
       "id": "anim_work",
@@ -1859,7 +2859,17 @@
         "west",
         "north_west"
       ],
-      "description": "Working routine animation"
+      "description": "Working routine animation",
+      "clipIds": {
+        "north": "clip_work_north",
+        "north_east": "clip_work_north_east",
+        "east": "clip_work_east",
+        "south_east": "clip_work_south_east",
+        "south": "clip_work_south",
+        "south_west": "clip_work_south_west",
+        "west": "clip_work_west",
+        "north_west": "clip_work_north_west"
+      }
     },
     {
       "id": "anim_read",
@@ -1877,7 +2887,17 @@
         "west",
         "north_west"
       ],
-      "description": "Reading animation"
+      "description": "Reading animation",
+      "clipIds": {
+        "north": "clip_read_north",
+        "north_east": "clip_read_north_east",
+        "east": "clip_read_east",
+        "south_east": "clip_read_south_east",
+        "south": "clip_read_south",
+        "south_west": "clip_read_south_west",
+        "west": "clip_read_west",
+        "north_west": "clip_read_north_west"
+      }
     },
     {
       "id": "anim_write",
@@ -1895,7 +2915,17 @@
         "west",
         "north_west"
       ],
-      "description": "Writing animation"
+      "description": "Writing animation",
+      "clipIds": {
+        "north": "clip_write_north",
+        "north_east": "clip_write_north_east",
+        "east": "clip_write_east",
+        "south_east": "clip_write_south_east",
+        "south": "clip_write_south",
+        "south_west": "clip_write_south_west",
+        "west": "clip_write_west",
+        "north_west": "clip_write_north_west"
+      }
     },
     {
       "id": "anim_phone",
@@ -1913,7 +2943,17 @@
         "west",
         "north_west"
       ],
-      "description": "Using phone animation"
+      "description": "Using phone animation",
+      "clipIds": {
+        "north": "clip_phone_north",
+        "north_east": "clip_phone_north_east",
+        "east": "clip_phone_east",
+        "south_east": "clip_phone_south_east",
+        "south": "clip_phone_south",
+        "south_west": "clip_phone_south_west",
+        "west": "clip_phone_west",
+        "north_west": "clip_phone_north_west"
+      }
     },
     {
       "id": "anim_pray",
@@ -1931,7 +2971,17 @@
         "west",
         "north_west"
       ],
-      "description": "Praying animation"
+      "description": "Praying animation",
+      "clipIds": {
+        "north": "clip_pray_north",
+        "north_east": "clip_pray_north_east",
+        "east": "clip_pray_east",
+        "south_east": "clip_pray_south_east",
+        "south": "clip_pray_south",
+        "south_west": "clip_pray_south_west",
+        "west": "clip_pray_west",
+        "north_west": "clip_pray_north_west"
+      }
     },
     {
       "id": "anim_surrender",
@@ -1949,7 +2999,17 @@
         "west",
         "north_west"
       ],
-      "description": "Surrendering animation"
+      "description": "Surrendering animation",
+      "clipIds": {
+        "north": "clip_surrender_north",
+        "north_east": "clip_surrender_north_east",
+        "east": "clip_surrender_east",
+        "south_east": "clip_surrender_south_east",
+        "south": "clip_surrender_south",
+        "south_west": "clip_surrender_south_west",
+        "west": "clip_surrender_west",
+        "north_west": "clip_surrender_north_west"
+      }
     },
     {
       "id": "anim_flee",
@@ -1967,7 +3027,17 @@
         "west",
         "north_west"
       ],
-      "description": "Fleeing animation"
+      "description": "Fleeing animation",
+      "clipIds": {
+        "north": "clip_flee_north",
+        "north_east": "clip_flee_north_east",
+        "east": "clip_flee_east",
+        "south_east": "clip_flee_south_east",
+        "south": "clip_flee_south",
+        "south_west": "clip_flee_south_west",
+        "west": "clip_flee_west",
+        "north_west": "clip_flee_north_west"
+      }
     },
     {
       "id": "anim_follow",
@@ -1985,7 +3055,17 @@
         "west",
         "north_west"
       ],
-      "description": "Following leader animation"
+      "description": "Following leader animation",
+      "clipIds": {
+        "north": "clip_follow_north",
+        "north_east": "clip_follow_north_east",
+        "east": "clip_follow_east",
+        "south_east": "clip_follow_south_east",
+        "south": "clip_follow_south",
+        "south_west": "clip_follow_south_west",
+        "west": "clip_follow_west",
+        "north_west": "clip_follow_north_west"
+      }
     },
     {
       "id": "anim_patrol",
@@ -2003,7 +3083,17 @@
         "west",
         "north_west"
       ],
-      "description": "Patrolling animation"
+      "description": "Patrolling animation",
+      "clipIds": {
+        "north": "clip_patrol_north",
+        "north_east": "clip_patrol_north_east",
+        "east": "clip_patrol_east",
+        "south_east": "clip_patrol_south_east",
+        "south": "clip_patrol_south",
+        "south_west": "clip_patrol_south_west",
+        "west": "clip_patrol_west",
+        "north_west": "clip_patrol_north_west"
+      }
     },
     {
       "id": "anim_guard",
@@ -2021,7 +3111,17 @@
         "west",
         "north_west"
       ],
-      "description": "Guard stance animation"
+      "description": "Guard stance animation",
+      "clipIds": {
+        "north": "clip_guard_north",
+        "north_east": "clip_guard_north_east",
+        "east": "clip_guard_east",
+        "south_east": "clip_guard_south_east",
+        "south": "clip_guard_south",
+        "south_west": "clip_guard_south_west",
+        "west": "clip_guard_west",
+        "north_west": "clip_guard_north_west"
+      }
     },
     {
       "id": "anim_search",
@@ -2039,7 +3139,17 @@
         "west",
         "north_west"
       ],
-      "description": "Searching area animation"
+      "description": "Searching area animation",
+      "clipIds": {
+        "north": "clip_search_north",
+        "north_east": "clip_search_north_east",
+        "east": "clip_search_east",
+        "south_east": "clip_search_south_east",
+        "south": "clip_search_south",
+        "south_west": "clip_search_south_west",
+        "west": "clip_search_west",
+        "north_west": "clip_search_north_west"
+      }
     },
     {
       "id": "anim_loot",
@@ -2057,7 +3167,17 @@
         "west",
         "north_west"
       ],
-      "description": "Looting container animation"
+      "description": "Looting container animation",
+      "clipIds": {
+        "north": "clip_loot_north",
+        "north_east": "clip_loot_north_east",
+        "east": "clip_loot_east",
+        "south_east": "clip_loot_south_east",
+        "south": "clip_loot_south",
+        "south_west": "clip_loot_south_west",
+        "west": "clip_loot_west",
+        "north_west": "clip_loot_north_west"
+      }
     },
     {
       "id": "anim_drag_body",
@@ -2075,7 +3195,17 @@
         "west",
         "north_west"
       ],
-      "description": "Dragging body animation"
+      "description": "Dragging body animation",
+      "clipIds": {
+        "north": "clip_drag_body_north",
+        "north_east": "clip_drag_body_north_east",
+        "east": "clip_drag_body_east",
+        "south_east": "clip_drag_body_south_east",
+        "south": "clip_drag_body_south",
+        "south_west": "clip_drag_body_south_west",
+        "west": "clip_drag_body_west",
+        "north_west": "clip_drag_body_north_west"
+      }
     },
     {
       "id": "anim_carry_ally",
@@ -2093,7 +3223,17 @@
         "west",
         "north_west"
       ],
-      "description": "Carrying injured person animation"
+      "description": "Carrying injured person animation",
+      "clipIds": {
+        "north": "clip_carry_ally_north",
+        "north_east": "clip_carry_ally_north_east",
+        "east": "clip_carry_ally_east",
+        "south_east": "clip_carry_ally_south_east",
+        "south": "clip_carry_ally_south",
+        "south_west": "clip_carry_ally_south_west",
+        "west": "clip_carry_ally_west",
+        "north_west": "clip_carry_ally_north_west"
+      }
     },
     {
       "id": "anim_zombie_idle",
@@ -2111,7 +3251,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie idle / breathing animation"
+      "description": "Zombie idle / breathing animation",
+      "clipIds": {
+        "north": "clip_zombie_idle_north",
+        "north_east": "clip_zombie_idle_north_east",
+        "east": "clip_zombie_idle_east",
+        "south_east": "clip_zombie_idle_south_east",
+        "south": "clip_zombie_idle_south",
+        "south_west": "clip_zombie_idle_south_west",
+        "west": "clip_zombie_idle_west",
+        "north_west": "clip_zombie_idle_north_west"
+      }
     },
     {
       "id": "anim_zombie_shamble",
@@ -2129,7 +3279,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie shamble animation"
+      "description": "Zombie shamble animation",
+      "clipIds": {
+        "north": "clip_zombie_shamble_north",
+        "north_east": "clip_zombie_shamble_north_east",
+        "east": "clip_zombie_shamble_east",
+        "south_east": "clip_zombie_shamble_south_east",
+        "south": "clip_zombie_shamble_south",
+        "south_west": "clip_zombie_shamble_south_west",
+        "west": "clip_zombie_shamble_west",
+        "north_west": "clip_zombie_shamble_north_west"
+      }
     },
     {
       "id": "anim_zombie_crawl",
@@ -2147,7 +3307,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie crawling animation"
+      "description": "Zombie crawling animation",
+      "clipIds": {
+        "north": "clip_zombie_crawl_north",
+        "north_east": "clip_zombie_crawl_north_east",
+        "east": "clip_zombie_crawl_east",
+        "south_east": "clip_zombie_crawl_south_east",
+        "south": "clip_zombie_crawl_south",
+        "south_west": "clip_zombie_crawl_south_west",
+        "west": "clip_zombie_crawl_west",
+        "north_west": "clip_zombie_crawl_north_west"
+      }
     },
     {
       "id": "anim_zombie_run",
@@ -2165,7 +3335,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie run animation"
+      "description": "Zombie run animation",
+      "clipIds": {
+        "north": "clip_zombie_run_north",
+        "north_east": "clip_zombie_run_north_east",
+        "east": "clip_zombie_run_east",
+        "south_east": "clip_zombie_run_south_east",
+        "south": "clip_zombie_run_south",
+        "south_west": "clip_zombie_run_south_west",
+        "west": "clip_zombie_run_west",
+        "north_west": "clip_zombie_run_north_west"
+      }
     },
     {
       "id": "anim_zombie_lunge",
@@ -2183,7 +3363,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie lunge animation"
+      "description": "Zombie lunge animation",
+      "clipIds": {
+        "north": "clip_zombie_lunge_north",
+        "north_east": "clip_zombie_lunge_north_east",
+        "east": "clip_zombie_lunge_east",
+        "south_east": "clip_zombie_lunge_south_east",
+        "south": "clip_zombie_lunge_south",
+        "south_west": "clip_zombie_lunge_south_west",
+        "west": "clip_zombie_lunge_west",
+        "north_west": "clip_zombie_lunge_north_west"
+      }
     },
     {
       "id": "anim_zombie_bite",
@@ -2201,7 +3391,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie bite animation"
+      "description": "Zombie bite animation",
+      "clipIds": {
+        "north": "clip_zombie_bite_north",
+        "north_east": "clip_zombie_bite_north_east",
+        "east": "clip_zombie_bite_east",
+        "south_east": "clip_zombie_bite_south_east",
+        "south": "clip_zombie_bite_south",
+        "south_west": "clip_zombie_bite_south_west",
+        "west": "clip_zombie_bite_west",
+        "north_west": "clip_zombie_bite_north_west"
+      }
     },
     {
       "id": "anim_zombie_claw",
@@ -2219,7 +3419,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie claw attack animation"
+      "description": "Zombie claw attack animation",
+      "clipIds": {
+        "north": "clip_zombie_claw_north",
+        "north_east": "clip_zombie_claw_north_east",
+        "east": "clip_zombie_claw_east",
+        "south_east": "clip_zombie_claw_south_east",
+        "south": "clip_zombie_claw_south",
+        "south_west": "clip_zombie_claw_south_west",
+        "west": "clip_zombie_claw_west",
+        "north_west": "clip_zombie_claw_north_west"
+      }
     },
     {
       "id": "anim_zombie_roar",
@@ -2237,7 +3447,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie roar animation"
+      "description": "Zombie roar animation",
+      "clipIds": {
+        "north": "clip_zombie_roar_north",
+        "north_east": "clip_zombie_roar_north_east",
+        "east": "clip_zombie_roar_east",
+        "south_east": "clip_zombie_roar_south_east",
+        "south": "clip_zombie_roar_south",
+        "south_west": "clip_zombie_roar_south_west",
+        "west": "clip_zombie_roar_west",
+        "north_west": "clip_zombie_roar_north_west"
+      }
     },
     {
       "id": "anim_zombie_feed",
@@ -2255,7 +3475,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie feeding animation"
+      "description": "Zombie feeding animation",
+      "clipIds": {
+        "north": "clip_zombie_feed_north",
+        "north_east": "clip_zombie_feed_north_east",
+        "east": "clip_zombie_feed_east",
+        "south_east": "clip_zombie_feed_south_east",
+        "south": "clip_zombie_feed_south",
+        "south_west": "clip_zombie_feed_south_west",
+        "west": "clip_zombie_feed_west",
+        "north_west": "clip_zombie_feed_north_west"
+      }
     },
     {
       "id": "anim_zombie_react",
@@ -2273,7 +3503,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie hit reaction animation"
+      "description": "Zombie hit reaction animation",
+      "clipIds": {
+        "north": "clip_zombie_react_north",
+        "north_east": "clip_zombie_react_north_east",
+        "east": "clip_zombie_react_east",
+        "south_east": "clip_zombie_react_south_east",
+        "south": "clip_zombie_react_south",
+        "south_west": "clip_zombie_react_south_west",
+        "west": "clip_zombie_react_west",
+        "north_west": "clip_zombie_react_north_west"
+      }
     },
     {
       "id": "anim_zombie_stagger",
@@ -2291,7 +3531,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie stagger animation"
+      "description": "Zombie stagger animation",
+      "clipIds": {
+        "north": "clip_zombie_stagger_north",
+        "north_east": "clip_zombie_stagger_north_east",
+        "east": "clip_zombie_stagger_east",
+        "south_east": "clip_zombie_stagger_south_east",
+        "south": "clip_zombie_stagger_south",
+        "south_west": "clip_zombie_stagger_south_west",
+        "west": "clip_zombie_stagger_west",
+        "north_west": "clip_zombie_stagger_north_west"
+      }
     },
     {
       "id": "anim_zombie_fall",
@@ -2309,7 +3559,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie fall animation"
+      "description": "Zombie fall animation",
+      "clipIds": {
+        "north": "clip_zombie_fall_north",
+        "north_east": "clip_zombie_fall_north_east",
+        "east": "clip_zombie_fall_east",
+        "south_east": "clip_zombie_fall_south_east",
+        "south": "clip_zombie_fall_south",
+        "south_west": "clip_zombie_fall_south_west",
+        "west": "clip_zombie_fall_west",
+        "north_west": "clip_zombie_fall_north_west"
+      }
     },
     {
       "id": "anim_zombie_rise",
@@ -2327,7 +3587,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie rising animation"
+      "description": "Zombie rising animation",
+      "clipIds": {
+        "north": "clip_zombie_rise_north",
+        "north_east": "clip_zombie_rise_north_east",
+        "east": "clip_zombie_rise_east",
+        "south_east": "clip_zombie_rise_south_east",
+        "south": "clip_zombie_rise_south",
+        "south_west": "clip_zombie_rise_south_west",
+        "west": "clip_zombie_rise_west",
+        "north_west": "clip_zombie_rise_north_west"
+      }
     },
     {
       "id": "anim_zombie_death",
@@ -2345,7 +3615,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie death animation"
+      "description": "Zombie death animation",
+      "clipIds": {
+        "north": "clip_zombie_death_north",
+        "north_east": "clip_zombie_death_north_east",
+        "east": "clip_zombie_death_east",
+        "south_east": "clip_zombie_death_south_east",
+        "south": "clip_zombie_death_south",
+        "south_west": "clip_zombie_death_south_west",
+        "west": "clip_zombie_death_west",
+        "north_west": "clip_zombie_death_north_west"
+      }
     },
     {
       "id": "anim_zombie_break_door",
@@ -2363,7 +3643,17 @@
         "west",
         "north_west"
       ],
-      "description": "Zombie breaking door animation"
+      "description": "Zombie breaking door animation",
+      "clipIds": {
+        "north": "clip_zombie_break_door_north",
+        "north_east": "clip_zombie_break_door_north_east",
+        "east": "clip_zombie_break_door_east",
+        "south_east": "clip_zombie_break_door_south_east",
+        "south": "clip_zombie_break_door_south",
+        "south_west": "clip_zombie_break_door_south_west",
+        "west": "clip_zombie_break_door_west",
+        "north_west": "clip_zombie_break_door_north_west"
+      }
     },
     {
       "id": "anim_animal_idle",
@@ -2381,7 +3671,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal idle animation"
+      "description": "Animal idle animation",
+      "clipIds": {
+        "north": "clip_animal_idle_north",
+        "north_east": "clip_animal_idle_north_east",
+        "east": "clip_animal_idle_east",
+        "south_east": "clip_animal_idle_south_east",
+        "south": "clip_animal_idle_south",
+        "south_west": "clip_animal_idle_south_west",
+        "west": "clip_animal_idle_west",
+        "north_west": "clip_animal_idle_north_west"
+      }
     },
     {
       "id": "anim_animal_walk",
@@ -2399,7 +3699,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal walking animation"
+      "description": "Animal walking animation",
+      "clipIds": {
+        "north": "clip_animal_walk_north",
+        "north_east": "clip_animal_walk_north_east",
+        "east": "clip_animal_walk_east",
+        "south_east": "clip_animal_walk_south_east",
+        "south": "clip_animal_walk_south",
+        "south_west": "clip_animal_walk_south_west",
+        "west": "clip_animal_walk_west",
+        "north_west": "clip_animal_walk_north_west"
+      }
     },
     {
       "id": "anim_animal_run",
@@ -2417,7 +3727,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal running animation"
+      "description": "Animal running animation",
+      "clipIds": {
+        "north": "clip_animal_run_north",
+        "north_east": "clip_animal_run_north_east",
+        "east": "clip_animal_run_east",
+        "south_east": "clip_animal_run_south_east",
+        "south": "clip_animal_run_south",
+        "south_west": "clip_animal_run_south_west",
+        "west": "clip_animal_run_west",
+        "north_west": "clip_animal_run_north_west"
+      }
     },
     {
       "id": "anim_animal_attack",
@@ -2435,7 +3755,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal attack animation"
+      "description": "Animal attack animation",
+      "clipIds": {
+        "north": "clip_animal_attack_north",
+        "north_east": "clip_animal_attack_north_east",
+        "east": "clip_animal_attack_east",
+        "south_east": "clip_animal_attack_south_east",
+        "south": "clip_animal_attack_south",
+        "south_west": "clip_animal_attack_south_west",
+        "west": "clip_animal_attack_west",
+        "north_west": "clip_animal_attack_north_west"
+      }
     },
     {
       "id": "anim_animal_eat",
@@ -2453,7 +3783,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal eating animation"
+      "description": "Animal eating animation",
+      "clipIds": {
+        "north": "clip_animal_eat_north",
+        "north_east": "clip_animal_eat_north_east",
+        "east": "clip_animal_eat_east",
+        "south_east": "clip_animal_eat_south_east",
+        "south": "clip_animal_eat_south",
+        "south_west": "clip_animal_eat_south_west",
+        "west": "clip_animal_eat_west",
+        "north_west": "clip_animal_eat_north_west"
+      }
     },
     {
       "id": "anim_animal_flee",
@@ -2471,7 +3811,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal fleeing animation"
+      "description": "Animal fleeing animation",
+      "clipIds": {
+        "north": "clip_animal_flee_north",
+        "north_east": "clip_animal_flee_north_east",
+        "east": "clip_animal_flee_east",
+        "south_east": "clip_animal_flee_south_east",
+        "south": "clip_animal_flee_south",
+        "south_west": "clip_animal_flee_south_west",
+        "west": "clip_animal_flee_west",
+        "north_west": "clip_animal_flee_north_west"
+      }
     },
     {
       "id": "anim_animal_sleep",
@@ -2489,7 +3839,17 @@
         "west",
         "north_west"
       ],
-      "description": "Animal sleeping animation"
+      "description": "Animal sleeping animation",
+      "clipIds": {
+        "north": "clip_animal_sleep_north",
+        "north_east": "clip_animal_sleep_north_east",
+        "east": "clip_animal_sleep_east",
+        "south_east": "clip_animal_sleep_south_east",
+        "south": "clip_animal_sleep_south",
+        "south_west": "clip_animal_sleep_south_west",
+        "west": "clip_animal_sleep_west",
+        "north_west": "clip_animal_sleep_north_west"
+      }
     },
     {
       "id": "anim_vehicle_enter",
@@ -2507,7 +3867,17 @@
         "west",
         "north_west"
       ],
-      "description": "Entering vehicle animation"
+      "description": "Entering vehicle animation",
+      "clipIds": {
+        "north": "clip_vehicle_enter_north",
+        "north_east": "clip_vehicle_enter_north_east",
+        "east": "clip_vehicle_enter_east",
+        "south_east": "clip_vehicle_enter_south_east",
+        "south": "clip_vehicle_enter_south",
+        "south_west": "clip_vehicle_enter_south_west",
+        "west": "clip_vehicle_enter_west",
+        "north_west": "clip_vehicle_enter_north_west"
+      }
     },
     {
       "id": "anim_vehicle_exit",
@@ -2525,7 +3895,17 @@
         "west",
         "north_west"
       ],
-      "description": "Exiting vehicle animation"
+      "description": "Exiting vehicle animation",
+      "clipIds": {
+        "north": "clip_vehicle_exit_north",
+        "north_east": "clip_vehicle_exit_north_east",
+        "east": "clip_vehicle_exit_east",
+        "south_east": "clip_vehicle_exit_south_east",
+        "south": "clip_vehicle_exit_south",
+        "south_west": "clip_vehicle_exit_south_west",
+        "west": "clip_vehicle_exit_west",
+        "north_west": "clip_vehicle_exit_north_west"
+      }
     },
     {
       "id": "anim_vehicle_drive",
@@ -2543,7 +3923,17 @@
         "west",
         "north_west"
       ],
-      "description": "Driving animation"
+      "description": "Driving animation",
+      "clipIds": {
+        "north": "clip_vehicle_drive_north",
+        "north_east": "clip_vehicle_drive_north_east",
+        "east": "clip_vehicle_drive_east",
+        "south_east": "clip_vehicle_drive_south_east",
+        "south": "clip_vehicle_drive_south",
+        "south_west": "clip_vehicle_drive_south_west",
+        "west": "clip_vehicle_drive_west",
+        "north_west": "clip_vehicle_drive_north_west"
+      }
     },
     {
       "id": "anim_vehicle_steer",
@@ -2561,7 +3951,17 @@
         "west",
         "north_west"
       ],
-      "description": "Steering animation"
+      "description": "Steering animation",
+      "clipIds": {
+        "north": "clip_vehicle_steer_north",
+        "north_east": "clip_vehicle_steer_north_east",
+        "east": "clip_vehicle_steer_east",
+        "south_east": "clip_vehicle_steer_south_east",
+        "south": "clip_vehicle_steer_south",
+        "south_west": "clip_vehicle_steer_south_west",
+        "west": "clip_vehicle_steer_west",
+        "north_west": "clip_vehicle_steer_north_west"
+      }
     },
     {
       "id": "anim_vehicle_repair",
@@ -2579,7 +3979,17 @@
         "west",
         "north_west"
       ],
-      "description": "Repairing vehicle animation"
+      "description": "Repairing vehicle animation",
+      "clipIds": {
+        "north": "clip_vehicle_repair_north",
+        "north_east": "clip_vehicle_repair_north_east",
+        "east": "clip_vehicle_repair_east",
+        "south_east": "clip_vehicle_repair_south_east",
+        "south": "clip_vehicle_repair_south",
+        "south_west": "clip_vehicle_repair_south_west",
+        "west": "clip_vehicle_repair_west",
+        "north_west": "clip_vehicle_repair_north_west"
+      }
     },
     {
       "id": "anim_emote_yes",
@@ -2597,7 +4007,17 @@
         "west",
         "north_west"
       ],
-      "description": "Yes / confirm animation"
+      "description": "Yes / confirm animation",
+      "clipIds": {
+        "north": "clip_emote_yes_north",
+        "north_east": "clip_emote_yes_north_east",
+        "east": "clip_emote_yes_east",
+        "south_east": "clip_emote_yes_south_east",
+        "south": "clip_emote_yes_south",
+        "south_west": "clip_emote_yes_south_west",
+        "west": "clip_emote_yes_west",
+        "north_west": "clip_emote_yes_north_west"
+      }
     },
     {
       "id": "anim_emote_no",
@@ -2615,7 +4035,17 @@
         "west",
         "north_west"
       ],
-      "description": "No / refuse animation"
+      "description": "No / refuse animation",
+      "clipIds": {
+        "north": "clip_emote_no_north",
+        "north_east": "clip_emote_no_north_east",
+        "east": "clip_emote_no_east",
+        "south_east": "clip_emote_no_south_east",
+        "south": "clip_emote_no_south",
+        "south_west": "clip_emote_no_south_west",
+        "west": "clip_emote_no_west",
+        "north_west": "clip_emote_no_north_west"
+      }
     },
     {
       "id": "anim_emote_shrug",
@@ -2633,7 +4063,17 @@
         "west",
         "north_west"
       ],
-      "description": "Shrugging animation"
+      "description": "Shrugging animation",
+      "clipIds": {
+        "north": "clip_emote_shrug_north",
+        "north_east": "clip_emote_shrug_north_east",
+        "east": "clip_emote_shrug_east",
+        "south_east": "clip_emote_shrug_south_east",
+        "south": "clip_emote_shrug_south",
+        "south_west": "clip_emote_shrug_south_west",
+        "west": "clip_emote_shrug_west",
+        "north_west": "clip_emote_shrug_north_west"
+      }
     },
     {
       "id": "anim_emote_threaten",
@@ -2651,7 +4091,17 @@
         "west",
         "north_west"
       ],
-      "description": "Threatening gesture animation"
+      "description": "Threatening gesture animation",
+      "clipIds": {
+        "north": "clip_emote_threaten_north",
+        "north_east": "clip_emote_threaten_north_east",
+        "east": "clip_emote_threaten_east",
+        "south_east": "clip_emote_threaten_south_east",
+        "south": "clip_emote_threaten_south",
+        "south_west": "clip_emote_threaten_south_west",
+        "west": "clip_emote_threaten_west",
+        "north_west": "clip_emote_threaten_north_west"
+      }
     },
     {
       "id": "anim_emote_sick",
@@ -2669,7 +4119,17 @@
         "west",
         "north_west"
       ],
-      "description": "Sickness / vomiting animation"
+      "description": "Sickness / vomiting animation",
+      "clipIds": {
+        "north": "clip_emote_sick_north",
+        "north_east": "clip_emote_sick_north_east",
+        "east": "clip_emote_sick_east",
+        "south_east": "clip_emote_sick_south_east",
+        "south": "clip_emote_sick_south",
+        "south_west": "clip_emote_sick_south_west",
+        "west": "clip_emote_sick_west",
+        "north_west": "clip_emote_sick_north_west"
+      }
     },
     {
       "id": "anim_emote_cough",
@@ -2687,7 +4147,17 @@
         "west",
         "north_west"
       ],
-      "description": "Coughing animation"
+      "description": "Coughing animation",
+      "clipIds": {
+        "north": "clip_emote_cough_north",
+        "north_east": "clip_emote_cough_north_east",
+        "east": "clip_emote_cough_east",
+        "south_east": "clip_emote_cough_south_east",
+        "south": "clip_emote_cough_south",
+        "south_west": "clip_emote_cough_south_west",
+        "west": "clip_emote_cough_west",
+        "north_west": "clip_emote_cough_north_west"
+      }
     },
     {
       "id": "anim_emote_shiver",
@@ -2705,7 +4175,17 @@
         "west",
         "north_west"
       ],
-      "description": "Shivering animation"
+      "description": "Shivering animation",
+      "clipIds": {
+        "north": "clip_emote_shiver_north",
+        "north_east": "clip_emote_shiver_north_east",
+        "east": "clip_emote_shiver_east",
+        "south_east": "clip_emote_shiver_south_east",
+        "south": "clip_emote_shiver_south",
+        "south_west": "clip_emote_shiver_south_west",
+        "west": "clip_emote_shiver_west",
+        "north_west": "clip_emote_shiver_north_west"
+      }
     },
     {
       "id": "anim_emote_burn",
@@ -2723,7 +4203,17 @@
         "west",
         "north_west"
       ],
-      "description": "Burning reaction animation"
+      "description": "Burning reaction animation",
+      "clipIds": {
+        "north": "clip_emote_burn_north",
+        "north_east": "clip_emote_burn_north_east",
+        "east": "clip_emote_burn_east",
+        "south_east": "clip_emote_burn_south_east",
+        "south": "clip_emote_burn_south",
+        "south_west": "clip_emote_burn_south_west",
+        "west": "clip_emote_burn_west",
+        "north_west": "clip_emote_burn_north_west"
+      }
     },
     {
       "id": "anim_emote_electrocute",
@@ -2741,7 +4231,17 @@
         "west",
         "north_west"
       ],
-      "description": "Electrocution reaction animation"
+      "description": "Electrocution reaction animation",
+      "clipIds": {
+        "north": "clip_emote_electrocute_north",
+        "north_east": "clip_emote_electrocute_north_east",
+        "east": "clip_emote_electrocute_east",
+        "south_east": "clip_emote_electrocute_south_east",
+        "south": "clip_emote_electrocute_south",
+        "south_west": "clip_emote_electrocute_south_west",
+        "west": "clip_emote_electrocute_west",
+        "north_west": "clip_emote_electrocute_north_west"
+      }
     }
   ],
   "notes": "Each directional clip has a permanent ID clip_<action-key>_<direction>. Clip layout is configured per asset in the registry."
