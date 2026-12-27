@@ -3,11 +3,15 @@ import { Camera } from "./core/Camera.js";
 import { WorldScene } from "./scenes/WorldScene.js";
 import { Movement } from "./movement/Movement.js";
 import { AssetLoader } from "./core/AssetLoader.js";
+import { inject } from "@vercel/analytics";
 
 const root=document.querySelector("#game-root"),canvas=document.querySelector("#game-canvas"),ui=document.querySelector("#game-ui");
 const renderer=new IsometricRenderer(canvas),camera=new Camera(),world=new WorldScene(),movement=new Movement(),assetLoader=new AssetLoader();
 renderer.assetLoader=assetLoader;
 movement.attach();
+
+// Initialize Vercel Web Analytics
+inject();
 
 // A reviewed Map Interpreter export placed at this path replaces the temporary schematic.
 // If no export exists yet, the current prototype remains available as a fallback.

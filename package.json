@@ -6,5 +6,8 @@
   "scripts": {
     "validate": "node tools/validate.mjs && node --test",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
