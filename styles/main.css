@@ -63,3 +63,6 @@
 @media(max-width:600px){.building-move-controls{left:10px;bottom:12px;padding:8px}.move-pad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px)}.building-move-confirm{width:36px;height:36px}}
 
 .building-art-key-field{display:grid;gap:6px;margin:10px 0;color:#c6cdbd;font-size:9px;font-weight:800;letter-spacing:.08em}.building-art-key-field input{width:100%;height:34px;padding:7px 9px;border:1px solid #64745f;border-radius:7px;background:#101b16;color:#f4f0e5;font:11px ui-monospace,monospace}.building-inspector>#save-building-art-key{min-height:34px;padding:0 11px;border:1px solid #827b5a;border-radius:7px;background:#d2c69b;color:#1b241d;font-size:9px;font-weight:850}
+
+/* Building Inspector pixel measurements for artwork production. */
+.art-dimensions{display:grid;gap:5px;margin:12px 0;padding:10px;border:1px solid #526052;border-radius:8px;background:#1a2921;color:#d8dfd0;font-size:10px;line-height:1.45}.art-dimensions>b{color:#e7d9a7;font-size:9px;letter-spacing:.1em}.art-dimensions>span{overflow-wrap:anywhere}.art-dimensions>small{color:#aebcae;font-size:9px}.art-dimensions .character-art-reference{margin-top:5px;padding-top:7px;border-top:1px solid #455548;color:#e4d5a1}
