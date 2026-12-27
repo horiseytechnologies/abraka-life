@@ -21,7 +21,12 @@ fetch("./data/maps/world-map.json")
     syncRealityUI();
   })
   .catch(()=>{try{const saved=localStorage.getItem("abraka-life-city-v1");if(saved)world.restoreEditorState(JSON.parse(saved));}catch(e){console.warn(e);}camera.x=world.player.x;camera.y=world.player.y;syncRealityUI();});
-ui.innerHTML=`<header class="topbar"><div class="brand"><span class="brand-mark">A</span><div><strong>ABRAKA LIFE</strong><small>DELTA STATE · NIGERIA</small></div></div><div class="top-actions"><button id="city-builder" class="utility-button">CITY BUILDER</button><button id="sprites-tool" class="utility-button">OBJECTS</button><button id="map-tool" class="utility-button">MAP STUDIO</button><button id="camera-follow" class="utility-button">FOLLOW: ON</button><button id="world-toggle" class="world-toggle">Enter Zombie Abraka</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div></header><aside class="location-card"><span class="live-dot"></span><div><b id="zone-name">Abraka Town</b><small id="world-name">Normal Abraka</small></div></aside><div class="map-stamp">ABRAKA<br><span>ISOMETRIC WORLD</span></div><div class="controls-hint">WASD / ARROWS MOVE · DRAG MAP TO PAN · CLICK A BUILDING TO INSPECT</div><div class="joystick" id="joystick"><div class="stick" id="stick"></div></div><div class="world-key"><i></i> Town roads <i class="water-key"></i> Ethiope river</div><aside class="city-builder-panel" id="city-builder-panel" hidden><div class="builder-head"><b>CITY BUILDER</b><button id="builder-close">×</button></div><p class="builder-help">Choose SELECT EXPANSION AREA, then drag across the map from an existing edge to the new area. The highlighted rectangle previews the added land. Other tools work by clicking the map.</p><div class="builder-tools"><button data-tool="expand">＋ SELECT EXPANSION AREA</button><button data-tool="select">SELECT / INSPECT</button><button data-tool="delete-building">DELETE BUILDING</button><button data-tool="move-building">MOVE BUILDING</button><button data-tool="building-2">BUILDING 2×2</button><button data-tool="building-4">BUILDING 4×4</button><button data-tool="building-6">BUILDING 6×6</button><button data-tool="building-8">BUILDING 8×8</button><button data-tool="road">ADD ROAD TILE</button><button data-tool="delete-road">DELETE ROAD</button><button data-tool="grass">ADD GRASS TILE</button><button data-tool="tree">ADD TREE</button><button data-tool="erase-nature">DELETE GRASS / TREE</button><button data-tool="water">ADD WATER TILE</button><button data-tool="delete-water">DELETE WATER</button></div><div class="builder-footer"><span id="builder-status">Tool: SELECT</span><button id="export-city">EXPORT CITY JSON</button></div></aside><aside class="building-inspector" id="building-inspector" hidden><div class="inspector-top"><b>BUILDING INSPECTOR</b><button id="close-inspector" aria-label="Close inspector">×</button></div><strong id="building-name">Building</strong><code id="building-id"></code><div class="inspector-meta" id="building-meta"></div><p>Artwork filename: <code id="building-asset"></code></p><p class="inspector-note">Artwork is linked through a stable asset ID. Replace the registered sprite without changing this building's identity.</p><button id="copy-building-id">COPY ID</button></aside><aside class="sprites-panel object-manager" id="sprites-panel" hidden>
+ui.innerHTML=`<header class="topbar"><div class="brand"><span class="brand-mark">A</span><div><strong>ABRAKA LIFE</strong><small>DELTA STATE · NIGERIA</small></div></div><div class="top-actions"><button id="city-builder" class="utility-button">CITY BUILDER</button><button id="sprites-tool" class="utility-button">OBJECTS</button><button id="map-tool" class="utility-button">MAP STUDIO</button><button id="camera-follow" class="utility-button">FOLLOW: ON</button><button id="world-toggle" class="world-toggle">Enter Zombie Abraka</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div></header><aside class="location-card"><span class="live-dot"></span><div><b id="zone-name">Abraka Town</b><small id="world-name">Normal Abraka</small></div></aside><div class="map-stamp">ABRAKA<br><span>ISOMETRIC WORLD</span></div><div class="controls-hint">WASD / ARROWS MOVE · DRAG MAP TO PAN · CLICK A BUILDING TO INSPECT</div><div class="joystick" id="joystick"><div class="stick" id="stick"></div></div><div class="world-key"><i></i> Town roads <i class="water-key"></i> Ethiope river</div><aside class="city-builder-panel" id="city-builder-panel" hidden><div class="builder-head"><b>CITY BUILDER</b><button id="builder-close">×</button></div><p class="builder-help">Choose SELECT EXPANSION AREA, then drag across the map from an existing edge to the new area. The highlighted rectangle previews the added land. Other tools work by clicking the map.</p><div class="builder-tools"><button data-tool="expand">＋ SELECT EXPANSION AREA</button><button data-tool="select">SELECT / INSPECT</button><button data-tool="delete-building">DELETE BUILDING</button><button data-tool="move-building">MOVE BUILDING</button><button data-tool="building-2">BUILDING 2×2</button><button data-tool="building-4">BUILDING 4×4</button><button data-tool="building-6">BUILDING 6×6</button><button data-tool="building-8">BUILDING 8×8</button><button data-tool="road">ADD ROAD TILE</button><button data-tool="delete-road">DELETE ROAD</button><button data-tool="grass">ADD GRASS TILE</button><button data-tool="tree">ADD TREE</button><button data-tool="erase-nature">DELETE GRASS / TREE</button><button data-tool="water">ADD WATER TILE</button><button data-tool="delete-water">DELETE WATER</button></div><div class="builder-footer"><span id="builder-status">Tool: SELECT</span><button id="export-city">EXPORT CITY JSON</button></div></aside><aside class="building-inspector" id="building-inspector" hidden><div class="inspector-top"><b>BUILDING INSPECTOR</b><button id="close-inspector" aria-label="Close inspector">×</button></div><strong id="building-name">Building</strong><code id="building-id"></code><div class="inspector-meta" id="building-meta"></div><p>Artwork filename: <code id="building-asset"></code></p><p class="inspector-note">Artwork is linked through a stable asset ID. Replace the registered sprite without changing this building's identity.</p><button id="copy-building-id">COPY ID</button></aside><div class="building-move-controls" id="building-move-controls" hidden aria-label="Move selected building">
+<div class="move-pad">
+<button type="button" data-move-dir="nw" aria-label="Move up-left">↖</button><button type="button" data-move-dir="n" aria-label="Move up">↑</button><button type="button" data-move-dir="ne" aria-label="Move up-right">↗</button>
+<button type="button" data-move-dir="w" aria-label="Move left">←</button><span class="move-pad-center">MOVE</span><button type="button" data-move-dir="e" aria-label="Move right">→</button>
+<button type="button" data-move-dir="sw" aria-label="Move down-left">↙</button><button type="button" data-move-dir="s" aria-label="Move down">↓</button><button type="button" data-move-dir="se" aria-label="Move down-right">↘</button>
+</div><small>ONE ISOMETRIC GRID STEP PER TAP</small></div><button type="button" class="building-move-confirm" id="building-move-confirm" aria-label="Plant building" title="Confirm building position" hidden>✓</button><aside class="sprites-panel object-manager" id="sprites-panel" hidden>
 <div class="sprites-head"><div><b>OBJECTS</b><small>ADD GAME OBJECTS · ARTWORK CAN COME LATER</small></div><button id="sprites-close" aria-label="Close">×</button></div>
 <p class="sprites-help">Create an object, give it a permanent ID, then place it in the world. Temporary visuals are generated automatically.</p>
 <div class="object-add-row"><label>OBJECT TYPE<select id="object-type"><option value="npc">NPC</option><option value="zombie">Zombie</option><option value="coin">Coin</option><option value="vehicle">Vehicle</option><option value="obstacle">Obstacle</option><option value="tree">Tree</option><option value="weapon">Weapon</option><option value="food">Food</option><option value="item">Other item</option></select></label><button id="object-add">＋ ADD OBJECT</button></div>
@@ -41,7 +46,8 @@ const builder=ui.querySelector("#city-builder-panel");
 let activeTool="select",builderOpen=false,editorCursor={x:0,y:0};world.editorMode=false;world.editorCursor=editorCursor;
 const saveWorld=()=>{try{localStorage.setItem("abraka-life-city-v1",JSON.stringify(world.exportEditorState()));}catch(e){console.warn(e);}};
 try{const saved=localStorage.getItem("abraka-life-city-v1");if(saved)world.restoreEditorState(JSON.parse(saved));}catch(e){console.warn(e);}
-const setTool=tool=>{activeTool=tool;world.buildingMovePreview=null;if(tool!=="move-building")world.movingBuildingId=null;builder.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===tool));ui.querySelector("#builder-status").textContent="Tool: "+tool.toUpperCase().replaceAll("-"," ");};
+const moveControls=ui.querySelector("#building-move-controls"),moveConfirm=ui.querySelector("#building-move-confirm");
+const setTool=tool=>{activeTool=tool;world.buildingMovePreview=null;if(tool!=="move-building"){world.movingBuildingId=null;moveControls.hidden=true;moveConfirm.hidden=true;}builder.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===tool));ui.querySelector("#builder-status").textContent="Tool: "+tool.toUpperCase().replaceAll("-"," ");};
 ui.querySelector("#city-builder").addEventListener("click",()=>{builderOpen=!builderOpen;builder.hidden=!builderOpen;world.editorMode=builderOpen;if(builderOpen){spritesPanel.hidden=true;manualCamera=true;followButton.textContent="FOLLOW: OFF";setTool(activeTool);}});
 ui.querySelector("#builder-close").addEventListener("click",()=>{builderOpen=false;builder.hidden=true;world.editorMode=false;});
 builder.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.tool)));
@@ -50,7 +56,7 @@ canvas.addEventListener("click",e=>{if(!builderOpen)return;const rect=canvas.get
 if(activeTool==="expand"){ui.querySelector("#builder-status").textContent="Drag a rectangle from the existing land into the area you want to add.";return;}
 else if(activeTool==="select"){if(b)inspectBuilding(b);else closeInspector();}
 else if(activeTool==="delete-building"){if(b){world.buildings=world.buildings.filter(v=>v!==b);closeInspector();}}
-else if(activeTool==="move-building"){if(!world.movingBuildingId){if(b){world.movingBuildingId=b.id;world.buildingMovePreview={x:b.x,y:b.y,valid:true};inspectBuilding(b);ui.querySelector("#builder-status").textContent="MOVE BUILDING: move the pointer to preview its snapped footprint, then click to place.";}}else{const moving=world.buildings.find(v=>v.id===world.movingBuildingId),target=world.buildingMovePreview||{x,y};if(moving&&world.canPlaceBuilding(target.x,target.y,moving.w||1,moving.d||1,moving.id)){moving.x=target.x;moving.y=target.y;if(world.isBlocked(world.player.x,world.player.y)){const safe=world.findNearestWalkable(world.player.x,world.player.y);if(safe){world.player.x=safe.x;world.player.y=safe.y;}}inspectBuilding(moving);ui.querySelector("#builder-status").textContent="Building moved and snapped to the isometric grid.";}else ui.querySelector("#builder-status").textContent="That snapped position is occupied. Move the preview to clear ground.";world.movingBuildingId=null;world.buildingMovePreview=null;}}
+else if(activeTool==="move-building"){if(!world.movingBuildingId&&b){world.movingBuildingId=b.id;world.selectedBuildingId=b.id;world.buildingMovePreview={x:Math.round(b.x),y:Math.round(b.y),valid:world.canPlaceBuilding(Math.round(b.x),Math.round(b.y),b.w||1,b.d||1,b.id)};inspectBuilding(b);moveControls.hidden=false;moveConfirm.hidden=false;ui.querySelector("#builder-status").textContent="Use the eight directional arrows to move one snapped isometric grid step at a time. Click the check mark above the building to plant it.";}}
 else if(activeTool.startsWith("building-")){const building=world.addBuilding(x,y,Number(activeTool.split("-")[1]));if(building)inspectBuilding(building);else ui.querySelector("#builder-status").textContent="No room here. Choose clear grass away from buildings and trees.";}
 else if(["road","water","grass"].includes(activeTool)){world.tileOverrides.set(x+","+y,activeTool);}
 else if(activeTool==="delete-road"||activeTool==="delete-water"){const k=activeTool==="delete-road"?"road":"water";if(world.tileAt(x,y)===k)world.tileOverrides.set(x+","+y,"grass");}
@@ -1445,6 +1451,28 @@ function inspectBuilding(building){
  ui.querySelector("#building-asset").textContent=building.assetId||building.id;
  inspector.hidden=false;
 }
+const moveDirections={nw:[-1,0],n:[-1,-1],ne:[0,-1],e:[1,-1],se:[1,0],s:[1,1],sw:[0,1],w:[-1,1]};
+moveControls.querySelectorAll("[data-move-dir]").forEach(button=>button.addEventListener("click",()=>{
+ if(!world.movingBuildingId||!world.buildingMovePreview)return;
+ const building=world.buildings.find(item=>item.id===world.movingBuildingId);if(!building)return;
+ const [dx,dy]=moveDirections[button.dataset.moveDir],halfW=(building.w||1)/2,halfD=(building.d||1)/2;
+ const x=Math.round(Math.max(halfW,Math.min(world.width-halfW,world.buildingMovePreview.x+dx)));
+ const y=Math.round(Math.max(halfD,Math.min(world.height-halfD,world.buildingMovePreview.y+dy)));
+ world.buildingMovePreview={x,y,valid:world.canPlaceBuilding(x,y,building.w||1,building.d||1,building.id)};
+ ui.querySelector("#builder-status").textContent=world.buildingMovePreview.valid?"Position valid. Click the check mark above the building to plant it.":"Position blocked. Continue moving until the footprint turns green.";
+}));
+moveConfirm.addEventListener("click",()=>{
+ const building=world.buildings.find(item=>item.id===world.movingBuildingId),target=world.buildingMovePreview;
+ if(!building||!target)return;
+ if(!world.canPlaceBuilding(target.x,target.y,building.w||1,building.d||1,building.id)){
+  target.valid=false;ui.querySelector("#builder-status").textContent="Cannot plant here. The building footprint is blocked.";return;
+ }
+ building.x=target.x;building.y=target.y;
+ if(world.isBlocked(world.player.x,world.player.y)){const safe=world.findNearestWalkable(world.player.x,world.player.y);if(safe){world.player.x=safe.x;world.player.y=safe.y;}}
+ world.movingBuildingId=null;world.buildingMovePreview=null;moveControls.hidden=true;moveConfirm.hidden=true;
+ inspectBuilding(building);saveWorld();
+ ui.querySelector("#builder-status").textContent="Building planted at "+building.x+", "+building.y+".";
+});
 
 ui.querySelector("#zoom-in").addEventListener("click",()=>{camera.zoom=Math.min(1.5,camera.zoom+.1);renderer.tileW=56*camera.zoom;renderer.tileH=28*camera.zoom;});
 ui.querySelector("#zoom-out").addEventListener("click",()=>{camera.zoom=Math.max(.65,camera.zoom-.1);renderer.tileW=56*camera.zoom;renderer.tileH=28*camera.zoom;});
@@ -1471,6 +1499,7 @@ const finishExpansion=()=>{
 };
 let last=performance.now(),drag=null;
 canvas.addEventListener("pointerdown",e=>{
+ if(builderOpen&&activeTool==="move-building"&&e.button===0)return;
  if(builderOpen&&activeTool==="expand"&&e.button===0){
   const point=expansionPoint(e);expansionDrag={id:e.pointerId,start:point,current:point};world.expansionPreview={minX:point.x,maxX:point.x,minY:point.y,maxY:point.y};canvas.setPointerCapture(e.pointerId);e.preventDefault();return;
  }
@@ -1481,11 +1510,6 @@ canvas.addEventListener("pointerdown",e=>{
  }
 });
 canvas.addEventListener("pointermove",e=>{
- if(builderOpen&&activeTool==="move-building"&&world.movingBuildingId){
-  const rect=canvas.getBoundingClientRect(),raw=renderer.screenToWorld(e.clientX-rect.left,e.clientY-rect.top,camera);
-  const moving=world.buildings.find(v=>v.id===world.movingBuildingId);
-  if(moving){const x=Math.max(0,Math.min(world.width-1,Math.round(raw.x))),y=Math.max(0,Math.min(world.height-1,Math.round(raw.y)));editorCursor.x=x;editorCursor.y=y;world.buildingMovePreview={x,y,valid:world.canPlaceBuilding(x,y,moving.w||1,moving.d||1,moving.id)};}
- }
  if(expansionDrag&&e.pointerId===expansionDrag.id){
   expansionDrag.current=expansionPoint(e);const a=expansionDrag.start,b=expansionDrag.current;
   world.expansionPreview={minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minY:Math.min(a.y,b.y),maxY:Math.max(a.y,b.y)};return;
@@ -1503,6 +1527,7 @@ canvas.addEventListener("pointermove",e=>{
  }
 });
 const endDrag=e=>{
+ if(builderOpen&&activeTool==="move-building")return;
  if(!drag|| (e.pointerId!==undefined&&e.pointerId!==drag.id))return;
  if(!drag.moved){
   const rect=canvas.getBoundingClientRect(),sx=e.clientX-rect.left,sy=e.clientY-rect.top;
@@ -1520,5 +1545,5 @@ window.addEventListener("pointerup",e=>{if(expansionDrag&&e.pointerId===expansio
 window.addEventListener("pointercancel",e=>{if(expansionDrag&&e.pointerId===expansionDrag.id){expansionDrag=null;world.expansionPreview=null;return;}endDrag(e);});
 window.addEventListener("blur",()=>{drag=null;expansionDrag=null;world.expansionPreview=null;});
 canvas.addEventListener("lostpointercapture",()=>{drag=null;});
-function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;movement.update(world.player,dt,world);world.updateNPCs(dt);if(!manualCamera)camera.follow(world.player,world);const z=world.zones.find(v=>world.player.x>=v.x&&world.player.x<=v.x+v.w&&world.player.y>=v.y&&world.player.y<=v.y+v.h);ui.querySelector("#zone-name").textContent=z?z.name:"Abraka outskirts";renderer.render(world,world.player,camera);requestAnimationFrame(frame);}
+function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;movement.update(world.player,dt,world);world.updateNPCs(dt);if(!manualCamera)camera.follow(world.player,world);const z=world.zones.find(v=>world.player.x>=v.x&&world.player.x<=v.x+v.w&&world.player.y>=v.y&&world.player.y<=v.y+v.h);ui.querySelector("#zone-name").textContent=z?z.name:"Abraka outskirts";if(world.movingBuildingId&&world.buildingMovePreview){const moving=world.buildings.find(v=>v.id===world.movingBuildingId);if(moving){const point=renderer.worldToScreen(world.buildingMovePreview.x,world.buildingMovePreview.y,camera);moveConfirm.style.left=point.x+"px";moveConfirm.style.top=(point.y-(moving.h||28)-30)+"px";}}renderer.render(world,world.player,camera);requestAnimationFrame(frame);}
 camera.x=world.player.x;camera.y=world.player.y;requestAnimationFrame(frame);
