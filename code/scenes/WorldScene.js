@@ -29,7 +29,7 @@ export class WorldScene {
       }
     }
     const landmarks=[
-      {id:"building_landmark_delsu_main",x:43.5,y:34.5,w:4,d:3,h:68,label:"DELSU",roof:"#d6c18e"},
+      {id:"building_landmark_delsu_main",x:43.5,y:34,w:4,d:3,h:68,label:"DELSU",roof:"#d6c18e"},
       {id:"building_landmark_market",x:26.5,y:29.5,w:2,d:2,h:42,label:"MARKET",roof:"#b96f4c"},
       {id:"building_landmark_town_centre",x:65,y:33.5,w:3,d:2,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
     ];
