@@ -1445,21 +1445,23 @@ let selectedBuilding=null;
 const closeInspector=()=>{selectedBuilding=null;world.selectedBuildingId=null;inspector.hidden=true;};
 ui.querySelector("#close-inspector").addEventListener("click",closeInspector);
 ui.querySelector("#copy-building-id").addEventListener("click",()=>{if(selectedBuilding)navigator.clipboard?.writeText(selectedBuilding.id);});
+ui.querySelector("#save-building-art-key").addEventListener("click",()=>{if(!selectedBuilding)return;const field=ui.querySelector("#building-art-key"),key=field.value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g,"_").replace(/^_+|_+$/g,"");if(!key){ui.querySelector("#builder-status").textContent="Enter a valid artwork key.";return;}selectedBuilding.assetId=key;selectedBuilding.assetFolder="assets/environments/buildings/exterior/"+key+"/";ui.querySelector("#building-asset").textContent=key;field.value=key;saveWorld();ui.querySelector("#builder-status").textContent="Artwork key saved: "+key+". Register future house artwork with this exact asset ID.";});
 function inspectBuilding(building){
  selectedBuilding=building;world.selectedBuildingId=building.id;
  ui.querySelector("#building-name").textContent=building.label||building.zone?.replaceAll("_"," ")||"Building";
  ui.querySelector("#building-id").textContent=building.id;
- ui.querySelector("#building-meta").textContent="World position: "+building.x.toFixed(2)+", "+building.y.toFixed(2)+" · Footprint: "+(building.w||1).toFixed(2)+" × "+(building.d||1).toFixed(2);
+ ui.querySelector("#building-meta").textContent="World position: "+building.x.toFixed(2)+", "+building.y.toFixed(2)+" · Footprint: "+(building.w||1)+" × "+(building.d||1)+" · "+(building.visible===false?"Hidden":"Visible");
  ui.querySelector("#building-asset").textContent=building.assetId||building.id;
+ ui.querySelector("#building-art-key").value=building.assetId||building.id;
  inspector.hidden=false;
 }
 const moveDirections={nw:[-1,0],n:[-1,-1],ne:[0,-1],e:[1,-1],se:[1,0],s:[1,1],sw:[0,1],w:[-1,1]};
 moveControls.querySelectorAll("[data-move-dir]").forEach(button=>button.addEventListener("click",()=>{
  if(!world.movingBuildingId||!world.buildingMovePreview)return;
  const building=world.buildings.find(item=>item.id===world.movingBuildingId);if(!building)return;
- const [dx,dy]=moveDirections[button.dataset.moveDir],halfW=(building.w||1)/2,halfD=(building.d||1)/2;
- const x=Math.round(Math.max(halfW,Math.min(world.width-halfW,world.buildingMovePreview.x+dx)));
- const y=Math.round(Math.max(halfD,Math.min(world.height-halfD,world.buildingMovePreview.y+dy)));
+ const [dx,dy]=moveDirections[button.dataset.moveDir];
+ const x=world.snapFootprintCenter(world.buildingMovePreview.x+dx,building.w||1,world.width);
+ const y=world.snapFootprintCenter(world.buildingMovePreview.y+dy,building.d||1,world.height);
  world.buildingMovePreview={x,y,valid:world.canPlaceBuilding(x,y,building.w||1,building.d||1,building.id)};
  ui.querySelector("#builder-status").textContent=world.buildingMovePreview.valid?"Position valid. Click the check mark above the building to plant it.":"Position blocked. Continue moving until the footprint turns green.";
 }));
