@@ -151,12 +151,14 @@ export class WorldScene {
     for(const tree of this.trees)if(target.has(Math.round(tree.x)+","+Math.round(tree.y)))return false;
     return true;
   }
-  addBuilding(x,y,size){
+  addBuilding(x,y,size,spec={}){
+    size=Math.max(1,Math.round(Number(size)||1));
     x=this.snapFootprintCenter(x,size,this.width);
     y=this.snapFootprintCenter(y,size,this.height);
     if(!this.canPlaceBuilding(x,y,size,size))return null;
     const id="building_player_"+Math.random().toString(36).slice(2,10);
-    const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING",visible:true};
+    const assetId=spec.assetId||"building_default";
+    const b={id,assetId,assetFolder:"assets/environments/buildings/exterior/"+assetId+"/",type:"building",zone:"player_placed",category:spec.category||"residential",heightStyle:spec.style||"standard",x,y,w:size,d:size,h:Number(spec.heightPx)||Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:spec.label||"NEW BUILDING",visible:true};
     this.buildings.push(b);
     if(this.isBlocked(this.player.x,this.player.y)){const safe=this.findNearestWalkable(this.player.x,this.player.y);if(safe){this.player.x=safe.x;this.player.y=safe.y;}}
     return b;
