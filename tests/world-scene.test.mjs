@@ -66,11 +66,57 @@ test("new world objects point to stable artwork folders", () => {
   const npc = world.addNPC({ x: 12, y: 13 });
   const tree = world.addTree(14, 15);
   let spot = null;
-  for (let y = 8; y < world.height && !spot; y++) for (let x = 8; x < world.width; x++) if (world.canPlaceBuilding(x, y, 4)) { spot = { x, y }; break; }
+  for (let y = 8; y < world.height && !spot; y++) for (let x = 8; x < world.width; x++) { const cx=world.snapFootprintCenter(x,4,world.width),cy=world.snapFootprintCenter(y,4,world.height); if (world.canPlaceBuilding(cx,cy,4)) { spot = { x:cx, y:cy }; break; } }
   assert.ok(spot);
   const building = world.addBuilding(spot.x, spot.y, 4);
   assert.equal(world.player.assetFolder, "assets/characters/player/");
   assert.equal(npc.assetFolder, `assets/characters/npcs/${npc.id}/`);
   assert.equal(tree.assetFolder, `assets/environments/vegetation/trees/${tree.id}/`);
   assert.equal(building.assetFolder, `assets/environments/buildings/exterior/${building.id}/`);
+});
+
+test("building footprints use exact isometric grid cells", () => {
+  const world = new WorldScene();
+  const cells = world.buildingFootprintCells(10.5, 12.5, 2, 2);
+  assert.deepEqual(cells, [{x:10,y:12},{x:10,y:13},{x:11,y:12},{x:11,y:13}]);
+  assert.equal(world.snapFootprintCenter(10, 2, world.width), 10.5);
+  assert.equal(world.snapFootprintCenter(10, 3, world.width), 10);
+});
+
+test("building placement rejects any road or water tile under the footprint", () => {
+  const world = new WorldScene();
+  world.mapCells = new Map();
+  for (let x=0;x<world.width;x++) for (let y=0;y<world.height;y++) world.mapCells.set(x+","+y,"grass");
+  const spot = {x:20.5,y:20.5};
+  assert.equal(world.canPlaceBuilding(spot.x,spot.y,2,2), true);
+  world.tileOverrides.set("21,20","road");
+  assert.equal(world.canPlaceBuilding(spot.x,spot.y,2,2), false);
+  world.tileOverrides.set("21,20","water");
+  assert.equal(world.canPlaceBuilding(spot.x,spot.y,2,2), false);
+  world.tileOverrides.set("21,20","grass");
+  assert.equal(world.canPlaceBuilding(spot.x,spot.y,2,2), true);
+});
+
+test("restored buildings are normalized to grid-aligned footprints and preserve visibility and artwork keys", () => {
+  const source = new WorldScene();
+  const payload = source.exportEditorState();
+  payload.buildings = [{id:"house_custom",assetId:"abraka_bungalow_01",x:18.2,y:19.7,w:1.4,d:2.2,h:24,visible:false}];
+  const restored = new WorldScene();
+  assert.equal(restored.restoreEditorState(payload), true);
+  const house = restored.buildings[0];
+  assert.equal(house.w,1);
+  assert.equal(house.d,2);
+  assert.equal(house.x,18);
+  assert.equal(house.y,19.5);
+  assert.equal(house.visible,false);
+  assert.equal(house.assetId,"abraka_bungalow_01");
+});
+
+test("generated houses occupy grass cells and have grid-aligned dimensions", () => {
+  const world = new WorldScene();
+  for (const building of world.buildings) {
+    assert.equal(Number.isInteger(building.w),true);
+    assert.equal(Number.isInteger(building.d),true);
+    for (const cell of world.buildingFootprintCells(building.x,building.y,building.w,building.d)) assert.equal(world.tileAt(cell.x,cell.y),"grass");
+  }
 });
