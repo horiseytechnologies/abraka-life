@@ -82,7 +82,7 @@ export class IsometricRenderer {
     this.polygon(this.tileCorners(x, y), fill);
   }
 
-  drawRegisteredSprite(assetId, ground, animationName = "anim_idle", direction = "south") {
+  drawRegisteredSprite(assetId, ground, animationName = "anim_idle", direction = "south", opacityMultiplier = 1) {
     const asset = this.assetLoader?.get(assetId);
     const image = this.assetLoader?.getImage(assetId, (asset?.animations?.[animationName]?.directions?.[direction] || {}).spriteSheet);
     if (!asset || !image) return false;
@@ -106,7 +106,7 @@ export class IsometricRenderer {
     const height = fh * scale;
     const ctx = this.ctx;
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, Number(asset.opacity ?? 1)));
+    ctx.globalAlpha = Math.max(0, Math.min(1, Number(asset.opacity ?? 1) * opacityMultiplier));
     if (asset.tint) ctx.filter = asset.tint;
     ctx.drawImage(image, sx, sy, fw, fh,
       ground.x + (Number(asset.offsetX) || 0) - width * (Number(asset.anchorX) ?? .5),
@@ -246,7 +246,7 @@ export class IsometricRenderer {
     ctx.fill();
   }
 
-  drawPlayer(player) {
+  drawPlayer(player, opacity = 1) {
     const ground = this.worldToScreen(player.x, player.y);
     const ctx = this.ctx;
 
@@ -256,7 +256,8 @@ export class IsometricRenderer {
     ctx.fill();
 
     // Registered artwork takes priority; keep procedural fallback until art is supplied.
-    if (this.drawRegisteredSprite(player.assetId || "player_default", ground, player.animationState || "anim_idle", player.direction || "south")) return;
+    if (this.drawRegisteredSprite(player.assetId || "player_default", ground, player.animationState || "anim_idle", player.direction || "south", opacity)) return;
+    ctx.save();ctx.globalAlpha=opacity;
     ctx.fillStyle = "#26364c";
     ctx.fillRect(ground.x - 6, ground.y - 23, 12, 18);
     ctx.fillStyle = "#d7a477";
@@ -268,6 +269,7 @@ export class IsometricRenderer {
     ctx.fillRect(ground.x + 1, ground.y - 6, 4, 6);
     ctx.fillStyle = "#e8d6ad";
     ctx.fillRect(ground.x - 7, ground.y - 23, 14, 3);
+    ctx.restore();
   }
 
   drawNPC(npc) {
@@ -338,21 +340,34 @@ export class IsometricRenderer {
       }
     }
 
+    const renderBuildings=world.buildings.map(building=>building.id===world.movingBuildingId&&world.buildingMovePreview?{...building,x:world.buildingMovePreview.x,y:world.buildingMovePreview.y}:building);
+    const playerGround=this.worldToScreen(player.x,player.y,camera);
+    const playerAsset=this.assetLoader?.get(player.assetId||"player_default");
+    const playerWidth=(Number(playerAsset?.frameWidth)||64)*(Number(playerAsset?.scale)||1);
+    const playerHeight=(Number(playerAsset?.frameHeight)||64)*(Number(playerAsset?.scale)||1);
+    const playerBox={left:playerGround.x-playerWidth*(Number(playerAsset?.anchorX)??.5),right:playerGround.x+playerWidth*(1-(Number(playerAsset?.anchorX)??.5)),top:playerGround.y-playerHeight*(Number(playerAsset?.anchorY)??.9),bottom:playerGround.y+playerHeight*(1-(Number(playerAsset?.anchorY)??.9))};
+    const playerOccluded=renderBuildings.some(building=>{
+      if(building.visible===false||(building.x+building.y)<=(player.x+player.y))return false;
+      const w=building.w||1,d=building.d||1,x=building.x-w/2,y=building.y-d/2,h=building.h||28;
+      const corners=[this.worldToScreen(x,y,camera),this.worldToScreen(x+w,y,camera),this.worldToScreen(x+w,y+d,camera),this.worldToScreen(x,y+d,camera)];
+      const left=Math.min(...corners.map(p=>p.x)),right=Math.max(...corners.map(p=>p.x)),top=Math.min(...corners.map(p=>p.y))-h,bottom=Math.max(...corners.map(p=>p.y));
+      return playerBox.right>left&&playerBox.left<right&&playerBox.bottom>top&&playerBox.top<bottom;
+    });
     const renderables = [
       ...world.trees,
-      ...world.buildings.map(building=>building.id===world.movingBuildingId&&world.buildingMovePreview?{...building,x:world.buildingMovePreview.x,y:world.buildingMovePreview.y}:building),
+      ...renderBuildings,
       ...(world.npcs||[]),
-      ...(world.editorEntities||[]),
-      { ...player, type: "player" }
+      ...(world.editorEntities||[])
     ].sort((a, b) => (a.x + a.y) - (b.x + b.y));
 
     for (const object of renderables) {
       if (object.type === "tree") this.drawTree(object);
       else if (object.type === "npc") this.drawNPC(object);
-      else if (object.type === "player") this.drawPlayer(player);
       else if (object.type === "editor_entity") this.drawEditorEntity(object);
       else this.drawBuilding(object);
     }
+    // Draw the player last at reduced opacity when a foreground building overlaps them.
+    this.drawPlayer(player,playerOccluded?.42:1);
 
     if(world.buildingMovePreview){
       const preview=world.buildingMovePreview;
