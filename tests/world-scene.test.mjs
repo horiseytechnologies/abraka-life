@@ -86,6 +86,8 @@ test("building footprints use exact isometric grid cells", () => {
 test("building placement rejects any road or water tile under the footprint", () => {
   const world = new WorldScene();
   world.mapCells = new Map();
+  world.buildings = [];
+  world.trees = [];
   for (let x=0;x<world.width;x++) for (let y=0;y<world.height;y++) world.mapCells.set(x+","+y,"grass");
   const spot = {x:20.5,y:20.5};
   assert.equal(world.canPlaceBuilding(spot.x,spot.y,2,2), true);
