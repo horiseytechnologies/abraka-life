@@ -50,3 +50,14 @@
 .object-details label{display:grid;gap:5px;color:#aebcae;font-size:8px;font-weight:800;letter-spacing:.08em}
 .object-details input{width:100%;height:32px;padding:6px 8px;border:1px solid #64745f;border-radius:6px;background:#101b16;color:#f4f0e5;font:11px ui-monospace,monospace}
 #object-rename{min-height:30px;padding:0 10px;border:1px solid #827b5a;border-radius:6px;background:#d2c69b;color:#1b241d;font-size:9px;font-weight:850}
+
+/* Building move controls: explicit grid-step placement and confirmation. */
+.building-move-controls{position:absolute;left:18px;bottom:22px;z-index:20;display:grid;justify-items:center;gap:6px;padding:10px 11px;border:1px solid rgba(238,229,190,.34);border-radius:12px;background:rgba(13,22,18,.96);box-shadow:0 12px 32px #0008;pointer-events:auto}
+.building-move-controls[hidden],.building-move-confirm[hidden]{display:none}
+.move-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:4px}
+.move-pad button{border:1px solid #8b916d;border-radius:7px;background:#26392d;color:#f4f0e5;font-size:22px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.move-pad button:active{background:#d2c69b;color:#1b241d;transform:scale(.96)}
+.move-pad-center{display:grid;place-items:center;color:#d7d0ad;font-size:8px;font-weight:900;letter-spacing:.12em}
+.building-move-controls>small{font-size:8px;letter-spacing:.08em;color:#c1c9b9}
+.building-move-confirm{position:absolute;z-index:25;transform:translate(-50%,-50%);width:38px;height:38px;border:2px solid #f7ffe9;border-radius:50%;background:#55a96b;color:#fff;font-size:25px;font-weight:900;line-height:1;box-shadow:0 3px 16px #000b;cursor:pointer;pointer-events:auto}
+@media(max-width:600px){.building-move-controls{left:10px;bottom:12px;padding:8px}.move-pad{grid-template-columns:repeat(3,38px);grid-template-rows:repeat(3,38px)}.building-move-confirm{width:36px;height:36px}}
