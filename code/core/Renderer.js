@@ -140,6 +140,7 @@ export class IsometricRenderer {
         nw.y > this.height + 160 || roofNW.y < -180) return;
 
     if(building.visible===false){
+      if(!this.editorMode)return;
       const ctx=this.ctx,selected=building.id===this.selectedBuildingId;
       ctx.save();
       ctx.beginPath();ctx.moveTo(nw.x,nw.y);ctx.lineTo(ne.x,ne.y);ctx.lineTo(se.x,se.y);ctx.lineTo(sw.x,sw.y);ctx.closePath();
@@ -188,7 +189,7 @@ export class IsometricRenderer {
     }
 
     // Selection stays on the ground footprint, whether the building uses art or a placeholder.
-    if (building.id === this.selectedBuildingId) {
+    if (this.editorMode && building.id === this.selectedBuildingId) {
       this.polygon([nw, ne, se, sw], "rgba(255,226,112,.18)", "#ffe270", 3);
       const ctx = this.ctx;
       ctx.save();
@@ -317,6 +318,7 @@ export class IsometricRenderer {
 
   render(world, player, camera) {
     this.camera = camera;
+    this.editorMode = Boolean(world.editorMode);
     this.selectedBuildingId = world.selectedBuildingId || null;
     const ctx = this.ctx;
     ctx.fillStyle = world.reality === "zombie" ? "#18231f" : "#a9c1b1";
