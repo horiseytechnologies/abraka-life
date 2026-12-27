@@ -22,6 +22,7 @@ export class WorldScene {
         if(rand()>.23){
           const px=x+1;
           const py=y+1;
+          if(this.tileAt(px,py)!=="grass")continue;
           const id=`building_${slug(z.name)}_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`;
           this.buildings.push({id,assetId:"building_default",type:"building",zone:slug(z.name),x:px,y:py,w:1,d:1,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false,visible:true});
         }
@@ -69,7 +70,7 @@ export class WorldScene {
     const key=Math.round(x)+","+Math.round(y);
     if(this.tileOverrides?.has(key))return this.tileOverrides.get(key);
     if(this.mapCells){
-      const kind=this.mapCells.get(`${Math.floor(x)},${Math.floor(y)}`);
+      const kind=this.mapCells.get(`${Math.round(x)},${Math.round(y)}`);
       return kind==="water"?"water":kind==="road"?"road":kind==="dirt"?"dirt":"grass";
     }
     if((x>74&&x<81&&y>3&&y<69)||(x>71&&x<78&&y>28&&y<36))return "water";
