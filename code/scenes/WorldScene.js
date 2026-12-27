@@ -29,8 +29,8 @@ export class WorldScene {
       }
     }
     const landmarks=[
-      {id:"building_landmark_delsu_main",x:43.5,y:35,w:4,d:3,h:68,label:"DELSU",roof:"#d6c18e"},
-      {id:"building_landmark_market",x:24.5,y:27.5,w:2,d:2,h:42,label:"MARKET",roof:"#b96f4c"},
+      {id:"building_landmark_delsu_main",x:43.5,y:34.5,w:4,d:3,h:68,label:"DELSU",roof:"#d6c18e"},
+      {id:"building_landmark_market",x:26.5,y:29.5,w:2,d:2,h:42,label:"MARKET",roof:"#b96f4c"},
       {id:"building_landmark_town_centre",x:65,y:33.5,w:3,d:2,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
     ];
     for(const b of landmarks)this.buildings.push({type:"building",assetId:"building_default",visible:true,...b});
@@ -39,6 +39,8 @@ export class WorldScene {
       this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,assetId:"tree_default",type:"tree",x:px,y:py,dead:false});
     }
     for(const z of zones)z.label=true;
+    const safeSpawn=this.findNearestWalkable(this.player.x,this.player.y);
+    if(safeSpawn){this.player.x=safeSpawn.x;this.player.y=safeSpawn.y;}
   }
   applyInterpretedMap(mapData){
     if(!mapData || mapData.schemaVersion!==1 || !mapData.dimensions || !Array.isArray(mapData.cells) || !Array.isArray(mapData.features)) {
