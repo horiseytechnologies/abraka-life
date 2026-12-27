@@ -340,7 +340,7 @@ export class IsometricRenderer {
       }
     }
 
-    const renderBuildings=world.buildings.map(building=>building.id===world.movingBuildingId&&world.buildingMovePreview?{...building,x:world.buildingMovePreview.x,y:world.buildingMovePreview.y}:building);
+    const renderBuildings=world.buildingsHidden?[]:world.buildings.map(building=>building.id===world.movingBuildingId&&world.buildingMovePreview?{...building,x:world.buildingMovePreview.x,y:world.buildingMovePreview.y}:building);
     const playerGround=this.worldToScreen(player.x,player.y,camera);
     const playerAsset=this.assetLoader?.get(player.assetId||"player_default");
     const playerWidth=(Number(playerAsset?.frameWidth)||64)*(Number(playerAsset?.scale)||1);
