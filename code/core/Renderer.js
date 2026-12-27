@@ -327,7 +327,7 @@ export class IsometricRenderer {
 
     const renderables = [
       ...world.trees,
-      ...world.buildings,
+      ...world.buildings.map(building=>building.id===world.movingBuildingId&&world.buildingMovePreview?{...building,x:world.buildingMovePreview.x,y:world.buildingMovePreview.y}:building),
       ...(world.npcs||[]),
       ...(world.editorEntities||[]),
       { ...player, type: "player" }
