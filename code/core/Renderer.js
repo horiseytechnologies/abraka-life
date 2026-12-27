@@ -139,6 +139,17 @@ export class IsometricRenderer {
     if (se.x < -120 || sw.x > this.width + 120 ||
         nw.y > this.height + 160 || roofNW.y < -180) return;
 
+    if(building.visible===false){
+      const ctx=this.ctx,selected=building.id===this.selectedBuildingId;
+      ctx.save();
+      ctx.beginPath();ctx.moveTo(nw.x,nw.y);ctx.lineTo(ne.x,ne.y);ctx.lineTo(se.x,se.y);ctx.lineTo(sw.x,sw.y);ctx.closePath();
+      ctx.fillStyle=selected?"rgba(255,226,112,.10)":"rgba(15,24,18,.025)";ctx.fill();
+      ctx.setLineDash(selected?[]:[6,4]);ctx.strokeStyle=selected?"#ffe270":"rgba(245,238,194,.82)";
+      ctx.lineWidth=selected?3:2;ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#fff0c2";ctx.font="700 9px system-ui";ctx.textAlign="center";ctx.shadowColor="#101713";ctx.shadowBlur=5;
+      ctx.fillText("HIDDEN · "+building.id,(nw.x+ne.x+se.x+sw.x)/4,(nw.y+ne.y+se.y+sw.y)/4+3);
+      ctx.restore();return;
+    }
     const worn = Boolean(building.worn);
     const frontLeft = worn ? "#655b50" : (building.wall || "#bd8d69");
     const frontRight = worn ? "#454b47" : (building.side || "#987057");
