@@ -20,19 +20,19 @@ export class WorldScene {
     for(const z of zones){
       for(let x=z.x;x<z.x+z.w;x+=3)for(let y=z.y;y<z.y+z.h;y+=3){
         if(rand()>.23){
-          const px=Number((x+rand()*.7).toFixed(3));
-          const py=Number((y+rand()*.7).toFixed(3));
+          const px=x+1;
+          const py=y+1;
           const id=`building_${slug(z.name)}_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`;
-          this.buildings.push({id,assetId:"building_default",type:"building",zone:slug(z.name),x:px,y:py,w:.9+rand()*.55,d:.8+rand()*.45,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false});
+          this.buildings.push({id,assetId:"building_default",type:"building",zone:slug(z.name),x:px,y:py,w:1,d:1,h:19+rand()*19,roof:["#bd7651","#9eaa8a","#d2b77f","#7b8f9d"][Math.floor(rand()*4)],worn:false,visible:true});
         }
       }
     }
     const landmarks=[
-      {id:"building_landmark_delsu_main",x:43,y:35,w:3.7,d:2.8,h:68,label:"DELSU",roof:"#d6c18e"},
-      {id:"building_landmark_market",x:24,y:27,w:2.4,d:1.7,h:42,label:"MARKET",roof:"#b96f4c"},
-      {id:"building_landmark_town_centre",x:65,y:33,w:2.5,d:1.7,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
+      {id:"building_landmark_delsu_main",x:43.5,y:35,w:4,d:3,h:68,label:"DELSU",roof:"#d6c18e"},
+      {id:"building_landmark_market",x:24.5,y:27.5,w:2,d:2,h:42,label:"MARKET",roof:"#b96f4c"},
+      {id:"building_landmark_town_centre",x:65,y:33.5,w:3,d:2,h:36,label:"TOWN CENTRE",roof:"#9eae8d"}
     ];
-    for(const b of landmarks)this.buildings.push({type:"building",assetId:"building_default",...b});
+    for(const b of landmarks)this.buildings.push({type:"building",assetId:"building_default",visible:true,...b});
     for(let x=5;x<82;x+=2)for(let y=5;y<67;y+=2)if(rand()>.87){
       const px=Number((x+rand()).toFixed(3)),py=Number((y+rand()).toFixed(3));
       this.trees.push({id:`tree_${String(x).padStart(2,"0")}_${String(y).padStart(2,"0")}`,assetId:"tree_default",type:"tree",x:px,y:py,dead:false});
@@ -66,7 +66,7 @@ export class WorldScene {
     return this;
   }
   tileAt(x,y){
-    const key=Math.floor(x)+","+Math.floor(y);
+    const key=Math.round(x)+","+Math.round(y);
     if(this.tileOverrides?.has(key))return this.tileOverrides.get(key);
     if(this.mapCells){
       const kind=this.mapCells.get(`${Math.floor(x)},${Math.floor(y)}`);
@@ -120,22 +120,42 @@ export class WorldScene {
     const npc=new NPC({id,name,assetId,x,y,behavior,speed});this.npcs.push(npc);return npc;
   }
   updateNPCs(dt){for(const npc of this.npcs)npc.update(dt,this.player,this);}
+  snapFootprintCenter(value,size,worldSize){
+    const dimension=Math.max(1,Math.round(Number(size)||1));
+    const offset=dimension%2===0?0.5:0;
+    const min=dimension/2-0.5;
+    const max=worldSize-dimension/2-0.5;
+    return Math.max(min,Math.min(max,Math.round(value-offset)+offset));
+  }
+  buildingFootprintCells(x,y,width,depth=width){
+    const left=x-width/2,right=x+width/2,top=y-depth/2,bottom=y+depth/2;
+    const minX=Math.floor(left-0.5)+1,maxX=Math.ceil(right+0.5)-1;
+    const minY=Math.floor(top-0.5)+1,maxY=Math.ceil(bottom+0.5)-1;
+    const cells=[];
+    for(let cellX=minX;cellX<=maxX;cellX++)for(let cellY=minY;cellY<=maxY;cellY++)cells.push({x:cellX,y:cellY});
+    return cells;
+  }
+  normalizeBuilding(building){
+    const w=Math.max(1,Math.round(Number(building.w)||1)),d=Math.max(1,Math.round(Number(building.d)||1));
+    return {...building,w,d,x:this.snapFootprintCenter(Number(building.x)||0,w,this.width),y:this.snapFootprintCenter(Number(building.y)||0,d,this.height),visible:building.visible!==false};
+  }
   canPlaceBuilding(x,y,width,depth=width,ignoreId=null){
-    if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(width)||!Number.isFinite(depth)||width<1||depth<1||!["grass","dirt"].includes(this.tileAt(x,y)))return false;
-    const halfW=width/2,halfD=depth/2;
-    if(this.buildings.some(b=>b.id!==ignoreId&&Math.abs(x-b.x)<halfW+(b.w||1)/2&&Math.abs(y-b.y)<halfD+(b.d||1)/2))return false;
-    if(this.trees.some(t=>Math.abs(x-t.x)<halfW+.4&&Math.abs(y-t.y)<halfD+.4))return false;
+    if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(width)||!Number.isFinite(depth)||width<1||depth<1)return false;
+    const cells=this.buildingFootprintCells(x,y,width,depth);
+    if(!cells.length||cells.some(cell=>cell.x<0||cell.y<0||cell.x>=this.width||cell.y>=this.height||this.tileAt(cell.x,cell.y)!=="grass"))return false;
+    const target=new Set(cells.map(cell=>cell.x+","+cell.y));
+    for(const building of this.buildings){if(building.id===ignoreId)continue;for(const cell of this.buildingFootprintCells(building.x,building.y,building.w||1,building.d||1))if(target.has(cell.x+","+cell.y))return false;}
+    for(const tree of this.trees)if(target.has(Math.round(tree.x)+","+Math.round(tree.y)))return false;
     return true;
   }
   addBuilding(x,y,size){
+    x=this.snapFootprintCenter(x,size,this.width);
+    y=this.snapFootprintCenter(y,size,this.height);
     if(!this.canPlaceBuilding(x,y,size,size))return null;
     const id="building_player_"+Math.random().toString(36).slice(2,10);
-    const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING"};
+    const b={id,assetId:"building_default",assetFolder:"assets/environments/buildings/exterior/"+id+"/",type:"building",zone:"player_placed",x,y,w:size,d:size,h:Math.max(22,size*8),roof:"#c8b783",wall:"#bd8d69",side:"#987057",worn:this.reality==="zombie",label:"NEW BUILDING",visible:true};
     this.buildings.push(b);
-    if(this.isBlocked(this.player.x,this.player.y)){
-      const safe=this.findNearestWalkable(this.player.x,this.player.y);
-      if(safe){this.player.x=safe.x;this.player.y=safe.y;}
-    }
+    if(this.isBlocked(this.player.x,this.player.y)){const safe=this.findNearestWalkable(this.player.x,this.player.y);if(safe){this.player.x=safe.x;this.player.y=safe.y;}}
     return b;
   }
   addTree(x,y){
@@ -178,7 +198,7 @@ export class WorldScene {
 
     this.width=Math.max(this.width,Math.floor(width));
     this.height=Math.max(this.height,Math.floor(height));
-    this.buildings=data.buildings.map(object=>({...object}));
+    this.buildings=data.buildings.map(object=>this.normalizeBuilding(object));
     this.trees=data.trees.map(object=>({...object}));
     this.editorEntities=(data.editorEntities||[]).map(object=>({...object}));
     this.npcs=(data.npcs||[]).map(npc=>new NPC(npc));
