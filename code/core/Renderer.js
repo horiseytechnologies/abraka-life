@@ -345,7 +345,9 @@ export class IsometricRenderer {
     const playerAsset=this.assetLoader?.get(player.assetId||"player_default");
     const playerWidth=(Number(playerAsset?.frameWidth)||64)*(Number(playerAsset?.scale)||1);
     const playerHeight=(Number(playerAsset?.frameHeight)||64)*(Number(playerAsset?.scale)||1);
-    const playerBox={left:playerGround.x-playerWidth*(Number(playerAsset?.anchorX)??.5),right:playerGround.x+playerWidth*(1-(Number(playerAsset?.anchorX)??.5)),top:playerGround.y-playerHeight*(Number(playerAsset?.anchorY)??.9),bottom:playerGround.y+playerHeight*(1-(Number(playerAsset?.anchorY)??.9))};
+    const playerAnchorX=Number.isFinite(Number(playerAsset?.anchorX))?Number(playerAsset.anchorX):.5;
+    const playerAnchorY=Number.isFinite(Number(playerAsset?.anchorY))?Number(playerAsset.anchorY):.9;
+    const playerBox={left:playerGround.x-playerWidth*playerAnchorX,right:playerGround.x+playerWidth*(1-playerAnchorX),top:playerGround.y-playerHeight*playerAnchorY,bottom:playerGround.y+playerHeight*(1-playerAnchorY)};
     const playerOccluded=renderBuildings.some(building=>{
       if(building.visible===false||(building.x+building.y)<=(player.x+player.y))return false;
       const w=building.w||1,d=building.d||1,x=building.x-w/2,y=building.y-d/2,h=building.h||28;
@@ -367,7 +369,7 @@ export class IsometricRenderer {
       else this.drawBuilding(object);
     }
     // Draw the player last at reduced opacity when a foreground building overlaps them.
-    this.drawPlayer(player,playerOccluded?.42:1);
+    this.drawPlayer(player,playerOccluded ? .42 : 1);
 
     if(world.buildingMovePreview){
       const preview=world.buildingMovePreview;
