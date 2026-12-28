@@ -7,7 +7,7 @@ export class WorldScene {
   constructor(){
     this.width=88;this.height=72;this.reality="normal";this.player=new Player(43,33);
     this.buildings=[];this.trees=[];this.npcs=[];this.editorEntities=[];this.roads=[];this.tileOverrides=new Map();this.npcSequence=0;
-    this.makeTown();
+    this.zones=[]; // Empty grassland baseline for manual world construction.
   }
   makeTown(){
     let seed=1729;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
@@ -75,10 +75,7 @@ export class WorldScene {
       const kind=this.mapCells.get(`${Math.round(x)},${Math.round(y)}`);
       return kind==="water"?"water":kind==="road"?"road":kind==="dirt"?"dirt":"grass";
     }
-    if((x>74&&x<81&&y>3&&y<69)||(x>71&&x<78&&y>28&&y<36))return "water";
-    const mainRoad=(Math.abs(y-25)<1.1)||(Math.abs(x-31)<1.1)||(Math.abs(y-48)<.8)||(Math.abs(x-57)<.8);
-    const branchRoad=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);
-    return mainRoad||branchRoad?"road":"grass";
+    return "grass";
   }
   isBlocked(x,y,radius=.25,ignoreId=null){
     if(!Number.isFinite(x)||!Number.isFinite(y)||x<.5||y<.5||x>this.width-.5||y>this.height-.5)return true;
