@@ -43,37 +43,77 @@ export class WorldScene {
     if(safeSpawn){this.player.x=safeSpawn.x;this.player.y=safeSpawn.y;}
   }
   applyInterpretedMap(mapData){
-    if(!mapData || mapData.schemaVersion!==1 || !mapData.dimensions || !Array.isArray(mapData.cells) || !Array.isArray(mapData.features)) {
-      throw new Error("Unsupported or invalid interpreted map data.");
+    if(!mapData || ![1,2].includes(mapData.schemaVersion) || !mapData.dimensions || !Array.isArray(mapData.cells) || !Array.isArray(mapData.features)) {
+      throw new Error("Unsupported or invalid Abraka Life world map.");
     }
-    this.width=mapData.dimensions.width;
-    this.height=mapData.dimensions.height;
-    this.mapCells=new Map(mapData.cells.map(cell=>[`${cell.x},${cell.y}`,cell.kind]));
-    this.buildings=[];
-    this.trees=[];
-    this.zones=[];
+    const width=Number(mapData.dimensions.width),height=Number(mapData.dimensions.height);
+    if(!Number.isInteger(width)||!Number.isInteger(height)||width<8||height<8||width>300||height>300) {
+      throw new Error("World map dimensions must be whole numbers between 8 and 300.");
+    }
+    const cellMap=new Map();
+    for(const cell of mapData.cells){
+      if(!Number.isInteger(cell.x)||!Number.isInteger(cell.y)||cell.x<0||cell.y<0||cell.x>=width||cell.y>=height||typeof cell.kind!=="string") {
+        throw new Error("World map contains an invalid tile.");
+      }
+      cellMap.set(`${cell.x},${cell.y}`,{kind:cell.kind,layer:cell.layer||"terrain"});
+    }
+    const ids=new Set();
     for(const feature of mapData.features){
-      if(feature.kind==="building" || feature.kind==="landmark"){
-        this.buildings.push({
-          id:feature.id,assetId:feature.assetId||"building_default",type:"building",
-          x:feature.center?.x ?? feature.x+feature.w/2,
-          y:feature.center?.y ?? feature.y+feature.h/2,
-          w:Math.max(.6,feature.w),d:Math.max(.6,feature.h),h:feature.kind==="landmark"?44:26,
-          label:feature.kind==="landmark"?feature.label:undefined,worn:false
-        });
-      } else if(feature.kind==="vegetation"){
-        this.trees.push({id:feature.id,assetId:"tree_default",type:"tree",x:feature.center?.x ?? feature.x,y:feature.center?.y ?? feature.y,dead:false});
+      if(!feature.id||ids.has(feature.id))throw new Error("World map feature IDs must be unique.");
+      ids.add(feature.id);
+      if(!Number.isInteger(feature.x)||!Number.isInteger(feature.y)||!Number.isInteger(feature.w)||!Number.isInteger(feature.h)||feature.x<0||feature.y<0||feature.w<1||feature.h<1||feature.x+feature.w>width||feature.y+feature.h>height) {
+        throw new Error("World map contains an invalid object footprint: "+feature.id);
       }
     }
-    this.importedMapMetadata=mapData.source||{};
+    this.width=width;
+    this.height=height;
+    this.mapCells=cellMap;
+    this.buildings=[];
+    this.trees=[];
+    this.editorEntities=[];
+    this.zones=[];
+    this.importedFeatures=mapData.features.map(feature=>({...feature}));
+    for(const feature of mapData.features){
+      const category=feature.category||"";
+      const isLegacyBuilding=mapData.schemaVersion===1&&(feature.kind==="building"||feature.kind==="landmark");
+      const isLegacyNature=mapData.schemaVersion===1&&feature.kind==="vegetation";
+      const centerX=feature.x+(feature.w-1)/2;
+      const centerY=feature.y+(feature.h-1)/2;
+      if(category==="buildings"||category==="landmarks"||isLegacyBuilding){
+        this.buildings.push({
+          id:feature.id,assetId:feature.assetId||"building_default",type:"building",
+          x:centerX,y:centerY,w:Math.max(.6,feature.w),d:Math.max(.6,feature.h),
+          h:category==="landmarks"||feature.kind==="landmark"?44:26,
+          label:category==="landmarks"||feature.kind==="landmark"?feature.name:undefined,
+          name:feature.name,worn:false,visible:true
+        });
+      } else if(category==="nature"||isLegacyNature){
+        this.trees.push({id:feature.id,assetId:feature.assetId||"tree_default",type:"tree",x:centerX,y:centerY,dead:false,name:feature.name});
+      } else if(category==="vehicles"){
+        this.editorEntities.push({id:feature.id,assetId:feature.assetId||"vehicle_default",type:"editor_entity",entityType:"vehicle",x:centerX,y:centerY,name:feature.name});
+      } else if(category==="infrastructure"){
+        this.editorEntities.push({id:feature.id,assetId:feature.assetId||"obstacle_default",type:"editor_entity",entityType:"obstacle",x:centerX,y:centerY,name:feature.name});
+      }
+    }
+    this.importedMapMetadata={...(mapData.source||{}),schemaVersion:mapData.schemaVersion,mapName:mapData.mapName||"Abraka World Draft",layers:mapData.layers||[]};
+    this.player.x=Math.max(.5,Math.min(this.width-.5,this.player.x));
+    this.player.y=Math.max(.5,Math.min(this.height-.5,this.player.y));
+    const safeSpawn=this.findNearestWalkable(this.player.x,this.player.y);
+    if(safeSpawn){this.player.x=safeSpawn.x;this.player.y=safeSpawn.y;}
     return this;
   }
   tileAt(x,y){
     const key=Math.round(x)+","+Math.round(y);
     if(this.tileOverrides?.has(key))return this.tileOverrides.get(key);
     if(this.mapCells){
-      const kind=this.mapCells.get(`${Math.round(x)},${Math.round(y)}`);
-      return kind==="water"?"water":kind==="road"?"road":kind==="dirt"?"dirt":"grass";
+      const cell=this.mapCells.get(key);
+      if(!cell)return "grass";
+      const kind=typeof cell==="string"?cell:cell.kind;
+      const layer=typeof cell==="string"?"terrain":cell.layer;
+      if(layer==="water"||/^(water|river|stream|canal|lake|pond|swamp|drainage|culvert)/.test(kind))return "water";
+      if(layer==="roads"||/^(road|highway|footpath|parking|bus_stop|taxi_rank|motor_park|roundabout|bridge)/.test(kind))return "road";
+      if(/^(dirt|mud|sand|rock|cliff|beach|laterite)/.test(kind))return "dirt";
+      return "grass";
     }
     return "grass";
   }
