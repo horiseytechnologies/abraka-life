@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "collection": "abraka-flat-building-assets",
+  "view": "top-down orthographic",
+  "assets": [
+    {
+      "id": "house-bungalow-red-roof",
+      "name": "Bungalow with red roof",
+      "category": "buildings",
+      "footprint": "2x2",
+      "file": "assets/flat/buildings/house-bungalow-red-roof.png",
+      "source": "Leonardo AI generated asset sheet; cropped to individual PNG"
+    },
+    {
+      "id": "house-bungalow-security-post",
+      "name": "Bungalow with attached security post",
+      "category": "buildings",
+      "footprint": "2x2",
+      "file": "assets/flat/buildings/house-bungalow-security-post.png",
+      "source": "Leonardo AI generated asset sheet; cropped to individual PNG"
+    },
+    {
+      "id": "building-apartment-block",
+      "name": "Apartment block",
+      "category": "buildings",
+      "footprint": "4x4",
+      "file": "assets/flat/buildings/building-apartment-block.png",
+      "source": "Leonardo AI generated asset sheet; cropped to individual PNG"
+    }
+  ]
+}
