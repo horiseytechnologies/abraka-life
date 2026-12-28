@@ -21,6 +21,20 @@
       "generationId": "1f202b9a-691b-6940-a176-6934cd2e8517",
       "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9a-691b-6940-a176-6934cd2e8517/canva/craft-1-fast_A_clean_professional_FLAT_TOP-DOWN_ORTHOGRAPHIC_2D_GAME_ASSET_SHEET_for_the_map_-0.jpg",
       "status": "generated_reference_pending_review"
+    },
+    {
+      "id": "flat_building_atlas_reference_01",
+      "category": "buildings",
+      "generationId": "1f202b9a-691b-6940-a176-6934cd2e8517",
+      "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9a-691b-6940-a176-6934cd2e8517/canva/craft-1-fast_A_clean_professional_FLAT_TOP-DOWN_ORTHOGRAPHIC_2D_GAME_ASSET_SHEET_for_the_map_-0.jpg",
+      "status": "generated_reference_pending_review"
+    },
+    {
+      "id": "flat_vegetation_atlas_reference_01",
+      "category": "nature",
+      "generationId": "1f202b9c-8581-6dd0-b02f-41160ee65576",
+      "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9c-8581-6dd0-b02f-41160ee65576/canva/craft-1-fast_Flat_orthographic_straight-down_2D_game_asset_atlas_for_a_Nigerian_town_map_edit-0.jpg",
+      "status": "generated_reference_pending_review"
     }
   ],
   "rules": {
