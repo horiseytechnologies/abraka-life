@@ -154,7 +154,8 @@ export class IsometricRenderer {
     const worn = Boolean(building.worn);
     const frontLeft = worn ? "#655b50" : (building.wall || "#bd8d69");
     const frontRight = worn ? "#454b47" : (building.side || "#987057");
-    const roofColor = worn ? "#55594f" : (building.roof || "#c8b783");
+    const assetKey = String(building.assetId || "").toLowerCase();
+    const roofColor = worn ? "#55594f" : (building.roof || (assetKey.includes("red-roof") || assetKey.includes("security-post") ? "#a94736" : assetKey.includes("apartment") ? "#a9a18b" : "#c8b783"));
     const spriteDrawn = this.drawRegisteredSprite(
       building.assetId || "building_default",
       this.worldToScreen(building.x, building.y),
@@ -185,6 +186,20 @@ export class IsometricRenderer {
         { x: doorBottom.x + 5, y: doorBottom.y },
         { x: doorBottom.x - 5, y: doorBottom.y }
       ], "#46545b");
+
+      // A distinct small guard kiosk is drawn for the security-post bungalow
+      // while dedicated isometric artwork is still being produced.
+      if (assetKey.includes("security-post")) {
+        const gx = x + width * 0.58, gy = y + depth * 0.56, gw = 0.34, gd = 0.34, gh = 9;
+        const a = this.worldToScreen(gx, gy), b = this.worldToScreen(gx + gw, gy);
+        const c = this.worldToScreen(gx + gw, gy + gd), d = this.worldToScreen(gx, gy + gd);
+        const liftGuard = p => ({ x: p.x, y: p.y - gh });
+        const ra = liftGuard(a), rb = liftGuard(b), rc = liftGuard(c), rd = liftGuard(d);
+        this.polygon([rd, rc, c, d], "#775846");
+        this.polygon([ra, rd, d, a], "#a17a5b");
+        this.polygon([rb, rc, c, b], "#684d3c");
+        this.polygon([ra, rb, rc, rd], "#8e3930", "#4d3029", 1);
+      }
       }
     }
 
