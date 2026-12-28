@@ -917,6 +917,45 @@
       "isometricArt": null,
       "status": "placeholder",
       "requiresNormalZombiePair": false
+    },
+    {
+      "id": "house-bungalow-red-roof",
+      "name": "Bungalow with red roof",
+      "category": "buildings",
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "flatArt": "assets/flat/buildings/house-bungalow-red-roof.png",
+      "isometricArt": null,
+      "status": "flat-art-available",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "house-bungalow-security-post",
+      "name": "Bungalow with attached security post",
+      "category": "buildings",
+      "footprint": {
+        "width": 2,
+        "height": 2
+      },
+      "flatArt": "assets/flat/buildings/house-bungalow-security-post.png",
+      "isometricArt": null,
+      "status": "flat-art-available",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "building-apartment-block",
+      "name": "Apartment block",
+      "category": "buildings",
+      "footprint": {
+        "width": 4,
+        "height": 4
+      },
+      "flatArt": "assets/flat/buildings/building-apartment-block.png",
+      "isometricArt": null,
+      "status": "flat-art-available",
+      "requiresNormalZombiePair": true
     }
   ]
 }
