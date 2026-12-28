@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://abraka-life.vercel.app/schemas/abraka-world-map.schema.json",
+  "title": "Abraka Life World Map Export",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "project",
+    "mapName",
+    "coordinateSystem",
+    "dimensions",
+    "layers",
+    "cells",
+    "features",
+    "customAssets",
+    "reviewRequired"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "project": {
+      "const": "Abraka Life"
+    },
+    "mapName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinateSystem": {
+      "const": "flat-grid-to-isometric"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "tileWidth",
+        "tileHeight"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 300
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 300
+        },
+        "tileWidth": {
+          "const": 64
+        },
+        "tileHeight": {
+          "const": 32
+        }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "visible",
+          "locked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "kind",
+          "layer"
+        ],
+        "properties": {
+          "x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "assetId",
+          "category",
+          "x",
+          "y",
+          "w",
+          "h",
+          "layer",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "assetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "layer": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "customAssets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "path",
+          "format",
+          "status",
+          "isometricCounterpartRequired"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "isometricCounterpartRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object"
+    },
+    "reviewRequired": {
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}
