@@ -28,6 +28,13 @@
       "generationId": "1f202b9c-8581-6dd0-b02f-41160ee65576",
       "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9c-8581-6dd0-b02f-41160ee65576/canva/craft-1-fast_Flat_orthographic_straight-down_2D_game_asset_atlas_for_a_Nigerian_town_map_edit-0.jpg",
       "status": "generated_reference_pending_review"
+    },
+    {
+      "id": "flat_vehicles_infrastructure_atlas_reference_01",
+      "category": "vehicles_and_infrastructure",
+      "generationId": "1f202b9d-e872-61f0-99b3-6ff6f4cc16e9",
+      "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9d-e872-61f0-99b3-6ff6f4cc16e9/canva/craft-1-fast_A_clean_flat_overhead_orthographic_2D_game_asset_atlas_for_a_Nigerian_town_map_e-0.jpg",
+      "status": "generated_reference_pending_review"
     }
   ],
   "rules": {
