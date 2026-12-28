@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abraka Life | Flat Map Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#19231e;--line:#334239;--text:#f1f0e6;--muted:#a7b3a6;--accent:#d8c99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+header{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:17px;letter-spacing:.08em;margin:0}header small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;margin-top:5px}
+main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;padding:14px;max-width:1700px;margin:auto}.panel,.board-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.panel h2{font-size:11px;letter-spacing:.13em;margin:0 0 12px;color:var(--accent)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}button,select{background:#24332a;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px;font-weight:650;cursor:pointer}button.active,button.primary{background:var(--accent);color:#1d251d;border-color:var(--accent)}button:disabled{opacity:.4;cursor:not-allowed}
+.legend{display:grid;gap:7px;margin:12px 0}.legend div{display:flex;align-items:center;gap:8px;font-size:11px;color:#d9dfd5}.swatch{width:15px;height:15px;border-radius:3px;border:1px solid #ffffff33}
+.field{display:grid;gap:6px;margin:12px 0;color:var(--muted);font-size:11px}.field select{width:100%}.actions{display:grid;gap:7px;margin-top:14px}.hint{font-size:10px;color:var(--muted);line-height:1.5}.board-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.stats{font-size:11px;color:var(--muted)}.board-scroll{overflow:auto;background:#0c120e;border:1px solid var(--line);border-radius:8px;max-height:calc(100vh - 150px);padding:10px}canvas{display:block;image-rendering:pixelated;cursor:crosshair;touch-action:none}.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+@media(max-width:850px){main{grid-template-columns:1fr}.board-scroll{max-height:65vh}header{padding:14px}}
+</style></head>
+<body>
+<header><div><h1>ABRAKA LIFE / FLAT MAP BUILDER</h1><small>COLOUR-CODED WORLD BOARD · COORDINATE-LOCKED · ISOMETRIC PREVIEW DATA</small></div><span class="stats">WORLD GRID: 88 × 72 · 6,336 CELLS</span></header>
+<main>
+<aside class="panel">
+<h2>01 / DRAWING TOOLS</h2>
+<div class="tools" id="tools">
+<button class="active" data-tool="grass">GROUND</button><button data-tool="road">ROAD</button>
+<button data-tool="water">WATER</button><button data-tool="dirt">DIRT</button>
+<button data-tool="building">BUILDING</button><button data-tool="landmark">LANDMARK</button>
+<button data-tool="vegetation">VEGETATION</button><button data-tool="blocked">BLOCKED</button>
+<button data-tool="erase">ERASER</button><button data-tool="inspect">INSPECT</button>
+</div>
+<div class="field">BUILDING SIZE<select id="size"><option value="1">1 × 1</option><option value="2" selected>2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="6">6 × 6</option><option value="8">8 × 8</option></select></div>
+<div class="field">BUILDING HEIGHT<select id="height"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="tall">Tall</option><option value="tower">Tower</option></select></div>
+<h2 style="margin-top:20px">02 / COLOUR KEY</h2>
+<div class="legend">
+<div><i class="swatch" style="background:#72b36b"></i>Open ground / grass</div>
+<div><i class="swatch" style="background:#777777"></i>Roads</div>
+<div><i class="swatch" style="background:#2789c7"></i>River / water</div>
+<div><i class="swatch" style="background:#8b8067"></i>Dirt / bare land</div>
+<div><i class="swatch" style="background:#b87945"></i>Buildings</div>
+<div><i class="swatch" style="background:#e5c84b"></i>Landmarks</div>
+<div><i class="swatch" style="background:#24613b"></i>Vegetation</div>
+<div><i class="swatch" style="background:#b94a48"></i>Restricted / blocked</div>
+</div>
+<p class="hint">Choose a tool, then paint cells on the board. For buildings and landmarks, click the cell where the footprint should be placed. Every cell keeps its exact X/Y coordinate.</p>
+<div class="actions"><button class="primary" id="export">EXPORT WORLD MAP JSON</button><button id="import">IMPORT WORLD MAP JSON</button><input id="file" type="file" accept="application/json" hidden><button id="reset">RESET TO CURRENT LAND</button><button id="back">BACK TO ABRAKA LIFE</button></div>
+<p class="hint" id="status">Ready. Your edits stay in this browser until exported.</p>
+</aside>
+<section class="board-wrap">
+<div class="board-head"><b>03 / FLAT WORLD BOARD</b><span class="stats" id="coords">Select a cell to see its coordinates.</span></div>
+<div class="board-scroll"><canvas id="board"></canvas></div>
+<div class="footer"><span id="count">6,336 cells · 88 × 72</span><span>Scroll to view the full landmass. Each square is one world tile.</span></div>
+</section>
+</main>
+<script>
+const W0=88,H0=72,cell=12,canvas=document.getElementById('board'),ctx=canvas.getContext('2d');
+const colors={grass:'#72b36b',road:'#777777',water:'#2789c7',dirt:'#8b8067',building:'#b87945',landmark:'#e5c84b',vegetation:'#24613b',blocked:'#b94a48'};
+let width=W0,height=H0,terrain=new Map(),features=[],tool='grass',pointerDown=false;
+const key=(x,y)=>x+','+y,inside=(x,y)=>x>=0&&y>=0&&x<width&&y<height;
+function initial(){width=W0;height=H0;terrain.clear();features=[];for(let y=0;y<height;y++)for(let x=0;x<width;x++){let kind='grass';if((x>74&&x<81&&y>3&&y<69)||(x>71&&x<78&&y>28&&y<36))kind='water';const main=Math.abs(y-25)<1.1||Math.abs(x-31)<1.1||Math.abs(y-48)<.8||Math.abs(x-57)<.8;const branch=(x>8&&x<74&&y%9<1.2)||(y>8&&y<64&&x%12<1.1);if(kind!=='water'&&(main||branch))kind='road';terrain.set(key(x,y),kind)}}
+function draw(){canvas.width=width*cell;canvas.height=height*cell;ctx.fillStyle='#18231c';ctx.fillRect(0,0,canvas.width,canvas.height);for(let y=0;y<height;y++)for(let x=0;x<width;x++){ctx.fillStyle=colors[terrain.get(key(x,y))||'grass'];ctx.fillRect(x*cell,y*cell,cell,cell);ctx.strokeStyle='rgba(12,20,14,.3)';ctx.strokeRect(x*cell,y*cell,cell,cell)}for(const f of features){ctx.fillStyle=colors[f.kind];ctx.fillRect(f.x*cell,f.y*cell,f.w*cell,f.h*cell);ctx.strokeStyle='#f6edc5';ctx.lineWidth=1.5;ctx.strokeRect(f.x*cell+1,f.y*cell+1,f.w*cell-2,f.h*cell-2);ctx.fillStyle='#fff';ctx.font='9px system-ui';ctx.fillText(f.id.slice(0,12),f.x*cell+2,f.y*cell+10)}document.getElementById('count').textContent=width*height+' cells · '+width+' × '+height}
+function coords(e){const r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*canvas.width/r.width/cell),y=Math.floor((e.clientY-r.top)*canvas.height/r.height/cell);return{x,y}}
+function paint(e){const p=coords(e);if(!inside(p.x,p.y))return;document.getElementById('coords').textContent='X: '+p.x+' · Y: '+p.y; if(tool==='inspect'){const f=features.find(v=>p.x>=v.x&&p.x<v.x+v.w&&p.y>=v.y&&p.y<v.y+v.h);document.getElementById('status').textContent=f?f.id+' · '+f.kind+' · '+f.w+'×'+f.h:'Tile '+p.x+','+p.y+' · '+(terrain.get(key(p.x,p.y))||'grass');return}if(['building','landmark','vegetation'].includes(tool)){if(features.some(f=>p.x>=f.x&&p.x<f.x+f.w&&p.y>=f.y&&p.y<f.y+f.h))return;const s=tool==='vegetation'?1:Number(document.getElementById('size').value);const w=Math.min(s,width-p.x),h=Math.min(s,height-p.y);const id=tool+'_'+String(p.x).padStart(3,'0')+'_'+String(p.y).padStart(3,'0');features=features.filter(f=>f.id!==id);features.push({id,kind:tool,x:p.x,y:p.y,w,h,center:{x:p.x+w/2,y:p.y+h/2},heightStyle:document.getElementById('height').value});for(let yy=p.y;yy<p.y+h;yy++)for(let xx=p.x;xx<p.x+w;xx++)terrain.set(key(xx,yy),tool);draw();return}terrain.set(key(p.x,p.y),tool==='erase'?'grass':tool);features=features.filter(f=>!(p.x>=f.x&&p.x<f.x+f.w&&p.y>=f.y&&p.y<f.y+f.h));draw()}
+canvas.addEventListener('pointerdown',e=>{pointerDown=true;canvas.setPointerCapture(e.pointerId);paint(e)});canvas.addEventListener('pointermove',e=>{if(pointerDown&&['grass','road','water','dirt','blocked','erase'].includes(tool))paint(e)});canvas.addEventListener('pointerup',()=>pointerDown=false);canvas.addEventListener('pointercancel',()=>pointerDown=false);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(v=>v.classList.toggle('active',v===b));document.getElementById('status').textContent='Selected tool: '+tool.toUpperCase()}));
+function exportData(){const cells=[];for(let y=0;y<height;y++)for(let x=0;x<width;x++){const kind=terrain.get(key(x,y))||'grass';if(kind!=='grass')cells.push({x,y,kind})}const payload={schemaVersion:1,coordinateSystem:'isometric-world-grid',dimensions:{width,height},source:{editor:'Abraka Life Flat Map Builder',cellSize:1,reviewRequired:true},palette:Object.entries(colors).map(([kind,color])=>({kind,color})),cells,features:features.map(f=>({...f,assetId:['building','landmark'].includes(f.kind)?f.id:undefined})),reviewRequired:true};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='world-map.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('status').textContent='Exported world-map.json. Review before placing it in data/maps/.'}
+document.getElementById('export').addEventListener('click',exportData);document.getElementById('reset').addEventListener('click',()=>{if(confirm('Reset the board to the current 88 × 72 procedural land layout? Your unsaved edits will be lost.')){initial();draw();document.getElementById('status').textContent='Restored the current procedural land layout.'}});document.getElementById('import').addEventListener('click',()=>document.getElementById('file').click());document.getElementById('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.schemaVersion!==1||!d.dimensions||!Array.isArray(d.cells)||!Array.isArray(d.features))throw Error('Unsupported map file');width=d.dimensions.width;height=d.dimensions.height;terrain.clear();for(const c of d.cells)terrain.set(key(c.x,c.y),c.kind);features=d.features;draw();document.getElementById('status').textContent='Imported '+width+' × '+height+' map.'}catch(err){document.getElementById('status').textContent='Import failed: '+err.message}});document.getElementById('back').addEventListener('click',()=>location.href='../index.html');
+initial();draw();
+</script></body></html>
