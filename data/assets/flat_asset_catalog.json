@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "project": "Abraka Life",
+  "purpose": "Flat overhead authoring assets for the World Map Workshop. These are not final isometric runtime sprites.",
+  "coordinateSystem": "flat-grid-to-isometric",
+  "tileSize": {
+    "width": 64,
+    "height": 32
+  },
+  "sourceAtlases": [
+    {
+      "id": "flat_terrain_atlas_reference_01",
+      "category": "terrain_and_transport",
+      "generationId": "1f202b95-3e9c-6020-b860-a0440669cdf3",
+      "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b95-3e9c-6020-b860-a0440669cdf3/canva/craft-1-fast_Create_a_production_reference_atlas_for_a_FLAT_OVERHEAD_world_map_editor_for_a_2-0.jpg",
+      "status": "generated_reference_pending_review"
+    },
+    {
+      "id": "flat_building_atlas_reference_01",
+      "category": "buildings",
+      "generationId": "1f202b9a-691b-6940-a176-6934cd2e8517",
+      "sourceUrl": "https://cdn.leonardo.ai/users/09e6bb0f-25a6-4287-bf1c-830a96da300c/generations/1f202b9a-691b-6940-a176-6934cd2e8517/canva/craft-1-fast_A_clean_professional_FLAT_TOP-DOWN_ORTHOGRAPHIC_2D_GAME_ASSET_SHEET_for_the_map_-0.jpg",
+      "status": "generated_reference_pending_review"
+    }
+  ],
+  "rules": {
+    "flatMapAssets": "Orthographic straight-down representation, used only in the map editor.",
+    "runtimeAssets": "Final game assets must be 2D isometric, with transparent backgrounds where appropriate, consistent anchors and footprints.",
+    "pairedWorlds": "Geographic instance IDs remain the same in Normal Abraka and Zombie Abraka. World-specific art variants are referenced by stable asset IDs.",
+    "identity": "An instanceId identifies a placement on the map. An assetId identifies reusable artwork. Never conflate them.",
+    "approval": "Generated reference atlases are not production-ready individual sprites until reviewed, separated, named, dimensioned and tested."
+  },
+  "assets": [
+    {
+      "id": "grass",
+      "name": "Grass",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "dark_grass",
+      "name": "Dark grass",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "dirt",
+      "name": "Dirt",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "mud",
+      "name": "Mud",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "beach",
+      "name": "Beach",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "marsh",
+      "name": "Marsh",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "farmland",
+      "name": "Farmland",
+      "category": "terrain",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_main",
+      "name": "Main road",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_secondary",
+      "name": "Secondary road",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_residential",
+      "name": "Residential road",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_narrow",
+      "name": "Narrow road",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_dirt",
+      "name": "Dirt road",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "footpath",
+      "name": "Footpath",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "highway",
+      "name": "Highway",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "parking",
+      "name": "Parking area",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bus_stop",
+      "name": "Bus stop",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "taxi_rank",
+      "name": "Taxi rank",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "motor_park",
+      "name": "Motor park",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "roundabout",
+      "name": "Roundabout",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "category": "roads",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "river",
+      "name": "River",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "stream",
+      "name": "Stream",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "canal",
+      "name": "Canal",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "pond",
+      "name": "Pond",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "swamp",
+      "name": "Swamp",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "drainage",
+      "name": "Drainage",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "culvert",
+      "name": "Culvert",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "riverbank",
+      "name": "Riverbank",
+      "category": "water",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "house",
+      "name": "Family bungalow",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "apartment",
+      "name": "Apartment block",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "shop",
+      "name": "Neighbourhood shop",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "market",
+      "name": "Open-air market",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "supermarket",
+      "name": "Supermarket",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "university",
+      "name": "University faculty",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "church",
+      "name": "Church",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "mosque",
+      "name": "Mosque",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "police_station",
+      "name": "Police station",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "fire_station",
+      "name": "Fire station",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "bank",
+      "name": "Bank",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "office",
+      "name": "Office",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "petrol_station",
+      "name": "Petrol station",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "bus_terminal",
+      "name": "Bus terminal",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "stadium",
+      "name": "Stadium",
+      "category": "buildings",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "palm_tree",
+      "name": "Palm tree",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "coconut_tree",
+      "name": "Coconut tree",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "mango_tree",
+      "name": "Mango tree",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "forest_tree",
+      "name": "Forest tree",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bush",
+      "name": "Bush",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "hedge",
+      "name": "Hedge",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "flower_bed",
+      "name": "Flower bed",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "farm_crop",
+      "name": "Farm crop",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "fallen_tree",
+      "name": "Fallen tree",
+      "category": "nature",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "electric_pole",
+      "name": "Electricity pole",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "transformer",
+      "name": "Transformer",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "streetlight",
+      "name": "Streetlight",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "water_tank",
+      "name": "Water tank",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "borehole",
+      "name": "Borehole",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "mast",
+      "name": "Communication mast",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "road_sign",
+      "name": "Road sign",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "traffic_light",
+      "name": "Traffic light",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bench",
+      "name": "Bench",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bus_shelter",
+      "name": "Bus shelter",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "public_toilet",
+      "name": "Public toilet",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "fence",
+      "name": "Fence",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "wall",
+      "name": "Wall",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "waste_bin",
+      "name": "Waste bin",
+      "category": "infrastructure",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "delsu_entrance",
+      "name": "DELSU entrance",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "faculty_building",
+      "name": "Faculty building",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "hostel",
+      "name": "Student hostel",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "admin_building",
+      "name": "Administration building",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "market_junction",
+      "name": "Market junction",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "town_square",
+      "name": "Town square",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "community_centre",
+      "name": "Community centre",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "bridge_landmark",
+      "name": "Bridge landmark",
+      "category": "landmarks",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": true
+    },
+    {
+      "id": "car",
+      "name": "Car",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "taxi",
+      "name": "Taxi",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "motorcycle",
+      "name": "Motorcycle",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "truck",
+      "name": "Truck",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "tricycle",
+      "name": "Tricycle",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "bicycle",
+      "name": "Bicycle",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "boat",
+      "name": "Boat",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    },
+    {
+      "id": "abandoned_vehicle",
+      "name": "Abandoned vehicle",
+      "category": "vehicles",
+      "flatArt": null,
+      "isometricArt": null,
+      "status": "placeholder",
+      "requiresNormalZombiePair": false
+    }
+  ]
+}
