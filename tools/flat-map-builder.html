@@ -27,19 +27,24 @@ main{display:grid;grid-template-columns:270px minmax(0,1fr) 245px;gap:10px;paddi
 <aside class="panel right">
 <div class="group inspector"><h2>06 / INSPECTOR</h2><div class="inspector-title" id="inspectTitle">Nothing selected</div><div class="field">NAME<input id="propName" placeholder="Object name"></div><div class="field">PERMANENT ID<input id="propId" placeholder="asset_instance_id"></div><div class="field">ASSET ID<input id="propAsset" placeholder="asset definition ID"></div><div class="field">WIDTH × HEIGHT<input id="propSize" placeholder="2 × 2"></div><div class="field">NOTES<input id="propNotes" placeholder="Optional notes"></div><div class="actions"><button id="applyProps">APPLY</button><button id="deleteSelected">DELETE</button></div><p class="small">IDs identify map instances. Asset IDs identify reusable artwork. Keep them separate.</p></div>
 <div class="group"><h2>07 / MAP SETTINGS</h2><div class="field">MAP NAME<input id="mapName" value="Abraka World Draft"></div><div class="field">WIDTH<input id="mapWidth" value="88" type="number" min="8" max="300"></div><div class="field">HEIGHT<input id="mapHeight" value="72" type="number" min="8" max="300"></div><button id="resize" class="wide">RESIZE WORLD</button><p class="small">Resizing preserves all objects that remain inside the new boundaries.</p></div>
-<div class="group"><h2>08 / ASSET PRODUCTION</h2><div class="field">ASSET CATEGORY<select id="assetCategory"><option>terrain</option><option>roads</option><option>buildings</option><option>nature</option><option>infrastructure</option><option>vehicles</option><option>characters</option><option>items</option></select></div><div class="field">NEW ASSET ID<input id="newAssetId" placeholder="e.g. abraka_mango_tree_01"></div><div class="field">DISPLAY NAME<input id="newAssetName" placeholder="Mango tree"></div><div class="field">ART FILE PATH<input id="newAssetPath" placeholder="assets/flat/nature/mango.png"></div><div class="actions"><button id="registerAsset">REGISTER ASSET</button><button id="exportRegistry">EXPORT REGISTRY</button></div><p class="small">Register generated artwork here after it has been checked. This creates a reusable asset definition, not a generated image.</p><div id="assetRegistryStatus" class="small">0 custom asset definitions</div></div>
-<div class="group"><h2>09 / ATLAS SLICER</h2>
-<div class="field">ATLAS ALREADY IN ASSETS/ALIAS<select id="atlasSource"><option value="">Choose an atlas from the repository…</option><option value="Building Atlas.jpg" data-prefix="building">Building Atlas.jpg</option><option value="Terrain and Road Atlas.jpg" data-prefix="terrain_road">Terrain and Road Atlas.jpg</option><option value="Vegetation Atlas.jpg" data-prefix="vegetation">Vegetation Atlas.jpg</option><option value="Vegetation and Infrastructure Atlas.jpg" data-prefix="vegetation_infrastructure">Vegetation and Infrastructure Atlas.jpg</option><option value="craft-1-fast_A_production-ready_2D_game_asset_atlas_exact_4_columns_by_4_rows_grid_16_DISTINC-0.jpg" data-prefix="extra_objects">Additional 16-object atlas</option></select></div>
-<button id="loadRepoAtlas" class="wide">LOAD SELECTED REPOSITORY ATLAS</button>
-<p class="small">Loads the original image directly from this project. No manual upload is needed.</p>
-<div class="field">OR UPLOAD ANOTHER ATLAS<input id="atlasFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
-<div class="actions"><label class="field">ROWS<input id="atlasRows" type="number" min="1" max="12" value="4"></label><label class="field">COLUMNS<input id="atlasCols" type="number" min="1" max="12" value="4"></label></div>
-<div class="field">CELL MARGIN (PX)<input id="atlasMargin" type="number" min="0" max="80" value="8"></div>
-<div class="field">FILENAME PREFIX<input id="atlasPrefix" value="abraka_asset"></div>
-<label class="layerrow"><input id="atlasRemoveBg" type="checkbox" checked> Remove connected plain background</label>
-<button id="sliceAtlas" class="wide" disabled>SLICE ATLAS INTO PNGS</button>
-<div id="atlasGallery" class="asset-list"></div>
-<p class="small">Upload a generated atlas, set its grid, and inspect each crop before saving. Crops are references until their backgrounds, edges, scale and IDs are approved.</p>
+<div class="group"><h2>08 / ADD YOUR OWN ARTWORK</h2>
+<p class="small">Upload one finished PNG per file to the matching folder in GitHub. The builder checks these folders and displays new artwork automatically. You do not need to register the image manually.</p>
+<ul class="small" style="padding-left:16px;line-height:1.8">
+<li><b>Ground:</b> assets/flat/terrain/</li>
+<li><b>Roads:</b> assets/flat/roads/</li>
+<li><b>Houses:</b> assets/flat/buildings/houses/</li>
+<li><b>Shops:</b> assets/flat/buildings/shops/</li>
+<li><b>Schools:</b> assets/flat/buildings/schools/</li>
+<li><b>Hospitals:</b> assets/flat/buildings/hospitals/</li>
+<li><b>Public buildings:</b> assets/flat/buildings/public-buildings/</li>
+<li><b>Trees and plants:</b> assets/flat/vegetation/</li>
+<li><b>Water:</b> assets/flat/water/</li>
+<li><b>Infrastructure:</b> assets/flat/infrastructure/</li>
+<li><b>Vehicles:</b> assets/flat/vehicles/</li>
+<li><b>Landmarks:</b> assets/flat/landmarks/</li>
+</ul>
+<button id="refreshAssets" class="wide">REFRESH GITHUB ASSET LIBRARY</button>
+<p class="small">Use clear filenames such as <b>bungalow-red-roof.png</b> or <b>palm-tree.png</b>. One PNG per asset. Do not upload atlas sheets here.</p>
 </div>
 </aside>
 </main>
@@ -81,6 +86,63 @@ const assetMeta={
 'house-bungalow-security-post':{footprint:2,label:'2 × 2'},
 'building-apartment-block':{footprint:4,label:'4 × 4'}
 };
+
+const folderByCategory={terrain:['terrain'],roads:['roads'],water:['water'],buildings:['buildings','buildings/houses','buildings/shops','buildings/schools','buildings/hospitals','buildings/public-buildings'],nature:['vegetation'],infrastructure:['infrastructure'],landmarks:['landmarks'],vehicles:['vehicles'],boundaries:[]};
+const repositoryAssets=[];
+function titleFromFilename(filename){return filename.replace(/\\.png$/i,'').replace(/[-_]+/g,' ').replace(/\\b\\w/g,c=>c.toUpperCase());}
+function categoryForFolder(folder){if(folder==='terrain')return'terrain';if(folder==='roads')return'roads';if(folder==='water')return'water';if(folder.startsWith('buildings'))return'buildings';if(folder==='vegetation')return'nature';if(folder==='infrastructure')return'infrastructure';if(folder==='landmarks')return'landmarks';if(folder==='vehicles')return'vehicles';return'';}
+function footprintForAsset(category,id){if(id==='building-apartment-block')return 4;if(category==='buildings')return 2;if(category==='nature')return 2;return 1;}
+async function loadRepositoryAssets(){
+ const status=document.getElementById('status');status.textContent='Checking the Abraka Life artwork folders on GitHub…';
+ const folders=[...new Set(Object.values(folderByCategory).flat())];
+ const found=[];
+ for(const folder of folders){
+  try{
+   const response=await fetch('https://api.github.com/repos/horiseytechnologies/abraka-life/contents/assets/flat/'+folder+'?ref=main');
+   if(!response.ok)continue;
+   const entries=await response.json();
+   for(const entry of entries){
+    if(entry.type!=='file'||!entry.name.toLowerCase().endsWith('.png'))continue;
+    const category=categoryForFolder(folder);if(!category)continue;
+    const id=entry.name.replace(/\\.png$/i,'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-');
+    const path='https://raw.githubusercontent.com/horiseytechnologies/abraka-life/main/'+entry.path;
+    found.push({id,name:titleFromFilename(entry.name),category,path,folder});
+   }
+  }catch(error){console.warn('Could not read asset folder',folder,error);}
+ }
+ repositoryAssets.splice(0,repositoryAssets.length,...found);
+ for(const asset of repositoryAssets){
+  assetArtPaths[asset.id]=asset.path;
+  const footprint=footprintForAsset(asset.category,asset.id);
+  assetMeta[asset.id]={footprint,label:footprint+' × '+footprint};
+  if(!assetImages.has(asset.id)){const img=new Image();img.decoding='async';img.onload=()=>draw();img.onerror=()=>console.warn('Asset image failed to load:',asset.path);img.src=asset.path;assetImages.set(asset.id,img);}
+ }
+ renderAssets();draw();
+ status.textContent=repositoryAssets.length+' individual PNG assets found in the GitHub artwork folders.';
+}
+function renderAssets(){
+ const cat=document.getElementById('category').value,el=document.getElementById('assetList');el.innerHTML='';
+ const assets=repositoryAssets.filter(a=>a.category===cat);
+ if(assets.length){
+  for(const asset of assets){
+   const b=document.createElement('button'),img=document.createElement('img');img.className='asset-thumb';img.src=asset.path;img.alt=asset.name;
+   const copy=document.createElement('span');copy.className='asset-copy';copy.textContent=asset.name;
+   const meta=document.createElement('small');meta.textContent=asset.folder+' · '+assetMeta[asset.id].label;copy.append(meta);b.append(img,copy);
+   b.onclick=()=>{selectedAsset={name:asset.name,kind:asset.id,color:'#8c9a85',category:cat,assetId:asset.id};document.getElementById('footprint').value=String(assetMeta[asset.id].footprint);const layerMap={terrain:'terrain',roads:'roads',water:'water',buildings:'structures',nature:'nature',infrastructure:'details',landmarks:'details',vehicles:'details'};activeLayer=layerMap[cat]||'terrain';tool='place';renderLayers();document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));document.getElementById('toolBadge').textContent='PLACE · '+asset.name.toUpperCase();setStatus('Selected '+asset.name+'. Click the map to place this PNG artwork.');};
+   el.append(b);
+  }
+  return;
+ }
+ if(cat==='terrain'||cat==='roads'||cat==='water'){
+  for(const [name,kind,c] of defs[cat]){
+   const b=document.createElement('button');const copy=document.createElement('span');copy.className='asset-copy';copy.textContent=name;const meta=document.createElement('small');meta.textContent='Colour placeholder · artwork not uploaded';copy.append(meta);b.append(copy);
+   b.onclick=()=>{selectedAsset={name,kind,color:c,category:cat,assetId:kind};tool='paint';activeLayer=cat;renderLayers();document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));document.getElementById('toolBadge').textContent='PAINT · '+name.toUpperCase();setStatus('No PNG exists for '+name+' yet. This is a temporary colour tile, not finished artwork.');};el.append(b);
+  }
+ }else{
+  const note=document.createElement('p');note.className='small';note.style.gridColumn='1/-1';note.textContent='No PNG artwork uploaded in this category yet. Upload individual PNG files to the folder shown in section 08, then click REFRESH GITHUB ASSET LIBRARY.';el.append(note);
+ }
+}
+
 const assetImages=new Map();
 for(const [id,path] of Object.entries(assetArtPaths)){const img=new Image();img.decoding='async';img.onload=()=>draw();img.src=path;assetImages.set(id,img);}
 let selectedAsset={name:'Grass',kind:'grass',color:color('grass'),category:'terrain'};
@@ -108,32 +170,6 @@ document.getElementById('saveLocal').onclick=()=>{try{localStorage.setItem('abra
 document.getElementById('exportAssets').onclick=()=>download('abraka-map-asset-references.json',{project:'Abraka Life',assets:features.map(f=>({instanceId:f.id,assetId:f.assetId,kind:f.kind,name:f.name,category:f.category,footprint:{width:f.w,height:f.h}})),reviewRequired:true});
 document.getElementById('registerAsset').onclick=()=>{const id=document.getElementById('newAssetId').value.trim(),name=document.getElementById('newAssetName').value.trim(),path=document.getElementById('newAssetPath').value.trim(),category=document.getElementById('assetCategory').value;if(!id||!name||!path)return setStatus('Enter an asset ID, display name and art file path.');if(customAssets.some(a=>a.id===id))return setStatus('That asset ID already exists.');checkpoint();customAssets.push({id,name,category,path,format:path.split('.').pop().toLowerCase(),status:'placeholder_or_pending_art',isometricCounterpartRequired:true});document.getElementById('assetRegistryStatus').textContent=customAssets.length+' custom asset definitions';setStatus('Registered '+id+'. Add the approved artwork at '+path+' and update its status.')}
 document.getElementById('exportRegistry').onclick=()=>download('abraka-flat-asset-registry.json',{schemaVersion:1,project:'Abraka Life',assets:customAssets,notes:'Artwork paths must be verified before runtime integration.'});
-let atlasImage=null,atlasObjectUrl=null;
-const repoAtlasRoot='../assets/alias/';
-document.getElementById('loadRepoAtlas').onclick=()=>{
- const select=document.getElementById('atlasSource'),file=select.value;
- if(!file){setStatus('Choose one of the repository atlases first.');return;}
- const option=select.options[select.selectedIndex],prefix=option.dataset.prefix||'abraka_asset';
- const image=new Image();
- document.getElementById('loadRepoAtlas').disabled=true;
- setStatus('Loading '+file+' from assets/alias…');
- image.onload=()=>{
-  atlasImage=image;
-  document.getElementById('atlasPrefix').value=prefix;
-  document.getElementById('sliceAtlas').disabled=false;
-  document.getElementById('loadRepoAtlas').disabled=false;
-  setStatus('Repository atlas loaded: '+image.width+' × '+image.height+' pixels. Set the grid and click SLICE ATLAS INTO PNGS.');
- };
- image.onerror=()=>{
-  document.getElementById('loadRepoAtlas').disabled=false;
-  setStatus('Could not load this repository image. Check that the file is committed under assets/alias.');
- };
- image.src=repoAtlasRoot+encodeURIComponent(file);
-};
-document.getElementById('atlasFile').onchange=e=>{const file=e.target.files[0];if(!file)return;if(atlasObjectUrl)URL.revokeObjectURL(atlasObjectUrl);atlasObjectUrl=URL.createObjectURL(file);atlasImage=new Image();atlasImage.onload=()=>{document.getElementById('sliceAtlas').disabled=false;setStatus('Atlas loaded: '+atlasImage.width+' × '+atlasImage.height+' pixels. Set rows and columns, then slice.');};atlasImage.onerror=()=>setStatus('Could not read this atlas image.');atlasImage.src=atlasObjectUrl;};
-function removeConnectedBackground(imageData,tolerance=34){const {data,width,height}=imageData;const base=[data[0],data[1],data[2]];const seen=new Uint8Array(width*height),queue=new Int32Array(width*height);let head=0,tail=0;const close=(i)=>{const p=i*4;return Math.abs(data[p]-base[0])+Math.abs(data[p+1]-base[1])+Math.abs(data[p+2]-base[2])<=tolerance*3};const add=i=>{if(i>=0&&i<width*height&&!seen[i]&&close(i)){seen[i]=1;queue[tail++]=i}};for(let x=0;x<width;x++){add(x);add((height-1)*width+x)}for(let y=0;y<height;y++){add(y*width);add(y*width+width-1)}while(head<tail){const i=queue[head++],x=i%width,y=(i/width)|0;data[i*4+3]=0;if(x)add(i-1);if(x<width-1)add(i+1);if(y)add(i-width);if(y<height-1)add(i+width)}return imageData}
-document.getElementById('sliceAtlas').onclick=()=>{if(!atlasImage)return;const rows=Math.max(1,Math.min(12,Number(document.getElementById('atlasRows').value)||4)),cols=Math.max(1,Math.min(12,Number(document.getElementById('atlasCols').value)||4)),margin=Math.max(0,Math.min(80,Number(document.getElementById('atlasMargin').value)||0)),cw=Math.floor(atlasImage.width/cols),ch=Math.floor(atlasImage.height/rows),prefix=(document.getElementById('atlasPrefix').value.trim()||'abraka_asset').replace(/[^a-z0-9_-]+/gi,'_'),gallery=document.getElementById('atlasGallery');gallery.innerHTML='';let count=0;for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const sx=col*cw+margin,sy=row*ch+margin,sw=cw-margin*2,sh=ch-margin*2;if(sw<1||sh<1)continue;const crop=document.createElement('canvas');crop.width=sw;crop.height=sh;const cx=crop.getContext('2d',{willReadFrequently:true});cx.drawImage(atlasImage,sx,sy,sw,sh,0,0,sw,sh);if(document.getElementById('atlasRemoveBg').checked){const pixels=cx.getImageData(0,0,sw,sh);cx.putImageData(removeConnectedBackground(pixels),0,0)}const name=prefix+'_'+String(row*cols+col+1).padStart(2,'0')+'.png';const card=document.createElement('div');card.style.cssText='background:#223127;border:1px solid #34483a;border-radius:7px;padding:5px;display:grid;gap:5px';const preview=document.createElement('img');preview.src=crop.toDataURL('image/png');preview.alt=name;preview.style.cssText='width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#aaa 0% 25%,#ddd 0% 50%) 50%/12px 12px';const label=document.createElement('span');label.textContent=name;label.style.cssText='font-size:9px;overflow-wrap:anywhere';const link=document.createElement('a');link.href=preview.src;link.download=name;link.textContent='DOWNLOAD PNG';link.style.cssText='font-size:10px;color:#e1d5a9;text-decoration:underline';card.append(preview,label,link);gallery.append(card);count++}setStatus('Created '+count+' individual PNG crops. Review each crop and download the approved assets.');};
-
 function initial(){terrain=new Map();tileLayers=new Map();features=[];for(let y=0;y<height;y++)for(let x=0;x<width;x++)terrain.set(key(x,y),'grass');try{const saved=localStorage.getItem('abraka-map-workshop-v2');if(saved){const d=JSON.parse(saved);if(d.dimensions&&d.dimensions.width>=8&&d.dimensions.width<=300&&d.dimensions.height>=8&&d.dimensions.height<=300){width=d.dimensions.width;height=d.dimensions.height;terrain=new Map((d.cells||[]).map(t=>[key(t.x,t.y),t.kind]));tileLayers=new Map((d.cells||[]).map(t=>[key(t.x,t.y),t.layer||'terrain']));features=d.features||[];layers=d.layers||layers;customAssets=d.customAssets||[];document.getElementById('mapName').value=d.mapName||'Abraka World Draft';document.getElementById('mapWidth').value=width;document.getElementById('mapHeight').value=height;}}}catch(e){console.warn('Saved map could not be restored',e)}}
-initial();renderAssets();renderLayers();draw();buttons();
+initial();renderLayers();draw();buttons();loadRepositoryAssets();document.getElementById('category').onchange=renderAssets;document.getElementById('refreshAssets').onclick=loadRepositoryAssets;
 </script></body></html>
